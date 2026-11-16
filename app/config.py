@@ -28,6 +28,9 @@ THREADS_ENABLED = os.getenv("THREADS_ENABLED", "1") != "0"
 # 이만큼 회차가 지나도록 언급되지 않은 열린 복선은 '잠듦'으로 표시
 THREAD_DORMANT_EPISODES = int(os.getenv("THREAD_DORMANT_EPISODES", "20") or 20)
 
+# 인물별 앎 추적: 장면마다 비밀·앎 추출 호출을 한 번 더 한다. 0 이면 끈다.
+KNOWLEDGE_ENABLED = os.getenv("KNOWLEDGE_ENABLED", "1") != "0"
+
 # 엔티티 병합 1단계(임베딩) 후보 임계값
 ER_SIM_THRESHOLD = float(os.getenv("ER_SIM_THRESHOLD", "0.55"))
 
