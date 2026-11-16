@@ -91,3 +91,15 @@ def test_secret_needs_a_secrecy_cue_in_the_scene():
     plain = XNewSecret(statement="레아는 공주다", about="레아", known_by=["레아", "카일"], evidence="레아는 공주다")
     d = scan_scene(raws[1], _scene(st, 1, 2), st, FakeLLM([], scripted={XKnowledgeScan: [K(new=[plain])]}))
     assert d.new_secrets == [] and secrets(st) == []
+
+
+def test_intended_knowledge_conflict_stays_hidden_when_quote_changes():
+    st, _, s = _with_secret()
+
+    def run(quote):
+        use = XKnowledgeEvent(secret_id="K1", character="레아", evidence=quote, certain=True)
+        llm = FakeLLM([X(["레아"], ents=[E("레아")])], scripted={XKnowledgeScan: [K(uses=[use])]})
+        return check("레아가 첩자 이야기를 꺼냈다.", "novel", st, llm, 4)
+    rep, ov = run("레아: 카일은 첩자야")
+    mark_intended(ov, st, rep["conflicts"][0])
+    assert run("레아: 그 사람, 첩자라며?")[0]["conflicts"] == []

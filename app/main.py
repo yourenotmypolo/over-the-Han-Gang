@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from . import branching, config, pipeline, qa, store as store_mod, threads, whatif
-from .llm import get_llm
+from .llm import LLM, get_llm
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 app = FastAPI(title="Over the Han-Gang")
@@ -68,8 +68,13 @@ class IntendedReq(BaseModel):
 
 
 @app.get("/")
+def landing():
+    # 처음 여는 소개 화면. 화면을 고친 뒤 브라우저가 예전 화면을 보여 주지 않도록 캐시하지 않는다
+    return FileResponse(STATIC / "landing.html", headers={"Cache-Control": "no-store"})
+
+
+@app.get("/app")
 def index():
-    # 화면을 고친 뒤 브라우저가 예전 화면을 보여 주지 않도록 캐시하지 않는다
     return FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-store"})
 
 
@@ -203,10 +208,8 @@ class WhatIfReq(BaseModel):
 def what_if(req: WhatIfReq):
     if not req.question.strip():
         raise HTTPException(400, "질문을 입력해 주세요.")
-    llm = get_llm()
-    usage = getattr(llm, "usage", None)
-    if usage is not None:
-        llm.reset_usage()
+    # 공유 LLM 의 사용량을 초기화하면 동시에 돌던 구축·검사의 집계가 틀어지므로 따로 만든다
+    llm = LLM()
     try:
         r = whatif.analyze(req.question.strip(), store_mod.get_store(), llm)
     except Exception as e:

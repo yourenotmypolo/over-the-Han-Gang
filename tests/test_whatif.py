@@ -52,7 +52,9 @@ def test_whatif_api(monkeypatch):
     from fastapi.testclient import TestClient
     from app import main, store as store_mod
     monkeypatch.setattr(store_mod, "_store", base_store())
-    monkeypatch.setattr(main, "get_llm", lambda: FakeLLM([], scripted={XWhatIf: [W("레아", "생사", "사망", 1, 1)]}))
+    # 만약에는 공유 LLM(get_llm)의 사용량을 건드리지 않고 자기 인스턴스를 쓴다
+    monkeypatch.setattr(main, "get_llm", lambda: (_ for _ in ()).throw(AssertionError("shared llm used")))
+    monkeypatch.setattr(main, "LLM", lambda: FakeLLM([], scripted={XWhatIf: [W("레아", "생사", "사망", 1, 1)]}))
     c = TestClient(main.app)
     assert c.post("/api/whatif", json={"question": "  "}).status_code == 400
     r = c.post("/api/whatif", json={"question": "레아가 1화에 죽었다면?"}).json()

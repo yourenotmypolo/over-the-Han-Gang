@@ -127,7 +127,8 @@ def scan_scene(raw: RawScene, scene: Scene, store: GraphStore, llm) -> Knowledge
                        if f.category == "knowledge" and f.object == s.id and f.subject == who)
         explanation = (f"{name}은(는) '{s.object}'을(를) {later[0]}화에서야 알게 됩니다. 이 장면은 그보다 앞인데 이미 아는 것처럼 말합니다."
                        if later else f"{name}이(가) '{s.object}'을(를) 알게 된 장면이 없습니다. 그런데 이 장면에서 아는 것처럼 말합니다.")
-        sig = signature("앎의 모순", who, [s.id], x.evidence)
+        # 인물+비밀로만 키를 만든다: LLM 이 고르는 인용문은 실행마다 달라져 '의도됨' 표시가 풀린다
+        sig = signature("앎의 모순", who, [s.id], "")
         if sig in intended:
             continue
         delta.conflicts.append(Conflict(new_id("c"), "앎의 모순", "rule", "중간", who, [], [s.id], x.evidence,
