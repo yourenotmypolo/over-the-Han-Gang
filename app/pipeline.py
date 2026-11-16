@@ -8,10 +8,10 @@ import time
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
-from . import config
+from . import config, threads
 from .adapters import RawScene, parse
 from .llm import LLM
-from .models import (Conflict, Entity, Extraction, Fact, Scene, XEntity, XJudgement, XMergeDecision,
+from .models import (ANNOTATION_CATEGORIES, Conflict, Entity, Extraction, Fact, Scene, XEntity, XJudgement, XMergeDecision,
                      is_dead_value, new_id, norm_predicate, norm_text)
 from .overlay import OverlayStore
 from .rules import find_contradicting, r1_single_value, r2_dead_appearance, r3_location, signature
@@ -374,8 +374,10 @@ def detect(ir: IngestResult, store: GraphStore, llm: LLM, use_llm: bool = True) 
         ids.add(f.subject)
         if f.object_is_entity:
             ids.add(f.object)
+    # 복선·비밀·앎은 원고에 대한 주석이라 설정 모순 판정에는 넣지 않는다
     sub = [f for f in store.subgraph(ids, hops=1)
-           if f.id not in new_ids and f.scene_id != scene.id and not f.intended]
+           if f.id not in new_ids and f.scene_id != scene.id and not f.intended
+           and f.category not in ANNOTATION_CATEGORIES]
     sub.sort(key=lambda f: (f.valid_from, f.episode))
     sub = sub[-150:]
     fid_map = {f"F{i + 1}": f for i, f in enumerate(sub)}
@@ -434,6 +436,17 @@ def detect(ir: IngestResult, store: GraphStore, llm: LLM, use_llm: bool = True) 
 # 상위 흐름
 # ---------------------------------------------------------------------------
 
+def annotate(raw: RawScene, scene: Scene, store: GraphStore, llm: LLM) -> Optional["threads.ThreadDelta"]:
+    """설정 추출과 별도로 장면에 주석(복선)을 단다. 실패해도 구축·검사는 계속한다."""
+    if not config.THREADS_ENABLED:
+        return None
+    try:
+        return threads.scan_scene(raw, scene, store, llm)
+    except Exception as err:
+        log.warning("복선 추출 실패(%s화 #%s): %s", raw.episode, raw.scene_no, err)
+        return None
+
+
 def build(text: str, fmt: str, store: GraphStore, llm: LLM, reset: bool = True,
           progress: Callable[[str, float], None] = lambda m, p: None) -> dict:
     t0 = time.time()
@@ -446,6 +459,7 @@ def build(text: str, fmt: str, store: GraphStore, llm: LLM, reset: bool = True,
         progress(f"{raw.episode}화 #{raw.scene_no} 추출 중", i / max(1, len(raws)))
         ir = ingest_scene(raw, store, llm)
         merges += ir.merges
+        annotate(raw, ir.scene, store, llm)
     store.save()
     progress("완료", 1.0)
     return {"scenes": len(raws), "entities": len(store.entities()), "facts": len(store.facts()),
@@ -460,14 +474,23 @@ def check(text: str, fmt: str, store: GraphStore, llm: LLM, default_episode: int
     raws = parse(text, fmt, default_episode)
     conflicts: list[Conflict] = []
     scenes = []
+    opened: list[Fact] = []
+    resolved: list[Fact] = []
     for i, raw in enumerate(raws):
         progress(f"{raw.episode}화 #{raw.scene_no} 검사 중", i / max(1, len(raws)))
         ir = ingest_scene(raw, ov, llm)
         cs = detect(ir, ov, llm, use_llm=use_llm)
         conflicts += cs
         scenes.append(ir.scene)
+        td = annotate(raw, ir.scene, ov, llm)
+        if td:
+            opened += td.opened
+            resolved += td.resolved
     progress("완료", 1.0)
-    return {"conflicts": conflicts, "scenes": scenes, "seconds": round(time.time() - t0, 1)}, ov
+    row = lambda f: {"id": f.id, "kind": f.predicate, "title": f.object, "evidence": f.evidence,
+                     "opened_episode": f.episode, "closing_evidence": f.closing_evidence}
+    return {"conflicts": conflicts, "scenes": scenes, "seconds": round(time.time() - t0, 1),
+            "threads": {"opened": [row(f) for f in opened], "resolved": [row(f) for f in resolved]}}, ov
 
 
 def mark_intended(ov: OverlayStore | None, store: GraphStore, c: Conflict) -> None:

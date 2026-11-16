@@ -62,3 +62,35 @@ def test_ledger_on_empty_store_and_dismissed_thread():
     t.intended = True
     st.update_fact(t)
     assert ledger(st, 20)["threads"] == [] and open_threads(st) == []
+
+
+# ---------------------------------------------------------------------------
+# Task 2: 구축·검사 연결
+# ---------------------------------------------------------------------------
+from app.models import XJudgement
+from app.pipeline import check
+from tests.test_core import E, X
+
+
+def test_build_and_check_collect_threads_and_keep_them_out_of_judge():
+    st = base_store()
+    llm = FakeLLM([X(["레아"], ents=[E("레아")])], scripted={XThreadScan: [_scan(new=[LETTER])]})
+    rep, ov = check("레아는 검은 편지를 받았다.", "novel", st, llm, 4)
+    assert [t["title"] for t in rep["threads"]["opened"]] == ["검은 편지의 발신인"] and rep["threads"]["resolved"] == []
+    assert open_threads(st) == [] and len(open_threads(ov)) == 1       # 반영 전에는 기존 그래프에 없다
+    ov.commit()
+    llm2 = FakeLLM([X(["레아"], ents=[E("레아")])])
+    check("레아가 창밖을 보았다.", "novel", st, llm2, 5)
+    judge_prompt = next(u for s, u in llm2.calls if s is XJudgement)
+    assert "검은 편지의 발신인" not in judge_prompt
+
+
+def test_thread_scan_failure_does_not_break_check():
+    class Boom(FakeLLM):
+        def structured(self, system, user, schema, purpose="", model=None, retries=0):
+            if schema is XThreadScan:
+                raise RuntimeError("rate limit")
+            return super().structured(system, user, schema, purpose, model, retries)
+    st = base_store()
+    rep, _ = check("카일이 웃었다.", "novel", st, Boom([X(["카일"], loc="왕궁", ents=[E("카일")])]), 4)
+    assert [c.type for c in rep["conflicts"]] == ["사망 후 등장"] and rep["threads"] == {"opened": [], "resolved": []}
