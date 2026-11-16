@@ -8,7 +8,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
-from . import config, threads
+from . import config, knowledge, threads
 from .adapters import RawScene, parse
 from .llm import LLM
 from .models import (ANNOTATION_CATEGORIES, Conflict, Entity, Extraction, Fact, Scene, XEntity, XJudgement, XMergeDecision,
@@ -436,15 +436,21 @@ def detect(ir: IngestResult, store: GraphStore, llm: LLM, use_llm: bool = True) 
 # 상위 흐름
 # ---------------------------------------------------------------------------
 
-def annotate(raw: RawScene, scene: Scene, store: GraphStore, llm: LLM) -> Optional["threads.ThreadDelta"]:
-    """설정 추출과 별도로 장면에 주석(복선)을 단다. 실패해도 구축·검사는 계속한다."""
-    if not config.THREADS_ENABLED:
-        return None
-    try:
-        return threads.scan_scene(raw, scene, store, llm)
-    except Exception as err:
-        log.warning("복선 추출 실패(%s화 #%s): %s", raw.episode, raw.scene_no, err)
-        return None
+def annotate(raw: RawScene, scene: Scene, store: GraphStore, llm: LLM
+             ) -> tuple[Optional["threads.ThreadDelta"], Optional["knowledge.KnowledgeDelta"]]:
+    """설정 추출과 별도로 장면에 주석(복선, 비밀·앎)을 단다. 하나가 실패해도 구축·검사는 계속한다."""
+    td = kd = None
+    if config.THREADS_ENABLED:
+        try:
+            td = threads.scan_scene(raw, scene, store, llm)
+        except Exception as err:
+            log.warning("복선 추출 실패(%s화 #%s): %s", raw.episode, raw.scene_no, err)
+    if config.KNOWLEDGE_ENABLED:
+        try:
+            kd = knowledge.scan_scene(raw, scene, store, llm)
+        except Exception as err:
+            log.warning("앎 추출 실패(%s화 #%s): %s", raw.episode, raw.scene_no, err)
+    return td, kd
 
 
 def build(text: str, fmt: str, store: GraphStore, llm: LLM, reset: bool = True,
@@ -482,7 +488,9 @@ def check(text: str, fmt: str, store: GraphStore, llm: LLM, default_episode: int
         cs = detect(ir, ov, llm, use_llm=use_llm)
         conflicts += cs
         scenes.append(ir.scene)
-        td = annotate(raw, ir.scene, ov, llm)
+        td, kd = annotate(raw, ir.scene, ov, llm)
+        if kd:
+            conflicts += kd.conflicts
         if td:
             opened += td.opened
             resolved += td.resolved

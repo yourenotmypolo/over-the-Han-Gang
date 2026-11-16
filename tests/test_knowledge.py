@@ -54,3 +54,33 @@ def test_later_learning_is_named_in_explanation():
     scan_scene(raws[3], _scene(st, 3, 1), st, FakeLLM([], scripted={XKnowledgeScan: [K(learns=[ev("K1", "레아")])]}))
     d = scan_scene(raws[1], _scene(st, 1, 2), st, FakeLLM([], scripted={XKnowledgeScan: [K(uses=[ev("K1", "레아")])]}))
     assert "3화" in d.conflicts[0].explanation
+
+
+# ---------------------------------------------------------------------------
+# Task 7: 모순 검사 연결
+# ---------------------------------------------------------------------------
+from app.pipeline import check, mark_intended
+from tests.test_core import E, X
+
+
+def test_check_reports_knowledge_conflict_and_intended_hides_it():
+    st, _, s = _with_secret()
+
+    def run():
+        llm = FakeLLM([X(["레아"], ents=[E("레아")])], scripted={XKnowledgeScan: [K(uses=[ev("K1", "레아")])]})
+        return check("레아가 첩자 이야기를 꺼냈다.", "novel", st, llm, 4)
+    rep, ov = run()
+    assert [c.type for c in rep["conflicts"]] == ["앎의 모순"]
+    mark_intended(ov, st, rep["conflicts"][0])
+    assert run()[0]["conflicts"] == []
+
+
+def test_knowledge_scan_failure_does_not_break_check():
+    class Boom(FakeLLM):
+        def structured(self, system, user, schema, purpose="", model=None, retries=0):
+            if schema is XKnowledgeScan:
+                raise RuntimeError("timeout")
+            return super().structured(system, user, schema, purpose, model, retries)
+    st = base_store()
+    rep, _ = check("카일이 웃었다.", "novel", st, Boom([X(["카일"], loc="왕궁", ents=[E("카일")])]), 4)
+    assert [c.type for c in rep["conflicts"]] == ["사망 후 등장"]

@@ -512,7 +512,7 @@ function renderReport(){
       <div class="head"><span class="no">№ ${String(i + 1).padStart(2, "0")}</span><span class="tag ${sev(c.severity)}">${esc(c.severity)}</span><span class="tag">${esc(c.type)}</span><span class="tag src">${c.source === "rule" ? "규칙" : "LLM"}</span></div>
       <h4>${esc(c.entity_name || "")}</h4>
       <p>${esc(c.explanation)}</p>
-      ${c.existing.map(f => `<div class="quote"><small>기존 · ${esc(f.scene)} · ${esc(f.triple)}</small>${esc(f.evidence)}</div>`).join("")}
+      ${c.existing.map(f => `<div class="quote"><small>${c.type === "앎의 모순" ? "비밀 · " + esc(f.scene) : "기존 · " + esc(f.scene) + " · " + esc(f.triple)}</small>${esc(c.type === "앎의 모순" ? f.triple.split("-비밀-> ").pop() : f.evidence)}</div>`).join("")}
       <div class="quote new"><small>새 원고</small><span class="mark">${esc(c.new_evidence)}</span></div>
       ${c.suggestion ? `<p class="sugg">${esc(c.suggestion)}</p>` : ""}
       <div class="acts"><button class="btn ghost sm" data-int="${c.id}" ${c._intended ? "disabled" : ""}>${c._intended ? "의도됨으로 표시됨" : "의도된 것 (복선·회상·거짓말)"}</button></div>
@@ -638,11 +638,14 @@ function showEntity(id){
   const attrs = fs.filter(f => !["location","event", ...NOTE].includes(f.category));
   const moments = fs.filter(f => ["location","event"].includes(f.category));
   const threadsOf = fs.filter(f => f.category === "thread" && f.subject === id && !f.intended);
+  const factById = Object.fromEntries(G.facts.map(f => [f.id, f]));
+  const knows = G.facts.filter(f => f.category === "knowledge" && f.subject === id && f.episode <= n && factById[f.object]);
   $("#detail").innerHTML = `<div class="entity-head"><span class="eyebrow">${esc(e.type)} · ${n}화 기준</span><h2>${esc(e.name)}</h2>
     <p>${esc(e.description || "")}</p>
     ${e.aliases.length ? `<p class="mono" style="font-size:12px;color:var(--muted)">별칭 ${e.aliases.map(esc).join(" · ")}</p>` : ""}</div>
     <h3>설정</h3>${attrs.map(row).join("") || `<p class="empty">없음</p>`}
     ${threadsOf.length ? `<h3>얽힌 복선</h3>` + threadsOf.map(f => `<div class="attr"><span>${esc(f.predicate)}</span><span class="v">${esc(f.object)}<br><span class="ep">${f.episode}화에 심김${f.closed_at_episode && f.closed_at_episode <= n ? " · " + f.closed_at_episode + "화에 회수" : ""}</span></span></div>`).join("") : ""}
+    ${knows.length ? `<h3>아는 비밀</h3>` + knows.map(f => `<div class="attr"><span>${esc(factById[f.object].object)}</span><span class="v"><span class="ep">${esc(sc[f.scene_id] ? sc[f.scene_id].label : f.episode + "화")}부터</span></span></div>`).join("") : ""}
     <h3>등장·사건</h3>${moments.map(row).join("") || `<p class="empty">없음</p>`}`;
 }
 
