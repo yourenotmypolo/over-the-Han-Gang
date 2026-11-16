@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+data/state.json
+data/graph_memory.json
+eval/eval_graph.json
+eval/scale_graph.json
+eval/scale_results.json
+eval/*_graph.json
+.pytest_cache/
+.superpowers/

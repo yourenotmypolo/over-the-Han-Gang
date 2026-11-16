@@ -1,0 +1,8 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+openai>=1.68
+neo4j>=5.20
+python-dotenv>=1.0
+pydantic>=2.6
+pytest>=8.0
+certifi

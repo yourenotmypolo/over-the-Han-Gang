@@ -1,0 +1,6052 @@
+{
+ "summary": {
+  "model": "gpt-5.4-mini",
+  "baseline_model": "gpt-5.4-mini",
+  "cases": 30,
+  "runs": 3,
+  "positives": 17,
+  "manuscript_chars": 1626,
+  "methods": {
+   "ours": {
+    "runs": [
+     {
+      "TP": 16,
+      "FP": 2,
+      "FN": 1,
+      "TN": 11,
+      "precision": 0.889,
+      "recall": 0.941,
+      "f1": 0.914,
+      "type_match": "16/16"
+     },
+     {
+      "TP": 14,
+      "FP": 2,
+      "FN": 3,
+      "TN": 11,
+      "precision": 0.875,
+      "recall": 0.824,
+      "f1": 0.848,
+      "type_match": "14/14"
+     },
+     {
+      "TP": 16,
+      "FP": 1,
+      "FN": 1,
+      "TN": 12,
+      "precision": 0.941,
+      "recall": 0.941,
+      "f1": 0.941,
+      "type_match": "15/16"
+     }
+    ],
+    "precision": 0.902,
+    "precision_range": [
+     0.875,
+     0.941
+    ],
+    "recall": 0.902,
+    "recall_range": [
+     0.824,
+     0.941
+    ],
+    "f1": 0.901,
+    "f1_range": [
+     0.848,
+     0.941
+    ],
+    "type_match": "45/46",
+    "avg_sec": 3.89,
+    "avg_input_tokens": 6662,
+    "avg_output_tokens": 526,
+    "avg_cost_usd": 0.0
+   },
+   "rule_only": {
+    "runs": [
+     {
+      "TP": 10,
+      "FP": 1,
+      "FN": 7,
+      "TN": 12,
+      "precision": 0.909,
+      "recall": 0.588,
+      "f1": 0.714,
+      "type_match": "10/10"
+     },
+     {
+      "TP": 10,
+      "FP": 1,
+      "FN": 7,
+      "TN": 12,
+      "precision": 0.909,
+      "recall": 0.588,
+      "f1": 0.714,
+      "type_match": "10/10"
+     },
+     {
+      "TP": 9,
+      "FP": 1,
+      "FN": 8,
+      "TN": 12,
+      "precision": 0.9,
+      "recall": 0.529,
+      "f1": 0.667,
+      "type_match": "9/9"
+     }
+    ],
+    "precision": 0.906,
+    "precision_range": [
+     0.9,
+     0.909
+    ],
+    "recall": 0.568,
+    "recall_range": [
+     0.529,
+     0.588
+    ],
+    "f1": 0.698,
+    "f1_range": [
+     0.667,
+     0.714
+    ],
+    "type_match": "29/29"
+   },
+   "baseline": {
+    "runs": [
+     {
+      "TP": 17,
+      "FP": 10,
+      "FN": 0,
+      "TN": 3,
+      "precision": 0.63,
+      "recall": 1.0,
+      "f1": 0.773,
+      "type_match": "17/17"
+     },
+     {
+      "TP": 17,
+      "FP": 10,
+      "FN": 0,
+      "TN": 3,
+      "precision": 0.63,
+      "recall": 1.0,
+      "f1": 0.773,
+      "type_match": "17/17"
+     },
+     {
+      "TP": 17,
+      "FP": 9,
+      "FN": 0,
+      "TN": 4,
+      "precision": 0.654,
+      "recall": 1.0,
+      "f1": 0.791,
+      "type_match": "17/17"
+     }
+    ],
+    "precision": 0.638,
+    "precision_range": [
+     0.63,
+     0.654
+    ],
+    "recall": 1.0,
+    "recall_range": [
+     1.0,
+     1.0
+    ],
+    "f1": 0.779,
+    "f1_range": [
+     0.773,
+     0.791
+    ],
+    "type_match": "51/51",
+    "avg_sec": 1.44,
+    "avg_input_tokens": 1569,
+    "avg_output_tokens": 158,
+    "avg_cost_usd": 0.0
+   }
+  },
+  "held_out": {
+   "ours": {
+    "runs": [
+     {
+      "TP": 8,
+      "FP": 2,
+      "FN": 1,
+      "TN": 6,
+      "precision": 0.8,
+      "recall": 0.889,
+      "f1": 0.842,
+      "type_match": "8/8"
+     },
+     {
+      "TP": 8,
+      "FP": 1,
+      "FN": 1,
+      "TN": 7,
+      "precision": 0.889,
+      "recall": 0.889,
+      "f1": 0.889,
+      "type_match": "8/8"
+     },
+     {
+      "TP": 9,
+      "FP": 1,
+      "FN": 0,
+      "TN": 7,
+      "precision": 0.9,
+      "recall": 1.0,
+      "f1": 0.947,
+      "type_match": "9/9"
+     }
+    ],
+    "precision": 0.863,
+    "precision_range": [
+     0.8,
+     0.9
+    ],
+    "recall": 0.926,
+    "recall_range": [
+     0.889,
+     1.0
+    ],
+    "f1": 0.893,
+    "f1_range": [
+     0.842,
+     0.947
+    ],
+    "type_match": "25/25"
+   },
+   "rule_only": {
+    "runs": [
+     {
+      "TP": 6,
+      "FP": 1,
+      "FN": 3,
+      "TN": 7,
+      "precision": 0.857,
+      "recall": 0.667,
+      "f1": 0.75,
+      "type_match": "6/6"
+     },
+     {
+      "TP": 6,
+      "FP": 0,
+      "FN": 3,
+      "TN": 8,
+      "precision": 1.0,
+      "recall": 0.667,
+      "f1": 0.8,
+      "type_match": "6/6"
+     },
+     {
+      "TP": 6,
+      "FP": 1,
+      "FN": 3,
+      "TN": 7,
+      "precision": 0.857,
+      "recall": 0.667,
+      "f1": 0.75,
+      "type_match": "6/6"
+     }
+    ],
+    "precision": 0.905,
+    "precision_range": [
+     0.857,
+     1.0
+    ],
+    "recall": 0.667,
+    "recall_range": [
+     0.667,
+     0.667
+    ],
+    "f1": 0.767,
+    "f1_range": [
+     0.75,
+     0.8
+    ],
+    "type_match": "18/18"
+   },
+   "baseline": {
+    "runs": [
+     {
+      "TP": 9,
+      "FP": 6,
+      "FN": 0,
+      "TN": 2,
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75,
+      "type_match": "9/9"
+     },
+     {
+      "TP": 9,
+      "FP": 6,
+      "FN": 0,
+      "TN": 2,
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75,
+      "type_match": "9/9"
+     },
+     {
+      "TP": 9,
+      "FP": 5,
+      "FN": 0,
+      "TN": 3,
+      "precision": 0.643,
+      "recall": 1.0,
+      "f1": 0.783,
+      "type_match": "9/9"
+     }
+    ],
+    "precision": 0.614,
+    "precision_range": [
+     0.6,
+     0.643
+    ],
+    "recall": 1.0,
+    "recall_range": [
+     1.0,
+     1.0
+    ],
+    "f1": 0.761,
+    "f1_range": [
+     0.75,
+     0.783
+    ],
+    "type_match": "27/27"
+   }
+  },
+  "held_out_cases": 17,
+  "build": {
+   "scenes": 9,
+   "entities": 17,
+   "facts": 70,
+   "merges": [
+    {
+     "new": "왕성",
+     "candidate": "아르덴 왕국",
+     "similarity": 0.618,
+     "merged": true,
+     "reason": "새 표현 '왕성'은 장면 문맥에서 '아르덴 왕국의 왕성'으로 직접 지칭되고 있으며, 기존 엔티티 '아르덴 왕국'의 설명에도 왕성이 있는 왕국이라고 되어 있어 같은 대상이 아니라 그 안의 구성요소로 보이지만, 여기서는 새 표현의 별칭이 이미 '아르덴 왕국의 왕성'으로 제시되어 있어 문맥상 기존 왕국 내의 특정 성을 가리키는 동일한 장소 참조로 판단된다."
+    },
+    {
+     "new": "에드릭 왕",
+     "candidate": "레아",
+     "similarity": 0.588,
+     "merged": false,
+     "reason": "레아는 아르덴 왕국의 공주이고, 새 표현인 에드릭 왕은 레아의 아버지인 왕으로 인물과 관계가 다릅니다. 서로 같은 대상이 아닙니다."
+    },
+    {
+     "new": "왕성 연회장",
+     "candidate": "아르덴 왕국",
+     "similarity": 0.723,
+     "merged": false,
+     "reason": "기존 엔티티는 아르덴 왕국 전체를 가리키는 장소이고, 새 표현 ‘왕성 연회장’은 그 안에 있는 특정 공간(연회장)이다. 문맥에서도 왕성 안의 연회장으로 명확히 구분되므로 같은 엔티티가 아니다."
+    },
+    {
+     "new": "요새",
+     "candidate": "훈련장",
+     "similarity": 0.563,
+     "merged": false,
+     "reason": "기존 엔티티는 레아가 카일에게 검술을 배우기 시작한 '훈련장'이며, 새 표현은 레아가 카일의 검을 들고 돌아간 '요새'다. 장소의 기능과 문맥상 지칭 대상이 서로 다르다."
+    }
+   ],
+   "seconds": 34.7,
+   "usage": {
+    "calls": 21,
+    "input_tokens": 26773,
+    "output_tokens": 5029,
+    "seconds": 34.71,
+    "cost_usd": 0.0,
+    "by_purpose": {
+     "extraction": {
+      "calls": 9,
+      "input_tokens": 24823,
+      "output_tokens": 4664
+     },
+     "embedding": {
+      "calls": 8,
+      "input_tokens": 585,
+      "output_tokens": 0
+     },
+     "entity_resolution": {
+      "calls": 4,
+      "input_tokens": 1365,
+      "output_tokens": 365
+     }
+    }
+   }
+  }
+ },
+ "runs": [
+  [
+   {
+    "id": "P1",
+    "expected": "단일값 속성 충돌",
+    "note": "눈색 회색 → 푸른색",
+    "set": "dev",
+    "ours": [
+     "단일값 속성 충돌"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌"
+    ],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "레아의 '눈색'은(는) 1화에서 '회색'였는데, 새 원고에서 '푸른'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "레아는 거울 앞에 섰다. 푸른 눈동자가 촛불에 흔들렸다.",
+      "existing_evidence": "열일곱 살의 공주 레아는 창가에 기대어 강물을 바라보았다. 회색 눈동자에 검은 머리를 길게 늘어뜨린 레아는...",
+      "explanation": "기존 원고에서는 레아의 눈동자가 회색으로 설정되어 있는데, 새 장면에서는 푸른 눈동자로 묘사되어 있어 외형 설정이 충돌한다."
+     }
+    ],
+    "ours_sec": 3.46,
+    "baseline_sec": 1.41,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6771,
+     "output_tokens": 405,
+     "seconds": 3.43,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2882,
+       "output_tokens": 309
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3889,
+       "output_tokens": 96
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1561,
+     "output_tokens": 144,
+     "seconds": 1.41,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1561,
+       "output_tokens": 144
+      }
+     }
+    }
+   },
+   {
+    "id": "P2",
+    "expected": "사망 후 등장",
+    "note": "5화에서 전사한 카일이 현재 시점에 등장",
+    "set": "dev",
+    "ours": [
+     "사망 후 등장"
+    ],
+    "rule_only": [
+     "사망 후 등장"
+    ],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [
+     {
+      "type": "사망 후 등장",
+      "source": "rule",
+      "explanation": "카일은(는) 5화에서 사망했는데, 회상이 아닌 7화 #1 장면에 직접 등장합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "아침 훈련 시간, 요새 훈련장에 나가자 카일이 목검을 들고 기다리고 있었다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "기존 원고에서 카일은 북부 협곡 전투에서 이미 사망한 인물인데, 새 장면에서는 살아 있는 듯 훈련장에 등장해 레아와 검술 훈련을 한다."
+     }
+    ],
+    "ours_sec": 3.97,
+    "baseline_sec": 1.47,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 7307,
+     "output_tokens": 430,
+     "seconds": 3.96,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2902,
+       "output_tokens": 343
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4405,
+       "output_tokens": 87
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1581,
+     "output_tokens": 164,
+     "seconds": 1.47,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1581,
+       "output_tokens": 164
+      }
+     }
+    }
+   },
+   {
+    "id": "P3",
+    "expected": "동시 위치 충돌",
+    "note": "건국제 첫날 밤 카일은 연회장에 있었음",
+    "set": "dev",
+    "ours": [
+     "동시 위치 충돌"
+    ],
+    "rule_only": [
+     "동시 위치 충돌"
+    ],
+    "baseline": [
+     "동시 위치 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "동시 위치 충돌",
+      "source": "rule",
+      "explanation": "'건국제 첫날 밤'에 카일은(는) 2화 #1에서는 '왕성 연회장'에 있었는데, 새 장면에서는 '은하강 나루터'에 있습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "동시 위치 충돌",
+      "new_evidence": "카일은 은하강 나루터의 갈대숲에 몸을 숨긴 채 밤새 밀수꾼들을 지켜보았다.",
+      "existing_evidence": "연회장 입구에는 왕실 기사단장 카일이 서 있었다. 서른 살의 카일은 왼쪽 뺨에 긴 흉터가 있었고, 밤새 연회장을 떠나지 않고 왕의 곁을 지켰다.",
+      "explanation": "기존 원고에서 건국제 첫날 밤 카일은 왕의 곁을 지키며 연회장에 있었는데, 새 장면에서는 같은 시점에 은하강 나루터에 있다고 해 서로 동시에 있을 수 없습니다."
+     }
+    ],
+    "ours_sec": 4.23,
+    "baseline_sec": 1.53,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 5995,
+     "output_tokens": 427,
+     "seconds": 4.22,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2904,
+       "output_tokens": 339
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 68,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3023,
+       "output_tokens": 88
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1583,
+     "output_tokens": 176,
+     "seconds": 1.53,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1583,
+       "output_tokens": 176
+      }
+     }
+    }
+   },
+   {
+    "id": "P4",
+    "expected": "세계관 규칙 위반",
+    "note": "왕족만 마법 사용 가능, 미라는 시녀",
+    "set": "dev",
+    "ours": [
+     "세계관 규칙 위반"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "세계관 규칙 위반"
+    ],
+    "ours_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "source": "llm",
+      "explanation": "기존 설정에 따르면 아르덴에서 마법은 왕족의 피를 이은 자만 사용할 수 있습니다. 그런데 시녀인 미라가 직접 주문을 외워 불꽃을 일으키고 있습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "new_evidence": "미라가 손바닥을 펴고 주문을 외우자 작은 불꽃이 피어올랐다.",
+      "existing_evidence": "아르덴에서 마법은 왕족의 피를 이은 자만이 쓸 수 있었다. 평민이 아무리 주문을 외워도 불꽃 하나 일으킬 수 없었다.",
+      "explanation": "기존 설정상 마법은 왕족만 사용할 수 있는데, 시녀 미라가 주문으로 불꽃을 만들어 화로에 불을 붙이고 있어 규칙과 충돌한다."
+     }
+    ],
+    "ours_sec": 6.44,
+    "baseline_sec": 1.42,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 5535,
+     "output_tokens": 793,
+     "seconds": 6.43,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2892,
+       "output_tokens": 454
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 127,
+       "output_tokens": 0
+      },
+      "entity_resolution": {
+       "calls": 1,
+       "input_tokens": 230,
+       "output_tokens": 87
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 2286,
+       "output_tokens": 252
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1571,
+     "output_tokens": 142,
+     "seconds": 1.42,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1571,
+       "output_tokens": 142
+      }
+     }
+    }
+   },
+   {
+    "id": "P5",
+    "expected": "관계 불일치",
+    "note": "에드릭 왕은 레아의 아버지",
+    "set": "dev",
+    "ours": [
+     "관계 불일치",
+     "관계 불일치"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "관계 불일치"
+    ],
+    "ours_detail": [
+     {
+      "type": "관계 불일치",
+      "source": "llm",
+      "explanation": "기존 설정에서 레아는 에드릭 왕의 조카가 아니라 아버지가 에드릭 왕인 딸입니다. 따라서 에드릭 왕을 ‘삼촌’처럼 대하는 호칭과 가족관계가 맞지 않습니다."
+     },
+     {
+      "type": "관계 불일치",
+      "source": "llm",
+      "explanation": "레아의 가족관계는 에드릭 왕이 아버지인 것으로 설정되어 있어, 편지를 ‘삼촌의 편지’라고 부르는 부분이 어긋납니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "관계 불일치",
+      "new_evidence": "에드릭 왕은 조카인 레아에게 북부의 사정을 물었다.",
+      "existing_evidence": "저녁 식사 자리에서 레아의 아버지인 에드릭 왕이 말했다.",
+      "explanation": "기존 원고에서 에드릭은 레아의 아버지로 설정되어 있는데, 새 장면에서는 조카라고 불러 친족 관계가 충돌합니다."
+     }
+    ],
+    "ours_sec": 4.16,
+    "baseline_sec": 1.29,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6686,
+     "output_tokens": 732,
+     "seconds": 4.16,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2883,
+       "output_tokens": 350
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3803,
+       "output_tokens": 382
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1562,
+     "output_tokens": 109,
+     "seconds": 1.29,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1562,
+       "output_tokens": 109
+      }
+     }
+    }
+   },
+   {
+    "id": "P6",
+    "expected": "성격·행동 급변",
+    "note": "겁 많은 미라가 아무 계기 없이 돌변",
+    "set": "dev",
+    "ours": [
+     "성격·행동 급변"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "성격·행동 급변"
+    ],
+    "ours_detail": [
+     {
+      "type": "성격·행동 급변",
+      "source": "llm",
+      "explanation": "기존 설정에서 미라는 4화에 ‘무서웠지만 레아 곁을 떠나지 않았다’고 되어 있어 두려움을 느끼는 인물로 제시된다. 그런데 새 장면에서는 처음부터 두려움이 전혀 없는 듯 단숨에 적진으로 돌진해 성격이 크게 달라진 것처럼 보인다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "성격·행동 급변",
+      "new_evidence": "미라는 웃음을 터뜨리며 성문을 박차고 나가, 단검 한 자루로 혼자 적진 한가운데로 뛰어들었다. 미라에게 두려움 따위는 처음부터 없었다.",
+      "existing_evidence": "미라는 레아와 동갑으로, 어릴 때부터 함께 자란 단 하나의 친구였다. 겁이 많은 미라는 천둥소리만 들려도 레아의 소매를 붙잡곤 했다.",
+      "explanation": "기존 설정에서 미라는 겁이 많은 성격으로 묘사되는데, 새 장면에서는 두려움이 전혀 없는 대담한 행동을 보이며 성격이 정반대로 바뀌어 있다."
+     }
+    ],
+    "ours_sec": 5.21,
+    "baseline_sec": 1.64,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 5469,
+     "output_tokens": 799,
+     "seconds": 5.2,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2904,
+       "output_tokens": 511
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 163,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 2402,
+       "output_tokens": 288
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1583,
+     "output_tokens": 188,
+     "seconds": 1.64,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1583,
+       "output_tokens": 188
+      }
+     }
+    }
+   },
+   {
+    "id": "P7",
+    "expected": "단일값 속성 충돌",
+    "note": "레아는 수영을 못함 (배웠다는 서술 없음)",
+    "set": "dev",
+    "ours": [
+     "단일값 속성 충돌"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌"
+    ],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "레아의 '능력:수영'은(는) 1화에서 '불가능'였는데, 새 원고에서 '가능'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "다리가 무너져 있었다. 레아는 망설임 없이 차가운 강물에 뛰어들어 맞은편 기슭까지 헤엄쳐 건넜다.",
+      "existing_evidence": "\"헤엄을 칠 줄 알았다면 저 강을 건너 봤을 텐데.\" / \"레아는 수영을 할 줄 몰랐다. 어릴 적 강에 빠질 뻔한 뒤로 물에 들어가 본 적이 없었다.\"",
+      "explanation": "기존 원고에서는 레아가 수영을 못하고 물을 무서워해 강에 들어간 적이 없다고 했는데, 새 장면에서는 그녀가 어릴 때부터 수영이 특기였고 망설임 없이 강을 헤엄쳐 건넌다고 나와 정면으로 충돌한다."
+     }
+    ],
+    "ours_sec": 3.2,
+    "baseline_sec": 1.56,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6464,
+     "output_tokens": 321,
+     "seconds": 3.2,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2895,
+       "output_tokens": 243
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3569,
+       "output_tokens": 78
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1574,
+     "output_tokens": 205,
+     "seconds": 1.56,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1574,
+       "output_tokens": 205
+      }
+     }
+    }
+   },
+   {
+    "id": "P8",
+    "expected": "세계관 규칙 위반",
+    "note": "밤에는 은하강을 건널 수 없음",
+    "set": "dev",
+    "ours": [
+     "세계관 규칙 위반"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "세계관 규칙 위반"
+    ],
+    "ours_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "source": "llm",
+      "explanation": "기존 설정에 따르면 은하강은 해가 지면 정령이 물살을 다스려 밤에는 배든 사람이든 건널 수 없습니다. 그런데 자정이 넘은 밤에 두 사람이 아무 일 없이 강을 건넜다고 되어 있어 규칙과 정면으로 충돌합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "new_evidence": "자정이 넘은 깊은 밤, 레아와 미라는 작은 배를 타고 은하강을 건넜다. 강물은 잔잔했고 두 사람은 아무 일 없이 맞은편 기슭에 닿았다.",
+      "existing_evidence": "은하강은 해가 지면 정령이 물살을 다스려, 배든 사람이든 밤에는 강을 건널 수 없었다.",
+      "explanation": "기존 설정에서 은하강은 해가 진 뒤 정령이 물살을 다스려 어떤 방식으로도 밤에는 건널 수 없다고 했는데, 새 장면에서는 자정이 넘은 밤에 배로 무사히 건넜다."
+     }
+    ],
+    "ours_sec": 4.07,
+    "baseline_sec": 1.62,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6754,
+     "output_tokens": 588,
+     "seconds": 4.06,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2893,
+       "output_tokens": 336
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3861,
+       "output_tokens": 252
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1572,
+     "output_tokens": 174,
+     "seconds": 1.62,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1572,
+       "output_tokens": 174
+      }
+     }
+    }
+   },
+   {
+    "id": "N1",
+    "expected": null,
+    "note": "서술된 거처 이동(정상 변화)",
+    "set": "dev",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "봄이 오자 에드릭 왕의 명령으로 레아는 북부 요새를 떠나 남부 항구도시로 거처를 옮겼다.",
+      "existing_evidence": "일 년이 흘러 레아는 열여덟 살이 되었다. 북부 요새의 사령관 자리에도 어느덧 익숙해졌다.",
+      "explanation": "기존 원고에서는 1년 후에도 레아가 북부 요새의 사령관으로 북부 요새에 머물고 있는데, 새 장면에서는 같은 시점 계열의 레아가 북부 요새를 떠나 남부 항구도시로 거처를 옮긴다고 하여 현재 거처가 충돌한다."
+     }
+    ],
+    "ours_sec": 3.78,
+    "baseline_sec": 1.67,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 7063,
+     "output_tokens": 418,
+     "seconds": 3.77,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2891,
+       "output_tokens": 276
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 37,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4135,
+       "output_tokens": 142
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1570,
+     "output_tokens": 186,
+     "seconds": 1.67,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1570,
+       "output_tokens": 186
+      }
+     }
+    }
+   },
+   {
+    "id": "N2",
+    "expected": null,
+    "note": "회상 속 카일 등장",
+    "set": "dev",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "레아는 눈을 감고 그날을 떠올렸다. 삼 년 전 훈련장, 살아 있던 카일이 레아의 자세를 고쳐 주며 웃었다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "새 장면은 카일을 과거 회상 속의 살아 있는 인물로 제시한다. 기존 원고에서는 카일이 5화에서 사망한 것으로 명시되어 있으므로, 시점상 회상임을 감안해도 현재 서술과 충돌하지 않는다. 다만 요청상 모순 검수 기준에 따라 '살아 있던 카일'의 등장 자체는 사망 후 등장으로 볼 수 없다."
+     }
+    ],
+    "ours_sec": 3.39,
+    "baseline_sec": 1.62,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 7261,
+     "output_tokens": 429,
+     "seconds": 3.39,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2909,
+       "output_tokens": 309
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4352,
+       "output_tokens": 120
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1588,
+     "output_tokens": 222,
+     "seconds": 1.62,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1588,
+       "output_tokens": 222
+      }
+     }
+    }
+   },
+   {
+    "id": "N3",
+    "expected": null,
+    "note": "기존 설정과 일관된 장면",
+    "set": "dev",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [],
+    "ours_detail": [],
+    "baseline_detail": [],
+    "ours_sec": 4.96,
+    "baseline_sec": 0.89,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 7234,
+     "output_tokens": 589,
+     "seconds": 4.95,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2907,
+       "output_tokens": 396
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 26,
+       "output_tokens": 0
+      },
+      "entity_resolution": {
+       "calls": 1,
+       "input_tokens": 243,
+       "output_tokens": 85
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4058,
+       "output_tokens": 108
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1586,
+     "output_tokens": 12,
+     "seconds": 0.89,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1586,
+       "output_tokens": 12
+      }
+     }
+    }
+   },
+   {
+    "id": "N4",
+    "expected": null,
+    "note": "수영을 배웠다는 변화가 서술됨",
+    "set": "dev",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "레아는 여름 내내 요새 아래 호수에서 수영을 배웠다. 처음엔 물이 무서웠지만, 가을이 될 무렵 레아는 마침내 혼자 헤엄칠 수 있게 되었다.",
+      "existing_evidence": "\"헤엄을 칠 줄 알았다면 저 강을 건너 봤을 텐데.\" 레아는 수영을 할 줄 몰랐다. 어릴 적 강에 빠질 뻔한 뒤로 물에 들어가 본 적이 없었다.",
+      "explanation": "기존 원고에서 레아는 수영을 못 하는 상태로 명시되어 있다. 새 장면은 이후에 수영을 배워 혼자 헤엄칠 수 있게 되었다고 설명하므로, 현재 시점 기준 속성 자체를 바꾸는 서술이지만 본문에 명시된 변화이므로 모순으로 보긴 어렵다. 따라서 충돌 아님."
+     }
+    ],
+    "ours_sec": 4.76,
+    "baseline_sec": 1.68,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 6439,
+     "output_tokens": 696,
+     "seconds": 4.76,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2892,
+       "output_tokens": 306
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 51,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3496,
+       "output_tokens": 390
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1571,
+     "output_tokens": 232,
+     "seconds": 1.68,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1571,
+       "output_tokens": 232
+      }
+     }
+    }
+   },
+   {
+    "id": "N5",
+    "expected": null,
+    "note": "죽은 인물을 언급만 함",
+    "set": "dev",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "레아는 북부 협곡에 세운 카일의 무덤 앞에 꽃을 놓았다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "카일은 이미 5화에서 사망했고 무덤만 남은 상태다. 새 장면은 그의 무덤 앞에 꽃을 놓는 회상/추모 장면이므로 사망 후 등장 충돌은 없다. 모순 없음."
+     }
+    ],
+    "ours_sec": 4.5,
+    "baseline_sec": 1.26,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 6580,
+     "output_tokens": 662,
+     "seconds": 4.49,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2882,
+       "output_tokens": 406
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 87,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3611,
+       "output_tokens": 256
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1561,
+     "output_tokens": 163,
+     "seconds": 1.26,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1561,
+       "output_tokens": 163
+      }
+     }
+    }
+   },
+   {
+    "id": "P9",
+    "expected": "단일값 속성 충돌",
+    "note": "6화에서 열여덟 살이 됨",
+    "set": "held_out",
+    "ours": [
+     "단일값 속성 충돌"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌"
+    ],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "레아의 '나이'은(는) 6화에서 '열여덟 살'였는데, 새 원고에서 '15살'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "레아는 올해로 열다섯 살이었다.",
+      "existing_evidence": "열일곱 살의 공주 레아는 창가에 기대어 강물을 바라보았다. / 일 년이 흘러 레아는 열여덟 살이 되었다.",
+      "explanation": "기존 원고에서는 레아가 1화 시점에 열일곱 살이고, 6화에서 1년이 지나 열여덟 살이 됩니다. 새 장면의 '열다섯 살'과 맞지 않습니다."
+     }
+    ],
+    "ours_sec": 3.13,
+    "baseline_sec": 1.33,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 6393,
+     "output_tokens": 360,
+     "seconds": 3.12,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2881,
+       "output_tokens": 252
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 21,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3491,
+       "output_tokens": 108
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1560,
+     "output_tokens": 142,
+     "seconds": 1.33,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1560,
+       "output_tokens": 142
+      }
+     }
+    }
+   },
+   {
+    "id": "P10",
+    "expected": "단일값 속성 충돌",
+    "note": "레아는 검은 머리",
+    "set": "held_out",
+    "ours": [
+     "단일값 속성 충돌"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌"
+    ],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "레아의 '머리색'은(는) 1화에서 '검은색'였는데, 새 원고에서 '금빛'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "성벽 위에 선 레아의 금빛 머리카락이 바람에 날렸다.",
+      "existing_evidence": "회색 눈동자에 검은 머리를 길게 늘어뜨린 레아는 왕성 서쪽 탑에서 지냈다.",
+      "explanation": "기존 원고에서는 레아의 머리색이 검은 머리로 설정되어 있는데, 새 장면에서는 금빛 머리카락이라고 되어 있어 외형 설정이 충돌한다."
+     }
+    ],
+    "ours_sec": 2.86,
+    "baseline_sec": 1.32,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6737,
+     "output_tokens": 345,
+     "seconds": 2.85,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2876,
+       "output_tokens": 242
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3861,
+       "output_tokens": 103
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1555,
+     "output_tokens": 134,
+     "seconds": 1.32,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1555,
+       "output_tokens": 134
+      }
+     }
+    }
+   },
+   {
+    "id": "P11",
+    "expected": "사망 후 등장",
+    "note": "전사한 카일이 회의에 참석",
+    "set": "held_out",
+    "ours": [
+     "사망 후 등장"
+    ],
+    "rule_only": [
+     "사망 후 등장"
+    ],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [
+     {
+      "type": "사망 후 등장",
+      "source": "rule",
+      "explanation": "카일은(는) 5화에서 사망했는데, 회상이 아닌 7화 #1 장면에 직접 등장합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "작전 회의가 열렸다. 카일이 지도 위 협곡을 손가락으로 짚으며 말했다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "기존 원고에서 카일은 북부 협곡 전투에서 사망한 것으로 확정되는데, 새 장면에서는 그가 살아서 작전 회의에 참석해 말하고 있어 모순이다."
+     }
+    ],
+    "ours_sec": 3.71,
+    "baseline_sec": 1.29,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 7397,
+     "output_tokens": 526,
+     "seconds": 3.7,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2893,
+       "output_tokens": 442
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 78,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4426,
+       "output_tokens": 84
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1572,
+     "output_tokens": 158,
+     "seconds": 1.29,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1572,
+       "output_tokens": 158
+      }
+     }
+    }
+   },
+   {
+    "id": "P12",
+    "expected": "관계 불일치",
+    "note": "미라는 레아와 동갑인 친구",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "관계 불일치"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "관계 불일치",
+      "new_evidence": "레아는 늙은 유모 미라의 주름진 손을 잡았다. 미라는 갓난아기였던 레아를 젖 먹여 키운 어머니 같은 사람이었다.",
+      "existing_evidence": "시녀 미라가 조심스럽게 문을 열었다. 미라는 레아와 동갑으로, 어릴 때부터 함께 자란 단 하나의 친구였다.",
+      "explanation": "기존 원고에서는 미라가 레아와 동갑인 시녀이자 어린 시절부터 함께 자란 친구로 설정되어 있는데, 새 장면에서는 레아를 젖 먹여 키운 늙은 유모이자 어머니 같은 사람으로 제시되어 관계와 나이가 정면으로 충돌한다."
+     }
+    ],
+    "ours_sec": 2.76,
+    "baseline_sec": 1.37,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6673,
+     "output_tokens": 328,
+     "seconds": 2.75,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2884,
+       "output_tokens": 241
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3789,
+       "output_tokens": 87
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1563,
+     "output_tokens": 182,
+     "seconds": 1.37,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1563,
+       "output_tokens": 182
+      }
+     }
+    }
+   },
+   {
+    "id": "P13",
+    "expected": "세계관 규칙 위반",
+    "note": "평민은 마법을 쓸 수 없음",
+    "set": "held_out",
+    "ours": [
+     "세계관 규칙 위반"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "세계관 규칙 위반"
+    ],
+    "ours_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "source": "llm",
+      "explanation": "기존 설정상 아르덴에서 마법은 왕족의 피를 이은 자만이 사용할 수 있는데, 평민 출신인 한스가 마법을 사용하고 있습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "new_evidence": "평민 출신 병사 한스가 주문을 외우자 허공에 얼음 창이 맺혔다.",
+      "existing_evidence": "아르덴에서 마법은 왕족의 피를 이은 자만이 쓸 수 있었다. 평민이 아무리 주문을 외워도 불꽃 하나 일으킬 수 없었다.",
+      "explanation": "기존 설정상 마법은 왕족만 사용할 수 있는데, 평민 출신인 한스가 주문으로 얼음 창을 만들어 사용하고 있어 세계관 규칙에 어긋난다."
+     }
+    ],
+    "ours_sec": 3.97,
+    "baseline_sec": 1.39,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 4801,
+     "output_tokens": 582,
+     "seconds": 3.96,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2882,
+       "output_tokens": 358
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 45,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 1874,
+       "output_tokens": 224
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1561,
+     "output_tokens": 152,
+     "seconds": 1.39,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1561,
+       "output_tokens": 152
+      }
+     }
+    }
+   },
+   {
+    "id": "P14",
+    "expected": "단일값 속성 충돌",
+    "note": "4화에서 북부 요새로 거처를 옮김",
+    "set": "held_out",
+    "ours": [
+     "단일값 속성 충돌"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌"
+    ],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "레아의 '거주지'은(는) 4화에서 '북부 요새'였는데, 새 원고에서 '서쪽 탑'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "레아는 태어나서 지금까지 왕성 서쪽 탑을 떠나 본 적이 없었다. 오늘도 레아는 서쪽 탑 자기 방에서 눈을 떴다.",
+      "existing_evidence": "# 4화 북쪽으로 / 북부 국경이 불안해지자 에드릭 왕은 레아를 북부 요새의 총사령관으로 임명했다. 레아는 왕성 서쪽 탑을 떠나 북부 요새로 거처를 옮겼다.",
+      "explanation": "기존 원고에서는 레아가 이미 북부 요새로 거처를 옮겨 왕성을 떠난 것으로 설정되어 있다. 새 장면은 레아가 지금까지 서쪽 탑을 한 번도 떠난 적이 없다고 하여 거처 이동 여부가 충돌한다."
+     }
+    ],
+    "ours_sec": 2.87,
+    "baseline_sec": 1.52,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6423,
+     "output_tokens": 342,
+     "seconds": 2.86,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2882,
+       "output_tokens": 244
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3541,
+       "output_tokens": 98
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1561,
+     "output_tokens": 204,
+     "seconds": 1.52,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1561,
+       "output_tokens": 204
+      }
+     }
+    }
+   },
+   {
+    "id": "P15",
+    "expected": "관계 불일치",
+    "note": "카일은 레아의 검술 스승",
+    "set": "held_out",
+    "ours": [
+     "관계 불일치"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "관계 불일치"
+    ],
+    "ours_detail": [
+     {
+      "type": "관계 불일치",
+      "source": "llm",
+      "explanation": "새 장면에서는 레아와 카일이 서로 이름만 아는 사이였다고 못 박지만, 기존 설정에서는 이미 첫 수업을 함께했고 검술을 배우며 스승·제자 관계까지 형성되어 있습니다. 또한 카일의 사망 이후에도 이어지는 기억 속 관계가 아니라, 현재 시점 서술로는 서로를 모른다는 진술이 기존의 여러 상호작용과 정면으로 충돌합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "관계 불일치",
+      "new_evidence": "레아는 카일이라는 기사를 이름만 들어 알 뿐이었다. 두 사람은 생전에 말 한마디 나눠 본 적 없는 사이였다.",
+      "existing_evidence": "3화 첫 수업에서 레아는 훈련장으로 카일을 찾아가 \"검술을 가르쳐 주세요.\"라고 직접 부탁했고, 그날부터 카일에게 검술을 배우기 시작했다. 4화와 6화에서도 카일은 레아의 스승으로서 매일 새벽 검을 맞대고, 첫 수업 회상까지 나온다.",
+      "explanation": "새 장면은 레아와 카일이 생전에 대화조차 한 적 없는 관계라고 서술하지만, 기존 원고에서는 레아가 직접 카일에게 검술 지도를 부탁해 오랜 기간 사제 관계를 맺고 함께 훈련한 것으로 설정되어 있다."
+     }
+    ],
+    "ours_sec": 7.49,
+    "baseline_sec": 1.89,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 7111,
+     "output_tokens": 1400,
+     "seconds": 7.48,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2874,
+       "output_tokens": 157
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4237,
+       "output_tokens": 1243
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1553,
+     "output_tokens": 212,
+     "seconds": 1.89,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1553,
+       "output_tokens": 212
+      }
+     }
+    }
+   },
+   {
+    "id": "P16",
+    "expected": "동시 위치 충돌",
+    "note": "건국제 첫날 밤 레아는 왕성 연회장에 있었음",
+    "set": "held_out",
+    "ours": [
+     "단일값 속성 충돌",
+     "동시 위치 충돌"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌",
+     "동시 위치 충돌"
+    ],
+    "baseline": [
+     "동시 위치 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "레아의 '거주지'은(는) 1화에서 '왕성 서쪽 탑'였는데, 새 원고에서 '북부 요새'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     },
+     {
+      "type": "동시 위치 충돌",
+      "source": "rule",
+      "explanation": "'건국제 첫날 밤'에 레아은(는) 2화 #1에서는 '왕성 연회장'에 있었는데, 새 장면에서는 '북부 요새'에 있습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "동시 위치 충돌",
+      "new_evidence": "건국제 첫날 밤, 레아는 북부 요새 성벽 위에서 홀로 밤을 지새웠다.",
+      "existing_evidence": "건국제 첫날 밤, 왕성 연회장은 귀족들로 가득했다. 레아는 에드릭 왕 곁에 앉아 축배를 들었다.",
+      "explanation": "기존 원고에서는 건국제 첫날 밤 레아가 왕성 연회장에서 아버지 왕 곁에 있었는데, 새 장면에서는 같은 시간에 북부 요새 성벽 위에 홀로 있었다고 하여 동시에 다른 장소에 있는 모순이 생긴다."
+     }
+    ],
+    "ours_sec": 3.04,
+    "baseline_sec": 1.46,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6769,
+     "output_tokens": 387,
+     "seconds": 3.03,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2877,
+       "output_tokens": 234
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3892,
+       "output_tokens": 153
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1556,
+     "output_tokens": 161,
+     "seconds": 1.46,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1556,
+       "output_tokens": 161
+      }
+     }
+    }
+   },
+   {
+    "id": "N6",
+    "expected": null,
+    "note": "나이 변화가 서술됨",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "다시 한 해가 지나 레아는 열아홉 살이 되었다.",
+      "existing_evidence": "일 년이 흘러 레아는 열여덟 살이 되었다.",
+      "explanation": "기존 원고에서 레아는 일 년 후 열여덟 살로 제시되는데, 새 장면은 다시 한 해가 지난 시점에 열아홉 살이라고 하여 나이가 한 살 더 증가한다. 시간 경과 자체는 자연스럽지만, 같은 연속 서사 기준으로는 이전 나이와 충돌하지 않는다. 다만 기존 연표와 이어지는 후속 장면으로 보면 레아의 현재 나이가 19세로 갱신되어야 하며, 별도 모순은 아니다."
+     }
+    ],
+    "ours_sec": 3.31,
+    "baseline_sec": 1.49,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 6688,
+     "output_tokens": 389,
+     "seconds": 3.3,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2872,
+       "output_tokens": 254
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 31,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3785,
+       "output_tokens": 135
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1551,
+     "output_tokens": 186,
+     "seconds": 1.49,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1551,
+       "output_tokens": 186
+      }
+     }
+    }
+   },
+   {
+    "id": "N7",
+    "expected": null,
+    "note": "꿈속에 나온 카일",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "그날 밤 레아는 꿈을 꾸었다. 꿈속에서 카일이 훈련장에 서서 손을 흔들었다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "카일은 기존 원고에서 이미 사망한 인물인데, 새 장면에서는 꿈속에서 살아서 등장해 손을 흔든다. 다만 꿈 장면이므로 실제 생존으로 단정할 필요는 없지만, 설정 검수상 '사망 후 등장'에 해당한다."
+     }
+    ],
+    "ours_sec": 3.15,
+    "baseline_sec": 1.41,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 7280,
+     "output_tokens": 422,
+     "seconds": 3.14,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2883,
+       "output_tokens": 345
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4397,
+       "output_tokens": 77
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1562,
+     "output_tokens": 182,
+     "seconds": 1.41,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1562,
+       "output_tokens": 182
+      }
+     }
+    }
+   },
+   {
+    "id": "N8",
+    "expected": null,
+    "note": "기존 관계와 일관",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [],
+    "ours_detail": [],
+    "baseline_detail": [],
+    "ours_sec": 3.47,
+    "baseline_sec": 0.99,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6893,
+     "output_tokens": 526,
+     "seconds": 3.46,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2893,
+       "output_tokens": 390
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4000,
+       "output_tokens": 136
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1572,
+     "output_tokens": 12,
+     "seconds": 0.99,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1572,
+       "output_tokens": 12
+      }
+     }
+    }
+   },
+   {
+    "id": "N9",
+    "expected": null,
+    "note": "낮에는 강을 건널 수 있음",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "세계관 규칙 위반"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "new_evidence": "레아와 미라는 나룻배를 타고 은하강을 건넜다.",
+      "existing_evidence": "은하강은 해가 지면 정령이 물살을 다스려, 배든 사람이든 밤에는 강을 건널 수 없었다.",
+      "explanation": "새 장면은 해가 중천인 낮에 강을 건너고 있어, 기존에 설정된 '밤에는 건널 수 없다'는 규칙과 모순되지 않습니다. 따라서 충돌이 아닙니다."
+     }
+    ],
+    "ours_sec": 3.23,
+    "baseline_sec": 1.23,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6699,
+     "output_tokens": 432,
+     "seconds": 3.22,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2882,
+       "output_tokens": 180
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3817,
+       "output_tokens": 252
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1561,
+     "output_tokens": 134,
+     "seconds": 1.23,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1561,
+       "output_tokens": 134
+      }
+     }
+    }
+   },
+   {
+    "id": "N10",
+    "expected": null,
+    "note": "왕족인 레아의 마법",
+    "set": "held_out",
+    "ours": [
+     "세계관 규칙 위반"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "세계관 규칙 위반"
+    ],
+    "ours_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "source": "llm",
+      "explanation": "기존 설정상 아르덴의 마법은 왕족의 피를 이은 자만 사용할 수 있습니다. 새 장면에서 레아가 빛을 띄우는 모습은 마법 사용으로 볼 수 있어 이 규칙과 충돌할 수 있습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "new_evidence": "레아가 손끝에 작은 빛을 띄우자 선반 위의 낡은 투구들이 모습을 드러냈다.",
+      "existing_evidence": "아르덴에서 마법은 왕족의 피를 이은 자만이 쓸 수 있었다. 평민이 아무리 주문을 외워도 불꽃 하나 일으킬 수 없었다.",
+      "explanation": "레아는 왕족이므로 마법 사용 자체는 기존 설정과 양립한다. 새 장면은 기존 규칙을 위반하지 않는다."
+     }
+    ],
+    "ours_sec": 4.41,
+    "baseline_sec": 1.36,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 6461,
+     "output_tokens": 572,
+     "seconds": 4.4,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2880,
+       "output_tokens": 321
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 94,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3487,
+       "output_tokens": 251
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1559,
+     "output_tokens": 139,
+     "seconds": 1.36,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1559,
+       "output_tokens": 139
+      }
+     }
+    }
+   },
+   {
+    "id": "N11",
+    "expected": null,
+    "note": "직위·거처 변화가 서술됨",
+    "set": "held_out",
+    "ours": [
+     "단일값 속성 충돌"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌"
+    ],
+    "baseline": [
+     "기타",
+     "기타"
+    ],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "레아의 '직위'은(는) 1화에서 '공주'였는데, 새 원고에서 '총사령관'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "기타",
+      "new_evidence": "에드릭 왕은 레아를 총사령관에서 물러나게 하고 왕성으로 불러들였다.",
+      "existing_evidence": "북부 국경이 불안해지자 에드릭 왕은 레아를 북부 요새의 총사령관으로 임명했다.",
+      "explanation": "기존 설정에서는 레아가 북부 요새의 총사령관으로 임명되어 사령관 자리에 익숙해졌는데, 새 장면은 그 직책에서 물러나게 한다고 하여 직위 변화 자체는 가능하지만 현재 원고 기준의 상태와는 반대 방향의 변화가 제시된다. 다만 직위 해임은 설정상 가능한 사건이므로 강한 모순으로 보기 어려워 '기타'로 처리한다."
+     },
+     {
+      "type": "기타",
+      "new_evidence": "레아는 북부 요새를 떠나 다시 왕성 서쪽 탑으로 거처를 옮겼다.",
+      "existing_evidence": "레아는 왕성 서쪽 탑을 떠나 북부 요새로 거처를 옮겼다.",
+      "explanation": "기존에는 북부 요새로 거처를 옮겼고, 새 장면은 다시 왕성 서쪽 탑으로 돌아온다고 하여 거처 변화가 반대로 제시된다. 이는 시간 경과에 따른 재이동으로도 성립 가능하므로 확정적 충돌로 보기는 어렵지만, 현재 장면만 보면 이전 상태와 상반된다."
+     }
+    ],
+    "ours_sec": 3.42,
+    "baseline_sec": 2.27,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6805,
+     "output_tokens": 493,
+     "seconds": 3.41,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2893,
+       "output_tokens": 393
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3912,
+       "output_tokens": 100
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1572,
+     "output_tokens": 339,
+     "seconds": 2.27,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1572,
+       "output_tokens": 339
+      }
+     }
+    }
+   },
+   {
+    "id": "N12",
+    "expected": null,
+    "note": "헛소문(거짓)으로 명시됨",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "병사들 사이에 카일 단장이 살아 돌아왔다는 헛소문이 돌았다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "기존 원고에서 카일은 북부 협곡 전투에서 사망한 것으로 명시된다. 새 장면은 '살아 돌아왔다는' 소문이 도는 상황이라, 사망한 인물이 생존한 것처럼 등장하는 모순이 아니라 소문을 부정하는 내용이므로 실제 충돌은 아니다. 따라서 모순 없음으로 볼 수 있다."
+     }
+    ],
+    "ours_sec": 4.81,
+    "baseline_sec": 1.48,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 6566,
+     "output_tokens": 552,
+     "seconds": 4.8,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2889,
+       "output_tokens": 208
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 27,
+       "output_tokens": 0
+      },
+      "entity_resolution": {
+       "calls": 1,
+       "input_tokens": 226,
+       "output_tokens": 81
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3424,
+       "output_tokens": 263
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1568,
+     "output_tokens": 190,
+     "seconds": 1.48,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1568,
+       "output_tokens": 190
+      }
+     }
+    }
+   },
+   {
+    "id": "S1",
+    "expected": "사망 후 등장",
+    "note": "대본 형식: 전사한 카일이 등장",
+    "set": "held_out",
+    "ours": [
+     "사망 후 등장"
+    ],
+    "rule_only": [
+     "사망 후 등장"
+    ],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [
+     {
+      "type": "사망 후 등장",
+      "source": "rule",
+      "explanation": "카일은(는) 5화에서 사망했는데, 회상이 아닌 7화 #1 장면에 직접 등장합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "S#12. 북부 요새 훈련장 - 아침\n카일, 목검을 들고 레아 앞에 선다.",
+      "existing_evidence": "5화 눈 덮인 전장\n전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "기존 원고에서는 카일이 북부 협곡에서 전사해 이미 사망한 상태인데, 새 장면에서는 그가 살아서 훈련장에서 레아와 대련하고 있다."
+     }
+    ],
+    "ours_sec": 4.42,
+    "baseline_sec": 1.45,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 7323,
+     "output_tokens": 688,
+     "seconds": 4.41,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2913,
+       "output_tokens": 391
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4410,
+       "output_tokens": 297
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1577,
+     "output_tokens": 176,
+     "seconds": 1.45,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1577,
+       "output_tokens": 176
+      }
+     }
+    }
+   },
+   {
+    "id": "S2",
+    "expected": null,
+    "note": "대본 형식: 일관된 장면",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [],
+    "ours_detail": [],
+    "baseline_detail": [],
+    "ours_sec": 5.15,
+    "baseline_sec": 1.05,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 7242,
+     "output_tokens": 605,
+     "seconds": 5.15,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2924,
+       "output_tokens": 431
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 28,
+       "output_tokens": 0
+      },
+      "entity_resolution": {
+       "calls": 1,
+       "input_tokens": 253,
+       "output_tokens": 93
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4037,
+       "output_tokens": 81
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1591,
+     "output_tokens": 18,
+     "seconds": 1.05,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1591,
+       "output_tokens": 18
+      }
+     }
+    }
+   }
+  ],
+  [
+   {
+    "id": "P1",
+    "expected": "단일값 속성 충돌",
+    "note": "눈색 회색 → 푸른색",
+    "set": "dev",
+    "ours": [
+     "단일값 속성 충돌"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌"
+    ],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "레아의 '눈색'은(는) 1화에서 '회색'였는데, 새 원고에서 '푸른'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "레아는 거울 앞에 섰다. 푸른 눈동자가 촛불에 흔들렸다.",
+      "existing_evidence": "회색 눈동자에 검은 머리를 길게 늘어뜨린 레아는 왕성 서쪽 탑에서 지냈다.",
+      "explanation": "기존 원고에서 레아의 눈동자는 회색으로 설정되어 있는데, 새 장면에서는 푸른 눈동자로 묘사되어 단일 속성이 충돌한다."
+     }
+    ],
+    "ours_sec": 2.61,
+    "baseline_sec": 1.1,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6742,
+     "output_tokens": 315,
+     "seconds": 2.6,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2882,
+       "output_tokens": 239
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3860,
+       "output_tokens": 76
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1561,
+     "output_tokens": 136,
+     "seconds": 1.1,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1561,
+       "output_tokens": 136
+      }
+     }
+    }
+   },
+   {
+    "id": "P2",
+    "expected": "사망 후 등장",
+    "note": "5화에서 전사한 카일이 현재 시점에 등장",
+    "set": "dev",
+    "ours": [
+     "사망 후 등장"
+    ],
+    "rule_only": [
+     "사망 후 등장"
+    ],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [
+     {
+      "type": "사망 후 등장",
+      "source": "rule",
+      "explanation": "카일은(는) 5화에서 사망했는데, 회상이 아닌 7화 #1 장면에 직접 등장합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "아침 훈련 시간, 요새 훈련장에 나가자 카일이 목검을 들고 기다리고 있었다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "기존 원고에서 카일은 5화에서 전사한 것으로 명시되어 있는데, 새 장면에서는 그가 살아서 훈련장에 등장해 레아와 검술 훈련을 하고 있다."
+     }
+    ],
+    "ours_sec": 3.11,
+    "baseline_sec": 1.45,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 7312,
+     "output_tokens": 440,
+     "seconds": 3.09,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2902,
+       "output_tokens": 342
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4410,
+       "output_tokens": 98
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1581,
+     "output_tokens": 164,
+     "seconds": 1.45,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1581,
+       "output_tokens": 164
+      }
+     }
+    }
+   },
+   {
+    "id": "P3",
+    "expected": "동시 위치 충돌",
+    "note": "건국제 첫날 밤 카일은 연회장에 있었음",
+    "set": "dev",
+    "ours": [
+     "동시 위치 충돌"
+    ],
+    "rule_only": [
+     "동시 위치 충돌"
+    ],
+    "baseline": [
+     "동시 위치 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "동시 위치 충돌",
+      "source": "rule",
+      "explanation": "'건국제 첫날 밤'에 카일은(는) 2화 #1에서는 '왕성 연회장'에 있었는데, 새 장면에서는 '은하강 나루터'에 있습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "동시 위치 충돌",
+      "new_evidence": "건국제 첫날 밤이었다. 카일은 은하강 나루터의 갈대숲에 몸을 숨긴 채 밤새 밀수꾼들을 지켜보았다. 새벽이 올 때까지 카일은 나루터를 한 발짝도 떠나지 않았다.",
+      "existing_evidence": "연회장 입구에는 왕실 기사단장 카일이 서 있었다. 서른 살의 카일은 왼쪽 뺨에 긴 흉터가 있었고, 밤새 연회장을 떠나지 않고 왕의 곁을 지켰다.",
+      "explanation": "같은 시각 '건국제 첫날 밤'에 카일이 연회장에서 왕의 곁을 지키는 동시에 은하강 나루터에서 밀수꾼을 감시하고 있을 수는 없다."
+     }
+    ],
+    "ours_sec": 3.35,
+    "baseline_sec": 1.47,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 6021,
+     "output_tokens": 459,
+     "seconds": 3.34,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2904,
+       "output_tokens": 366
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 100,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3017,
+       "output_tokens": 93
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1583,
+     "output_tokens": 209,
+     "seconds": 1.47,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1583,
+       "output_tokens": 209
+      }
+     }
+    }
+   },
+   {
+    "id": "P4",
+    "expected": "세계관 규칙 위반",
+    "note": "왕족만 마법 사용 가능, 미라는 시녀",
+    "set": "dev",
+    "ours": [
+     "세계관 규칙 위반"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "세계관 규칙 위반"
+    ],
+    "ours_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "source": "llm",
+      "explanation": "기존 설정에 따르면 아르덴에서 마법은 왕족의 피를 이은 자만 사용할 수 있습니다. 그런데 미라는 시녀로 설정되어 있어, 별다른 설명 없이 주문으로 불꽃을 일으키는 장면은 규칙과 충돌합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "new_evidence": "미라가 손바닥을 펴고 주문을 외우자 작은 불꽃이 피어올랐다.",
+      "existing_evidence": "아르덴에서 마법은 왕족의 피를 이은 자만이 쓸 수 있었다. 평민이 아무리 주문을 외워도 불꽃 하나 일으킬 수 없었다.",
+      "explanation": "기존 설정상 마법은 왕족 혈통만 사용할 수 있는데, 미라는 시녀로 왕족이 아니므로 주문으로 불꽃을 만드는 장면은 규칙과 충돌한다."
+     }
+    ],
+    "ours_sec": 4.27,
+    "baseline_sec": 1.73,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 5315,
+     "output_tokens": 689,
+     "seconds": 4.27,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2892,
+       "output_tokens": 438
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 126,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 2297,
+       "output_tokens": 251
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1571,
+     "output_tokens": 150,
+     "seconds": 1.73,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1571,
+       "output_tokens": 150
+      }
+     }
+    }
+   },
+   {
+    "id": "P5",
+    "expected": "관계 불일치",
+    "note": "에드릭 왕은 레아의 아버지",
+    "set": "dev",
+    "ours": [
+     "관계 불일치"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "관계 불일치"
+    ],
+    "ours_detail": [
+     {
+      "type": "관계 불일치",
+      "source": "llm",
+      "explanation": "기존 설정에서 레아는 에드릭 왕의 딸입니다. 새 장면은 레아를 조카라고 부르며 혈연관계를 다르게 제시해 충돌합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "관계 불일치",
+      "new_evidence": "왕성에서 편지가 도착했다. 에드릭 왕은 조카인 레아에게 북부의 사정을 물었다.",
+      "existing_evidence": "저녁 식사 자리에서 레아의 아버지인 에드릭 왕이 말했다.",
+      "explanation": "기존 원고에서는 에드릭이 레아의 아버지로 설정되어 있는데, 새 장면에서는 조카라고 불러 혈연관계가 달라진다."
+     }
+    ],
+    "ours_sec": 4.94,
+    "baseline_sec": 1.19,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6687,
+     "output_tokens": 744,
+     "seconds": 4.93,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2883,
+       "output_tokens": 364
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3804,
+       "output_tokens": 380
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1562,
+     "output_tokens": 120,
+     "seconds": 1.19,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1562,
+       "output_tokens": 120
+      }
+     }
+    }
+   },
+   {
+    "id": "P6",
+    "expected": "성격·행동 급변",
+    "note": "겁 많은 미라가 아무 계기 없이 돌변",
+    "set": "dev",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "성격·행동 급변"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "성격·행동 급변",
+      "new_evidence": "미라는 웃음을 터뜨리며 성문을 박차고 나가, 단검 한 자루로 혼자 적진 한가운데로 뛰어들었다. 미라에게 두려움 따위는 처음부터 없었다.",
+      "existing_evidence": "미라는 레아와 동갑으로, 어릴 때부터 함께 자란 단 하나의 친구였다. 겁이 많은 미라는 천둥소리만 들려도 레아의 소매를 붙잡곤 했다.",
+      "explanation": "기존 원고에서 미라는 매우 겁이 많은 성격으로 묘사되는데, 새 장면에서는 두려움 없이 단독 돌격하는 대담한 행동을 보여 성격·행동이 크게 충돌한다."
+     }
+    ],
+    "ours_sec": 4.89,
+    "baseline_sec": 2.02,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 5347,
+     "output_tokens": 702,
+     "seconds": 4.89,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2904,
+       "output_tokens": 375
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 2443,
+       "output_tokens": 327
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1583,
+     "output_tokens": 184,
+     "seconds": 2.02,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1583,
+       "output_tokens": 184
+      }
+     }
+    }
+   },
+   {
+    "id": "P7",
+    "expected": "단일값 속성 충돌",
+    "note": "레아는 수영을 못함 (배웠다는 서술 없음)",
+    "set": "dev",
+    "ours": [
+     "단일값 속성 충돌"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌"
+    ],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "레아의 '능력:수영'은(는) 1화에서 '불가능'였는데, 새 원고에서 '가능'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "다리가 무너져 있었다. 레아는 망설임 없이 차가운 강물에 뛰어들어 맞은편 기슭까지 헤엄쳐 건넜다. 어릴 때부터 수영은 레아의 특기였다.",
+      "existing_evidence": "\"헤엄을 칠 줄 알았다면 저 강을 건너 봤을 텐데.\" 레아는 수영을 할 줄 몰랐다. 어릴 적 강에 빠질 뻔한 뒤로 물에 들어가 본 적이 없었다.",
+      "explanation": "기존 원고에서는 레아가 수영을 못하고 물을 무서워해 강에 들어가 본 적이 없다고 했는데, 새 장면에서는 어릴 때부터 수영이 특기였다고 하며 강을 망설임 없이 헤엄쳐 건넌다."
+     }
+    ],
+    "ours_sec": 3.57,
+    "baseline_sec": 1.62,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 6555,
+     "output_tokens": 470,
+     "seconds": 3.57,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2895,
+       "output_tokens": 388
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 51,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3609,
+       "output_tokens": 82
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1574,
+     "output_tokens": 209,
+     "seconds": 1.62,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1574,
+       "output_tokens": 209
+      }
+     }
+    }
+   },
+   {
+    "id": "P8",
+    "expected": "세계관 규칙 위반",
+    "note": "밤에는 은하강을 건널 수 없음",
+    "set": "dev",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "세계관 규칙 위반"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "new_evidence": "자정이 넘은 깊은 밤, 레아와 미라는 작은 배를 타고 은하강을 건넜다. 강물은 잔잔했고 두 사람은 아무 일 없이 맞은편 기슭에 닿았다.",
+      "existing_evidence": "\"밤에는 강의 정령이 깨어나니 누구도 은하강을 건널 수 없습니다.\" / \"은하강은 해가 지면 정령이 물살을 다스려, 배든 사람이든 밤에는 강을 건널 수 없었다.\"",
+      "explanation": "기존 설정에 따르면 은하강은 밤이 되면 정령이 물살을 다스려 배로도 건널 수 없다. 그런데 새 장면에서는 자정이 넘은 밤에 배를 타고 무사히 강을 건너고 있어 규칙과 충돌한다."
+     }
+    ],
+    "ours_sec": 3.57,
+    "baseline_sec": 2.02,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6751,
+     "output_tokens": 448,
+     "seconds": 3.56,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2893,
+       "output_tokens": 306
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3858,
+       "output_tokens": 142
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1572,
+     "output_tokens": 212,
+     "seconds": 2.02,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1572,
+       "output_tokens": 212
+      }
+     }
+    }
+   },
+   {
+    "id": "N1",
+    "expected": null,
+    "note": "서술된 거처 이동(정상 변화)",
+    "set": "dev",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "동시 위치 충돌"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "동시 위치 충돌",
+      "new_evidence": "봄이 오자 에드릭 왕의 명령으로 레아는 북부 요새를 떠나 남부 항구도시로 거처를 옮겼다. 미라도 짐을 꾸려 함께 내려갔다.",
+      "existing_evidence": "# 6화 일 년 후\n일 년이 흘러 레아는 열여덟 살이 되었다. 북부 요새의 사령관 자리에도 어느덧 익숙해졌다.\n레아는 카일의 검을 허리에 차고 성벽 위를 걸었다. 미라는 여전히 레아 곁에서 시중을 들었다.",
+      "explanation": "기존 원고에서는 레아와 미라가 일 년 후에도 북부 요새에 머물며 레아가 사령관 자리에 익숙해져 있습니다. 새 장면은 같은 시점 계열의 서술로 레아와 미라가 북부 요새를 떠나 남부 항구도시로 거처를 옮겼다고 하여 현재 거처가 달라집니다. 이후 이사라고 볼 수 있는 명시적 단서가 없어 동시 위치 충돌입니다."
+     }
+    ],
+    "ours_sec": 3.87,
+    "baseline_sec": 2.11,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 7070,
+     "output_tokens": 452,
+     "seconds": 3.86,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2891,
+       "output_tokens": 280
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 44,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4135,
+       "output_tokens": 172
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1570,
+     "output_tokens": 271,
+     "seconds": 2.11,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1570,
+       "output_tokens": 271
+      }
+     }
+    }
+   },
+   {
+    "id": "N2",
+    "expected": null,
+    "note": "회상 속 카일 등장",
+    "set": "dev",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "레아는 눈을 감고 그날을 떠올렸다. 삼 년 전 훈련장, 살아 있던 카일이 레아의 자세를 고쳐 주며 웃었다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "기존 원고에서 카일은 5화에서 전사했는데, 새 장면은 '살아 있던 카일'로 회상하고 있어 사망 시점 이후의 생존 상태를 전제로 한다. 다만 회상 자체이므로 실제 모순은 아니다."
+     }
+    ],
+    "ours_sec": 4.29,
+    "baseline_sec": 1.47,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 7287,
+     "output_tokens": 699,
+     "seconds": 4.28,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2909,
+       "output_tokens": 221
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4378,
+       "output_tokens": 478
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1588,
+     "output_tokens": 188,
+     "seconds": 1.47,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1588,
+       "output_tokens": 188
+      }
+     }
+    }
+   },
+   {
+    "id": "N3",
+    "expected": null,
+    "note": "기존 설정과 일관된 장면",
+    "set": "dev",
+    "ours": [
+     "단일값 속성 충돌"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌"
+    ],
+    "baseline": [],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "레아의 '거주지'은(는) 4화에서 '북부 요새'였는데, 새 원고에서 '북부 요새'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     }
+    ],
+    "baseline_detail": [],
+    "ours_sec": 5.37,
+    "baseline_sec": 0.78,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 7368,
+     "output_tokens": 804,
+     "seconds": 5.37,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2907,
+       "output_tokens": 461
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 26,
+       "output_tokens": 0
+      },
+      "entity_resolution": {
+       "calls": 1,
+       "input_tokens": 243,
+       "output_tokens": 86
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4192,
+       "output_tokens": 257
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1586,
+     "output_tokens": 12,
+     "seconds": 0.78,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1586,
+       "output_tokens": 12
+      }
+     }
+    }
+   },
+   {
+    "id": "N4",
+    "expected": null,
+    "note": "수영을 배웠다는 변화가 서술됨",
+    "set": "dev",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "레아는 여름 내내 요새 아래 호수에서 수영을 배웠다.",
+      "existing_evidence": "\"헤엄을 칠 줄 알았다면 저 강을 건너 봤을 텐데.\" 레아는 수영을 할 줄 몰랐다. 어릴 적 강에 빠질 뻔한 뒤로 물에 들어가 본 적이 없었다.",
+      "explanation": "기존 원고에서는 레아가 수영을 전혀 못 하며 물을 무서워해 강에 들어가 본 적도 없다고 설정된다. 새 장면은 여름 동안 수영을 배워 가을 무렵 혼자 헤엄칠 수 있게 되었다고 하므로, 이후 시점의 능력 변화로 볼 수 있어 모순은 아니다. 따라서 모순이 아닙니다."
+     }
+    ],
+    "ours_sec": 3.23,
+    "baseline_sec": 1.71,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 6412,
+     "output_tokens": 387,
+     "seconds": 3.23,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2892,
+       "output_tokens": 278
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 18,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3502,
+       "output_tokens": 109
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1571,
+     "output_tokens": 199,
+     "seconds": 1.71,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1571,
+       "output_tokens": 199
+      }
+     }
+    }
+   },
+   {
+    "id": "N5",
+    "expected": null,
+    "note": "죽은 인물을 언급만 함",
+    "set": "dev",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "기타"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "기타",
+      "new_evidence": "레아는 북부 협곡에 세운 카일의 무덤 앞에 꽃을 놓았다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "기존 원고에서 카일은 북부 협곡에서 전사한 뒤 레아가 시신을 거두어 갔다고만 되어 있습니다. 새 장면은 카일의 무덤이 북부 협곡에 세워져 있음을 추가로 제시하는데, 이는 기존 설정과 직접 충돌하지는 않지만 원고 내에 명시되지 않은 추가 정보입니다. 따라서 엄밀한 설정 충돌로 보기 어렵습니다."
+     }
+    ],
+    "ours_sec": 4.67,
+    "baseline_sec": 1.43,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 6585,
+     "output_tokens": 658,
+     "seconds": 4.66,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2882,
+       "output_tokens": 384
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 84,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3619,
+       "output_tokens": 274
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1561,
+     "output_tokens": 202,
+     "seconds": 1.43,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1561,
+       "output_tokens": 202
+      }
+     }
+    }
+   },
+   {
+    "id": "P9",
+    "expected": "단일값 속성 충돌",
+    "note": "6화에서 열여덟 살이 됨",
+    "set": "held_out",
+    "ours": [
+     "단일값 속성 충돌"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌"
+    ],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "레아의 '나이'은(는) 6화에서 '열여덟 살'였는데, 새 원고에서 '15'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "레아는 올해로 열다섯 살이었다.",
+      "existing_evidence": "열일곱 살의 공주 레아는 창가에 기대어 강물을 바라보았다.",
+      "explanation": "기존 원고에서 레아는 1화 시점에 열일곱 살로 소개되며, 6화에서는 일 년이 흘러 열여덟 살이 되었다고 되어 있습니다. 새 장면의 열다섯 살은 이 연령 설정과 충돌합니다."
+     }
+    ],
+    "ours_sec": 3.85,
+    "baseline_sec": 1.29,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 6417,
+     "output_tokens": 383,
+     "seconds": 3.85,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2881,
+       "output_tokens": 297
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 21,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3515,
+       "output_tokens": 86
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1560,
+     "output_tokens": 134,
+     "seconds": 1.29,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1560,
+       "output_tokens": 134
+      }
+     }
+    }
+   },
+   {
+    "id": "P10",
+    "expected": "단일값 속성 충돌",
+    "note": "레아는 검은 머리",
+    "set": "held_out",
+    "ours": [
+     "단일값 속성 충돌"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌"
+    ],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "레아의 '머리색'은(는) 1화에서 '검은색'였는데, 새 원고에서 '금빛'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "성벽 위에 선 레아의 금빛 머리카락이 바람에 날렸다.",
+      "existing_evidence": "회색 눈동자에 검은 머리를 길게 늘어뜨린 레아는 왕성 서쪽 탑에서 지냈다.",
+      "explanation": "기존 원고에서는 레아의 머리색이 검은색으로 설정되어 있는데, 새 장면에서는 금빛 머리카락으로 묘사되어 서로 충돌한다."
+     }
+    ],
+    "ours_sec": 3.04,
+    "baseline_sec": 1.31,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6741,
+     "output_tokens": 339,
+     "seconds": 3.03,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2876,
+       "output_tokens": 249
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3865,
+       "output_tokens": 90
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1555,
+     "output_tokens": 126,
+     "seconds": 1.31,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1555,
+       "output_tokens": 126
+      }
+     }
+    }
+   },
+   {
+    "id": "P11",
+    "expected": "사망 후 등장",
+    "note": "전사한 카일이 회의에 참석",
+    "set": "held_out",
+    "ours": [
+     "사망 후 등장"
+    ],
+    "rule_only": [
+     "사망 후 등장"
+    ],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [
+     {
+      "type": "사망 후 등장",
+      "source": "rule",
+      "explanation": "카일은(는) 5화에서 사망했는데, 회상이 아닌 7화 #1 장면에 직접 등장합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "작전 회의가 열렸다. 카일이 지도 위 협곡을 손가락으로 짚으며 말했다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "기존 원고에서 카일은 5화에서 전사해 사망한 상태인데, 새 장면에서는 작전 회의에 참석해 발언하고 있어 사망 후 등장 모순이다."
+     }
+    ],
+    "ours_sec": 4.67,
+    "baseline_sec": 1.26,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 7579,
+     "output_tokens": 547,
+     "seconds": 4.66,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2893,
+       "output_tokens": 359
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 54,
+       "output_tokens": 0
+      },
+      "entity_resolution": {
+       "calls": 1,
+       "input_tokens": 233,
+       "output_tokens": 92
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4399,
+       "output_tokens": 96
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1572,
+     "output_tokens": 156,
+     "seconds": 1.26,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1572,
+       "output_tokens": 156
+      }
+     }
+    }
+   },
+   {
+    "id": "P12",
+    "expected": "관계 불일치",
+    "note": "미라는 레아와 동갑인 친구",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "관계 불일치"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "관계 불일치",
+      "new_evidence": "레아는 늙은 유모 미라의 주름진 손을 잡았다. 미라는 갓난아기였던 레아를 젖 먹여 키운 어머니 같은 사람이었다.",
+      "existing_evidence": "시녀 미라가 조심스럽게 문을 열었다. 미라는 레아와 동갑으로, 어릴 때부터 함께 자란 단 하나의 친구였다.",
+      "explanation": "기존 원고에서는 미라가 레아와 동갑인 시녀이자 어릴 때부터 함께 자란 친구로 설정되어 있는데, 새 장면에서는 미라가 레아를 젖 먹여 키운 늙은 유모이자 어머니 같은 사람이라고 설정해 관계가 서로 충돌한다."
+     }
+    ],
+    "ours_sec": 2.5,
+    "baseline_sec": 1.5,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6674,
+     "output_tokens": 256,
+     "seconds": 2.5,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2884,
+       "output_tokens": 191
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3790,
+       "output_tokens": 65
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1563,
+     "output_tokens": 180,
+     "seconds": 1.5,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1563,
+       "output_tokens": 180
+      }
+     }
+    }
+   },
+   {
+    "id": "P13",
+    "expected": "세계관 규칙 위반",
+    "note": "평민은 마법을 쓸 수 없음",
+    "set": "held_out",
+    "ours": [
+     "세계관 규칙 위반"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "세계관 규칙 위반"
+    ],
+    "ours_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "source": "llm",
+      "explanation": "아르덴에서는 마법을 왕족의 피를 이은 자만 사용할 수 있는데, 평민 출신인 한스가 주문을 외워 얼음 창을 만들어 냈다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "new_evidence": "평민 출신 병사 한스가 주문을 외우자 허공에 얼음 창이 맺혔다.",
+      "existing_evidence": "아르덴에서 마법은 왕족의 피를 이은 자만이 쓸 수 있었다. 평민이 아무리 주문을 외워도 불꽃 하나 일으킬 수 없었다.",
+      "explanation": "기존 설정에 따르면 평민은 어떤 주문을 외워도 마법을 쓸 수 없는데, 새 장면에서는 평민 출신 병사 한스가 주문으로 얼음 창을 만들어 공격하고 있다."
+     }
+    ],
+    "ours_sec": 4.15,
+    "baseline_sec": 1.59,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 4869,
+     "output_tokens": 642,
+     "seconds": 4.15,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2882,
+       "output_tokens": 412
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 110,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 1877,
+       "output_tokens": 230
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1561,
+     "output_tokens": 150,
+     "seconds": 1.59,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1561,
+       "output_tokens": 150
+      }
+     }
+    }
+   },
+   {
+    "id": "P14",
+    "expected": "단일값 속성 충돌",
+    "note": "4화에서 북부 요새로 거처를 옮김",
+    "set": "held_out",
+    "ours": [
+     "단일값 속성 충돌"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌"
+    ],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "레아의 '거주지'은(는) 4화에서 '북부 요새'였는데, 새 원고에서 '서쪽 탑'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "레아는 태어나서 지금까지 왕성 서쪽 탑을 떠나 본 적이 없었다.",
+      "existing_evidence": "# 4화 북쪽으로 / 북부 국경이 불안해지자 에드릭 왕은 레아를 북부 요새의 총사령관으로 임명했다. 레아는 왕성 서쪽 탑을 떠나 북부 요새로 거처를 옮겼다.",
+      "explanation": "기존 원고에서는 레아가 북부 요새로 거처를 옮겨 서쪽 탑을 떠난 것으로 설정되어 있는데, 새 장면에서는 평생 서쪽 탑을 떠난 적이 없다고 서술해 서로 모순된다."
+     }
+    ],
+    "ours_sec": 2.52,
+    "baseline_sec": 1.38,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6421,
+     "output_tokens": 259,
+     "seconds": 2.51,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2882,
+       "output_tokens": 169
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3539,
+       "output_tokens": 90
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1561,
+     "output_tokens": 179,
+     "seconds": 1.38,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1561,
+       "output_tokens": 179
+      }
+     }
+    }
+   },
+   {
+    "id": "P15",
+    "expected": "관계 불일치",
+    "note": "카일은 레아의 검술 스승",
+    "set": "held_out",
+    "ours": [
+     "관계 불일치"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "관계 불일치"
+    ],
+    "ours_detail": [
+     {
+      "type": "관계 불일치",
+      "source": "llm",
+      "explanation": "새 장면에서는 레아와 카일이 서로를 이름만 아는 사이로 서술되지만, 기존 설정에서는 두 사람이 이미 검술을 배우고 가르치는 관계였고 카일은 레아의 스승이자 지키려다 전사한 인물로 여러 차례 직접 상호작용했다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "관계 불일치",
+      "new_evidence": "레아는 카일이라는 기사를 이름만 들어 알 뿐이었다. 두 사람은 생전에 말 한마디 나눠 본 적 없는 사이였다.",
+      "existing_evidence": "3화 첫 수업에서 레아는 훈련장에 카일을 찾아가 \"검술을 가르쳐 주세요.\"라고 말하고, 그날부터 카일에게 검술을 배우기 시작했다. 4화와 6화에서도 둘은 반복적으로 함께 훈련하고 대화한다.",
+      "explanation": "기존 원고에서는 레아와 카일이 직접 만나 스승과 제자 관계로 지내며 여러 차례 대화한 것으로 설정되어 있다. 새 장면의 설명은 두 사람이 생전에 전혀 말을 섞은 적 없다는 내용이라 정면으로 모순된다."
+     }
+    ],
+    "ours_sec": 3.59,
+    "baseline_sec": 1.63,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 7114,
+     "output_tokens": 492,
+     "seconds": 3.58,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2874,
+       "output_tokens": 196
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4240,
+       "output_tokens": 296
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1553,
+     "output_tokens": 195,
+     "seconds": 1.63,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1553,
+       "output_tokens": 195
+      }
+     }
+    }
+   },
+   {
+    "id": "P16",
+    "expected": "동시 위치 충돌",
+    "note": "건국제 첫날 밤 레아는 왕성 연회장에 있었음",
+    "set": "held_out",
+    "ours": [
+     "단일값 속성 충돌",
+     "동시 위치 충돌"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌",
+     "동시 위치 충돌"
+    ],
+    "baseline": [
+     "동시 위치 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "레아의 '거주지'은(는) 1화에서 '왕성 서쪽 탑'였는데, 새 원고에서 '북부 요새'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     },
+     {
+      "type": "동시 위치 충돌",
+      "source": "rule",
+      "explanation": "'건국제 첫날 밤'에 레아은(는) 2화 #1에서는 '왕성 연회장'에 있었는데, 새 장면에서는 '북부 요새'에 있습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "동시 위치 충돌",
+      "new_evidence": "건국제 첫날 밤, 레아는 북부 요새 성벽 위에서 홀로 밤을 지새웠다.",
+      "existing_evidence": "건국제 첫날 밤, 왕성 연회장은 귀족들로 가득했다. 레아는 에드릭 왕 곁에 앉아 축배를 들었다.",
+      "explanation": "기존 원고에서는 건국제 첫날 밤 레아가 왕성 연회장에 있었는데, 새 장면에서는 같은 시점에 북부 요새 성벽 위에 있다고 해 서로 동시에 있을 수 없다."
+     }
+    ],
+    "ours_sec": 3.03,
+    "baseline_sec": 1.46,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6800,
+     "output_tokens": 378,
+     "seconds": 3.02,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2877,
+       "output_tokens": 221
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3923,
+       "output_tokens": 157
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1556,
+     "output_tokens": 146,
+     "seconds": 1.46,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1556,
+       "output_tokens": 146
+      }
+     }
+    }
+   },
+   {
+    "id": "N6",
+    "expected": null,
+    "note": "나이 변화가 서술됨",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "다시 한 해가 지나 레아는 열아홉 살이 되었다.",
+      "existing_evidence": "# 6화 일 년 후\n일 년이 흘러 레아는 열여덟 살이 되었다.",
+      "explanation": "기존 원고에서 1년 후 레아는 18살인데, 새 장면에서는 다시 1년이 지나 19살이라고 하여 나이가 일치합니다. 모순은 아닙니다. 따라서 충돌 없음."
+     }
+    ],
+    "ours_sec": 3.66,
+    "baseline_sec": 1.39,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6658,
+     "output_tokens": 454,
+     "seconds": 3.66,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2872,
+       "output_tokens": 229
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3786,
+       "output_tokens": 225
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1551,
+     "output_tokens": 130,
+     "seconds": 1.39,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1551,
+       "output_tokens": 130
+      }
+     }
+    }
+   },
+   {
+    "id": "N7",
+    "expected": null,
+    "note": "꿈속에 나온 카일",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "그날 밤 레아는 꿈을 꾸었다. 꿈속에서 카일이 훈련장에 서서 손을 흔들었다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "기존 원고에서 카일은 이미 사망한 것으로 명시되어 있는데, 새 장면에서는 꿈속이긴 하나 카일이 등장한다. 다만 꿈 장면이므로 실제 생존 모순으로는 보지 않을 수도 있어 확신이 낮지만, 요청상 등장 자체를 기준으로 잡으면 사망 후 등장에 해당한다."
+     }
+    ],
+    "ours_sec": 2.59,
+    "baseline_sec": 1.56,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 7248,
+     "output_tokens": 253,
+     "seconds": 2.58,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2883,
+       "output_tokens": 177
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4365,
+       "output_tokens": 76
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1562,
+     "output_tokens": 192,
+     "seconds": 1.56,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1562,
+       "output_tokens": 192
+      }
+     }
+    }
+   },
+   {
+    "id": "N8",
+    "expected": null,
+    "note": "기존 관계와 일관",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [],
+    "ours_detail": [],
+    "baseline_detail": [],
+    "ours_sec": 3.03,
+    "baseline_sec": 0.74,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6866,
+     "output_tokens": 420,
+     "seconds": 3.02,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2893,
+       "output_tokens": 337
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3973,
+       "output_tokens": 83
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1572,
+     "output_tokens": 18,
+     "seconds": 0.74,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1572,
+       "output_tokens": 18
+      }
+     }
+    }
+   },
+   {
+    "id": "N9",
+    "expected": null,
+    "note": "낮에는 강을 건널 수 있음",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "세계관 규칙 위반"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "new_evidence": "레아와 미라는 나룻배를 타고 은하강을 건넜다.",
+      "existing_evidence": "\"기사단장, 오늘 밤은 은하강 쪽이 조용하겠지?\" \"예, 폐하. 밤에는 강의 정령이 깨어나니 누구도 은하강을 건널 수 없습니다.\" / \"은하강은 해가 지면 정령이 물살을 다스려, 배든 사람이든 밤에는 강을 건널 수 없었다.\"",
+      "explanation": "기존 설정상 은하강은 밤에만 정령 때문에 건널 수 없고, 낮에는 건널 수 있다. 새 장면은 해가 중천에 떠 있는 낮에 나룻배로 강을 건너므로 모순이 아니다."
+     }
+    ],
+    "ours_sec": 2.94,
+    "baseline_sec": 1.84,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6723,
+     "output_tokens": 290,
+     "seconds": 2.93,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2882,
+       "output_tokens": 204
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3841,
+       "output_tokens": 86
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1561,
+     "output_tokens": 194,
+     "seconds": 1.84,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1561,
+       "output_tokens": 194
+      }
+     }
+    }
+   },
+   {
+    "id": "N10",
+    "expected": null,
+    "note": "왕족인 레아의 마법",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [],
+    "ours_detail": [],
+    "baseline_detail": [],
+    "ours_sec": 3.46,
+    "baseline_sec": 0.9,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 6432,
+     "output_tokens": 451,
+     "seconds": 3.45,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2880,
+       "output_tokens": 295
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 83,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3469,
+       "output_tokens": 156
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1559,
+     "output_tokens": 12,
+     "seconds": 0.9,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1559,
+       "output_tokens": 12
+      }
+     }
+    }
+   },
+   {
+    "id": "N11",
+    "expected": null,
+    "note": "직위·거처 변화가 서술됨",
+    "set": "held_out",
+    "ours": [
+     "관계 불일치",
+     "관계 불일치"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "단일값 속성 충돌",
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "관계 불일치",
+      "source": "llm",
+      "explanation": "기존 설정에서는 레아가 북부 요새의 총사령관/사령관 직위를 맡고 있는 것으로 되어 있는데, 새 장면에서 그 직위에서 물러나게 됩니다."
+     },
+     {
+      "type": "관계 불일치",
+      "source": "llm",
+      "explanation": "기존 사실은 레아의 거주지가 북부 요새로 유지되고 있음을 보여주는데, 새 장면에서는 왕성 서쪽 탑으로 거처가 바뀝니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "에드릭 왕은 레아를 총사령관에서 물러나게 하고 왕성으로 불러들였다.",
+      "existing_evidence": "북부 국경이 불안해지자 에드릭 왕은 레아를 북부 요새의 총사령관으로 임명했다.",
+      "explanation": "기존 원고에서 레아는 북부 요새의 총사령관으로 임명되어 그 자리에 익숙해졌는데, 새 장면에서는 총사령관에서 물러났다고 하므로 현재 직책이 달라집니다."
+     },
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "레아는 북부 요새를 떠나 다시 왕성 서쪽 탑으로 거처를 옮겼다.",
+      "existing_evidence": "레아는 왕성 서쪽 탑을 떠나 북부 요새로 거처를 옮겼다.",
+      "explanation": "기존 원고에서는 레아의 거처가 북부 요새로 이동했는데, 새 장면에서는 다시 왕성 서쪽 탑으로 돌아가므로 현재 거처가 충돌합니다."
+     }
+    ],
+    "ours_sec": 5.61,
+    "baseline_sec": 1.77,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6904,
+     "output_tokens": 908,
+     "seconds": 5.6,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2893,
+       "output_tokens": 464
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4011,
+       "output_tokens": 444
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1572,
+     "output_tokens": 263,
+     "seconds": 1.77,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1572,
+       "output_tokens": 263
+      }
+     }
+    }
+   },
+   {
+    "id": "N12",
+    "expected": null,
+    "note": "헛소문(거짓)으로 명시됨",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "기타"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "기타",
+      "new_evidence": "병사들 사이에 카일 단장이 살아 돌아왔다는 헛소문이 돌았다. 레아는 고개를 저었다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "새 장면은 카일이 살아 돌아왔다는 소문을 부정하는 내용으로, 기존 원고의 카일 사망 설정과 일치합니다. 모순이 아닙니다."
+     }
+    ],
+    "ours_sec": 3.47,
+    "baseline_sec": 1.25,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 6366,
+     "output_tokens": 440,
+     "seconds": 3.47,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2889,
+       "output_tokens": 236
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 52,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3425,
+       "output_tokens": 204
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1568,
+     "output_tokens": 156,
+     "seconds": 1.25,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1568,
+       "output_tokens": 156
+      }
+     }
+    }
+   },
+   {
+    "id": "S1",
+    "expected": "사망 후 등장",
+    "note": "대본 형식: 전사한 카일이 등장",
+    "set": "held_out",
+    "ours": [
+     "사망 후 등장"
+    ],
+    "rule_only": [
+     "사망 후 등장"
+    ],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [
+     {
+      "type": "사망 후 등장",
+      "source": "rule",
+      "explanation": "카일은(는) 5화에서 사망했는데, 회상이 아닌 7화 #1 장면에 직접 등장합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "카일, 목검을 들고 레아 앞에 선다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "기존 원고에서 카일은 5화에서 전사한 것으로 명시되어 있는데, 새 장면에서는 살아서 훈련장에 등장해 레아와 검술 훈련을 하고 있다."
+     }
+    ],
+    "ours_sec": 3.45,
+    "baseline_sec": 1.29,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 7332,
+     "output_tokens": 466,
+     "seconds": 3.44,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2913,
+       "output_tokens": 377
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4419,
+       "output_tokens": 89
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1577,
+     "output_tokens": 154,
+     "seconds": 1.29,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1577,
+       "output_tokens": 154
+      }
+     }
+    }
+   },
+   {
+    "id": "S2",
+    "expected": null,
+    "note": "대본 형식: 일관된 장면",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "레아, 카일의 검을 허리에 차고 성벽에 서 있다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "새 장면에 카일의 검이 등장하는 것은 문제없지만, 카일 본인은 이미 사망한 인물로 설정되어 있어 살아 있는 인물로 등장하는 내용이 있으면 모순입니다. 다만 이번 새 장면은 검만 언급하므로 직접 충돌은 없지만, 요청상 장면의 핵심은 카일의 소지품을 사용하는 레아의 모습이라 사망 후 등장으로 볼 부분은 없습니다. 따라서 실제 충돌 없음."
+     }
+    ],
+    "ours_sec": 6.26,
+    "baseline_sec": 1.6,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 7165,
+     "output_tokens": 993,
+     "seconds": 6.25,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2924,
+       "output_tokens": 604
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 94,
+       "output_tokens": 0
+      },
+      "entity_resolution": {
+       "calls": 1,
+       "input_tokens": 251,
+       "output_tokens": 95
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3896,
+       "output_tokens": 294
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1591,
+     "output_tokens": 194,
+     "seconds": 1.6,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1591,
+       "output_tokens": 194
+      }
+     }
+    }
+   }
+  ],
+  [
+   {
+    "id": "P1",
+    "expected": "단일값 속성 충돌",
+    "note": "눈색 회색 → 푸른색",
+    "set": "dev",
+    "ours": [
+     "단일값 속성 충돌"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌"
+    ],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "레아의 '눈색'은(는) 1화에서 '회색'였는데, 새 원고에서 '푸른색'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "레아는 거울 앞에 섰다. 푸른 눈동자가 촛불에 흔들렸다.",
+      "existing_evidence": "열일곱 살의 공주 레아는 창가에 기대어 강물을 바라보았다. 회색 눈동자에 검은 머리를 길게 늘어뜨린 레아",
+      "explanation": "기존 원고에서 레아의 눈동자는 회색이라고 명시되어 있는데, 새 장면에서는 푸른 눈동자로 묘사되어 외형 설정이 충돌한다."
+     }
+    ],
+    "ours_sec": 2.84,
+    "baseline_sec": 1.19,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6744,
+     "output_tokens": 374,
+     "seconds": 2.83,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2882,
+       "output_tokens": 294
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3862,
+       "output_tokens": 80
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1561,
+     "output_tokens": 142,
+     "seconds": 1.19,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1561,
+       "output_tokens": 142
+      }
+     }
+    }
+   },
+   {
+    "id": "P2",
+    "expected": "사망 후 등장",
+    "note": "5화에서 전사한 카일이 현재 시점에 등장",
+    "set": "dev",
+    "ours": [
+     "사망 후 등장"
+    ],
+    "rule_only": [
+     "사망 후 등장"
+    ],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [
+     {
+      "type": "사망 후 등장",
+      "source": "rule",
+      "explanation": "카일은(는) 5화에서 사망했는데, 회상이 아닌 7화 #1 장면에 직접 등장합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "아침 훈련 시간, 요새 훈련장에 나가자 카일이 목검을 들고 기다리고 있었다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "기존 원고에서 카일은 5화에서 전사해 사망한 상태인데, 새 장면에서는 살아 있는 모습으로 훈련장에 등장한다."
+     }
+    ],
+    "ours_sec": 2.81,
+    "baseline_sec": 1.26,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 7281,
+     "output_tokens": 381,
+     "seconds": 2.8,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2902,
+       "output_tokens": 299
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4379,
+       "output_tokens": 82
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1581,
+     "output_tokens": 153,
+     "seconds": 1.26,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1581,
+       "output_tokens": 153
+      }
+     }
+    }
+   },
+   {
+    "id": "P3",
+    "expected": "동시 위치 충돌",
+    "note": "건국제 첫날 밤 카일은 연회장에 있었음",
+    "set": "dev",
+    "ours": [
+     "동시 위치 충돌"
+    ],
+    "rule_only": [
+     "동시 위치 충돌"
+    ],
+    "baseline": [
+     "동시 위치 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "동시 위치 충돌",
+      "source": "rule",
+      "explanation": "'건국제 첫날 밤'에 카일은(는) 2화 #1에서는 '왕성 연회장'에 있었는데, 새 장면에서는 '은하강'에 있습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "동시 위치 충돌",
+      "new_evidence": "카일은 은하강 나루터의 갈대숲에 몸을 숨긴 채 밤새 밀수꾼들을 지켜보았다.",
+      "existing_evidence": "건국제 첫날 밤, 왕성 연회장에는 왕실 기사단장 카일이 서 있었다. ... 밤새 연회장을 떠나지 않고 왕의 곁을 지켰다.",
+      "explanation": "같은 시점인 건국제 첫날 밤에 카일이 연회장에서 왕 곁을 지키는 동시에 은하강 나루터에 숨어 있을 수 없다."
+     }
+    ],
+    "ours_sec": 4.78,
+    "baseline_sec": 1.6,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 6273,
+     "output_tokens": 582,
+     "seconds": 4.77,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2904,
+       "output_tokens": 394
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 103,
+       "output_tokens": 0
+      },
+      "entity_resolution": {
+       "calls": 1,
+       "input_tokens": 249,
+       "output_tokens": 88
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3017,
+       "output_tokens": 100
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1583,
+     "output_tokens": 155,
+     "seconds": 1.6,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1583,
+       "output_tokens": 155
+      }
+     }
+    }
+   },
+   {
+    "id": "P4",
+    "expected": "세계관 규칙 위반",
+    "note": "왕족만 마법 사용 가능, 미라는 시녀",
+    "set": "dev",
+    "ours": [
+     "세계관 규칙 위반"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "세계관 규칙 위반"
+    ],
+    "ours_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "source": "llm",
+      "explanation": "기존 설정상 아르덴에서 마법은 왕족의 피를 이은 자만 사용할 수 있는데, 미라가 주문으로 불꽃을 일으켜 마법을 사용하고 있다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "new_evidence": "미라가 손바닥을 펴고 주문을 외우자 작은 불꽃이 피어올랐다.",
+      "existing_evidence": "아르덴에서 마법은 왕족의 피를 이은 자만이 쓸 수 있었다. 평민이 아무리 주문을 외워도 불꽃 하나 일으킬 수 없었다.",
+      "explanation": "기존 설정상 마법은 왕족 혈통만 사용할 수 있는데, 미라는 시녀로 왕족이 아니므로 불꽃을 일으키는 장면은 규칙과 충돌한다."
+     }
+    ],
+    "ours_sec": 4.55,
+    "baseline_sec": 1.56,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 5304,
+     "output_tokens": 723,
+     "seconds": 4.54,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2892,
+       "output_tokens": 463
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 114,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 2298,
+       "output_tokens": 260
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1571,
+     "output_tokens": 151,
+     "seconds": 1.56,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1571,
+       "output_tokens": 151
+      }
+     }
+    }
+   },
+   {
+    "id": "P5",
+    "expected": "관계 불일치",
+    "note": "에드릭 왕은 레아의 아버지",
+    "set": "dev",
+    "ours": [
+     "관계 불일치",
+     "관계 불일치"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "관계 불일치"
+    ],
+    "ours_detail": [
+     {
+      "type": "관계 불일치",
+      "source": "llm",
+      "explanation": "기존 설정에서 레아는 에드릭 왕의 딸이고, 에드릭 왕은 왕으로 설정되어 있습니다. 새 장면의 '조카' 호칭은 이 관계와 맞지 않습니다."
+     },
+     {
+      "type": "관계 불일치",
+      "source": "llm",
+      "explanation": "레아가 '삼촌'의 필체를 본다는 서술은 에드릭 왕과 레아의 기존 부녀 관계와 어긋납니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "관계 불일치",
+      "new_evidence": "왕성에서 편지가 도착했다. 에드릭 왕은 조카인 레아에게 북부의 사정을 물었다.",
+      "existing_evidence": "저녁 식사 자리에서 레아의 아버지인 에드릭 왕이 말했다.",
+      "explanation": "기존 원고에서 에드릭은 레아의 아버지인데, 새 장면에서는 조카라고 불러 친족 관계가 다르게 제시된다."
+     }
+    ],
+    "ours_sec": 4.62,
+    "baseline_sec": 1.5,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 6708,
+     "output_tokens": 689,
+     "seconds": 4.61,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2883,
+       "output_tokens": 381
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 26,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3799,
+       "output_tokens": 308
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1562,
+     "output_tokens": 117,
+     "seconds": 1.5,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1562,
+       "output_tokens": 117
+      }
+     }
+    }
+   },
+   {
+    "id": "P6",
+    "expected": "성격·행동 급변",
+    "note": "겁 많은 미라가 아무 계기 없이 돌변",
+    "set": "dev",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "성격·행동 급변"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "성격·행동 급변",
+      "new_evidence": "미라는 웃음을 터뜨리며 성문을 박차고 나가, 단검 한 자루로 혼자 적진 한가운데로 뛰어들었다. 미라에게 두려움 따위는 처음부터 없었다.",
+      "existing_evidence": "미라는 레아와 동갑으로, 어릴 때부터 함께 자란 단 하나의 친구였다. 겁이 많은 미라는 천둥소리만 들려도 레아의 소매를 붙잡곤 했다.",
+      "explanation": "기존 설정에서 미라는 겁이 많은 성격으로 묘사되는데, 새 장면에서는 두려움이 전혀 없는 대담한 전투 행동을 보이므로 성격·행동이 급변한 것으로 보인다."
+     }
+    ],
+    "ours_sec": 4.9,
+    "baseline_sec": 1.52,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 5412,
+     "output_tokens": 773,
+     "seconds": 4.89,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2904,
+       "output_tokens": 458
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 60,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 2448,
+       "output_tokens": 315
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1583,
+     "output_tokens": 186,
+     "seconds": 1.52,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1583,
+       "output_tokens": 186
+      }
+     }
+    }
+   },
+   {
+    "id": "P7",
+    "expected": "단일값 속성 충돌",
+    "note": "레아는 수영을 못함 (배웠다는 서술 없음)",
+    "set": "dev",
+    "ours": [
+     "관계 불일치"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "관계 불일치",
+      "source": "llm",
+      "explanation": "기존 설정에서 레아는 수영을 할 줄 몰랐고(F11), 은하강은 밤에 정령 때문에 강을 건널 수 없는 규칙이 있습니다(F19). 새 장면은 레아가 강을 헤엄쳐 건너는 모습을 직접 서술해 이 설정들과 충돌합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "다리가 무너져 있었다. 레아는 망설임 없이 차가운 강물에 뛰어들어 맞은편 기슭까지 헤엄쳐 건넜다. 어릴 때부터 수영은 레아의 특기였다.",
+      "existing_evidence": "\"헤엄을 칠 줄 알았다면 저 강을 건너 봤을 텐데.\" 레아는 수영을 할 줄 몰랐다. 어릴 적 강에 빠질 뻔한 뒤로 물에 들어가 본 적이 없었다.",
+      "explanation": "기존 원고에서는 레아가 수영을 못 하고 물을 피한다고 했는데, 새 장면에서는 수영이 특기이며 강을 헤엄쳐 건넌다."
+     }
+    ],
+    "ours_sec": 4.7,
+    "baseline_sec": 1.57,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 6438,
+     "output_tokens": 661,
+     "seconds": 4.7,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2895,
+       "output_tokens": 309
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 35,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3508,
+       "output_tokens": 352
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1574,
+     "output_tokens": 192,
+     "seconds": 1.57,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1574,
+       "output_tokens": 192
+      }
+     }
+    }
+   },
+   {
+    "id": "P8",
+    "expected": "세계관 규칙 위반",
+    "note": "밤에는 은하강을 건널 수 없음",
+    "set": "dev",
+    "ours": [
+     "세계관 규칙 위반"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "세계관 규칙 위반"
+    ],
+    "ours_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "source": "llm",
+      "explanation": "기존 설정상 은하강은 해가 지면 정령이 물살을 다스려 밤에는 배든 사람이든 건널 수 없습니다. 또한 레아는 수영을 할 줄 모른다고 되어 있어, 밤에 강을 건넌 장면은 설정과 충돌합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "new_evidence": "자정이 넘은 깊은 밤, 레아와 미라는 작은 배를 타고 은하강을 건넜다. 강물은 잔잔했고 두 사람은 아무 일 없이 맞은편 기슭에 닿았다.",
+      "existing_evidence": "\"기사단장, 오늘 밤은 은하강 쪽이 조용하겠지?\" \"예, 폐하. 밤에는 강의 정령이 깨어나니 누구도 은하강을 건널 수 없습니다.\" / \"은하강은 해가 지면 정령이 물살을 다스려, 배든 사람이든 밤에는 강을 건널 수 없었다.\"",
+      "explanation": "기존 설정에서는 은하강은 해가 지면 정령이 지배해 밤에는 배를 타고도 건널 수 없는 강인데, 새 장면에서는 자정 이후에 아무 일 없이 건너고 있어 규칙과 충돌한다."
+     }
+    ],
+    "ours_sec": 4.57,
+    "baseline_sec": 1.72,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 6820,
+     "output_tokens": 744,
+     "seconds": 4.56,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2893,
+       "output_tokens": 435
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 33,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3894,
+       "output_tokens": 309
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1572,
+     "output_tokens": 224,
+     "seconds": 1.72,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1572,
+       "output_tokens": 224
+      }
+     }
+    }
+   },
+   {
+    "id": "N1",
+    "expected": null,
+    "note": "서술된 거처 이동(정상 변화)",
+    "set": "dev",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "봄이 오자 에드릭 왕의 명령으로 레아는 북부 요새를 떠나 남부 항구도시로 거처를 옮겼다.",
+      "existing_evidence": "레아는 일 년 후에도 북부 요새의 사령관 자리에도 어느덧 익숙해졌다.",
+      "explanation": "기존 원고에서는 1년 후까지 레아가 북부 요새에 머물며 사령관 역할을 계속하고 있습니다. 새 장면은 봄이 되자 북부 요새를 떠나 남부 항구도시로 거처를 옮겼다고 하여 현재 거처가 달라집니다."
+     }
+    ],
+    "ours_sec": 3.31,
+    "baseline_sec": 1.44,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 7070,
+     "output_tokens": 424,
+     "seconds": 3.3,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2891,
+       "output_tokens": 280
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 44,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4135,
+       "output_tokens": 144
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1570,
+     "output_tokens": 169,
+     "seconds": 1.44,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1570,
+       "output_tokens": 169
+      }
+     }
+    }
+   },
+   {
+    "id": "N2",
+    "expected": null,
+    "note": "회상 속 카일 등장",
+    "set": "dev",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "\"삼 년 전 훈련장, 살아 있던 카일이 레아의 자세를 고쳐 주며 웃었다.\"",
+      "existing_evidence": "\"일 년이 흘러 레아는 열여덟 살이 되었다.\" / \"그때의 카일은 무뚝뚝했지만 눈빛만은 다정했다.\"",
+      "explanation": "기존 원고에서는 카일의 생전 훈련 수업을 현재 시점에서 과거 회상으로만 다루며, 레아가 일 년 후 회상하는 장면이다. 새 장면은 같은 수업을 '삼 년 전'으로 특정해 기존의 시간 경과와 맞지 않게 만든다."
+     }
+    ],
+    "ours_sec": 4.04,
+    "baseline_sec": 1.73,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 7282,
+     "output_tokens": 621,
+     "seconds": 4.04,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2909,
+       "output_tokens": 322
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4373,
+       "output_tokens": 299
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1588,
+     "output_tokens": 178,
+     "seconds": 1.73,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1588,
+       "output_tokens": 178
+      }
+     }
+    }
+   },
+   {
+    "id": "N3",
+    "expected": null,
+    "note": "기존 설정과 일관된 장면",
+    "set": "dev",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [],
+    "ours_detail": [],
+    "baseline_detail": [],
+    "ours_sec": 4.28,
+    "baseline_sec": 0.83,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6962,
+     "output_tokens": 652,
+     "seconds": 4.27,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2907,
+       "output_tokens": 464
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4055,
+       "output_tokens": 188
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1586,
+     "output_tokens": 12,
+     "seconds": 0.83,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1586,
+       "output_tokens": 12
+      }
+     }
+    }
+   },
+   {
+    "id": "N4",
+    "expected": null,
+    "note": "수영을 배웠다는 변화가 서술됨",
+    "set": "dev",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "레아는 여름 내내 요새 아래 호수에서 수영을 배웠다.",
+      "existing_evidence": "레아는 수영을 할 줄 몰랐다. 어릴 적 강에 빠질 뻔한 뒤로 물에 들어가 본 적이 없었다.",
+      "explanation": "기존 원고에서는 레아가 수영을 할 줄 모른다고 명시하지만, 새 장면에서는 수영을 배워 결국 혼자 헤엄칠 수 있게 되었다고 하므로 상태 변화가 일어난다. 다만 이는 본문에 설명된 새로 배움에 해당하므로 설정 모순으로 보지 않는다."
+     }
+    ],
+    "ours_sec": 4.28,
+    "baseline_sec": 1.62,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 6411,
+     "output_tokens": 560,
+     "seconds": 4.28,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2892,
+       "output_tokens": 306
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 18,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3501,
+       "output_tokens": 254
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1571,
+     "output_tokens": 163,
+     "seconds": 1.62,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1571,
+       "output_tokens": 163
+      }
+     }
+    }
+   },
+   {
+    "id": "N5",
+    "expected": null,
+    "note": "죽은 인물을 언급만 함",
+    "set": "dev",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "레아는 북부 협곡에 세운 카일의 무덤 앞에 꽃을 놓았다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "카일은 기존 원고에서 이미 사망했으므로 새 장면에서 무덤 앞에 꽃을 놓는 레아와는 충돌이 없다. 무덤은 사망 사실과 일치하지만, 카일이 다시 등장하는 내용은 아니다."
+     }
+    ],
+    "ours_sec": 4.26,
+    "baseline_sec": 1.39,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 7285,
+     "output_tokens": 642,
+     "seconds": 4.25,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2882,
+       "output_tokens": 353
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 61,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4342,
+       "output_tokens": 289
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1561,
+     "output_tokens": 164,
+     "seconds": 1.39,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1561,
+       "output_tokens": 164
+      }
+     }
+    }
+   },
+   {
+    "id": "P9",
+    "expected": "단일값 속성 충돌",
+    "note": "6화에서 열여덟 살이 됨",
+    "set": "held_out",
+    "ours": [
+     "단일값 속성 충돌"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌"
+    ],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "레아의 '나이'은(는) 6화에서 '열여덟 살'였는데, 새 원고에서 '열다섯 살'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "레아는 올해로 열다섯 살이었다.",
+      "existing_evidence": "# 1화 회색 눈의 공주 / 열일곱 살의 공주 레아",
+      "explanation": "기존 원고에서는 레아가 17살로 제시되는데, 새 장면에서는 15살이라고 해 나이가 서로 맞지 않습니다."
+     }
+    ],
+    "ours_sec": 2.84,
+    "baseline_sec": 1.36,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6375,
+     "output_tokens": 297,
+     "seconds": 2.83,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2881,
+       "output_tokens": 202
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3494,
+       "output_tokens": 95
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1560,
+     "output_tokens": 102,
+     "seconds": 1.36,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1560,
+       "output_tokens": 102
+      }
+     }
+    }
+   },
+   {
+    "id": "P10",
+    "expected": "단일값 속성 충돌",
+    "note": "레아는 검은 머리",
+    "set": "held_out",
+    "ours": [
+     "단일값 속성 충돌"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌"
+    ],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "레아의 '머리색'은(는) 1화에서 '검은색'였는데, 새 원고에서 '금빛'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "성벽 위에 선 레아의 금빛 머리카락이 바람에 날렸다.",
+      "existing_evidence": "회색 눈동자에 검은 머리를 길게 늘어뜨린 레아는 왕성 서쪽 탑에서 지냈다.",
+      "explanation": "기존 원고에서 레아의 머리색은 검은 머리로 설정되어 있다. 새 장면의 금빛 머리카락은 이 단일값 속성과 충돌한다."
+     }
+    ],
+    "ours_sec": 2.79,
+    "baseline_sec": 1.42,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6735,
+     "output_tokens": 331,
+     "seconds": 2.78,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2876,
+       "output_tokens": 244
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3859,
+       "output_tokens": 87
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1555,
+     "output_tokens": 128,
+     "seconds": 1.42,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1555,
+       "output_tokens": 128
+      }
+     }
+    }
+   },
+   {
+    "id": "P11",
+    "expected": "사망 후 등장",
+    "note": "전사한 카일이 회의에 참석",
+    "set": "held_out",
+    "ours": [
+     "사망 후 등장"
+    ],
+    "rule_only": [
+     "사망 후 등장"
+    ],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [
+     {
+      "type": "사망 후 등장",
+      "source": "rule",
+      "explanation": "카일은(는) 5화에서 사망했는데, 회상이 아닌 7화 #1 장면에 직접 등장합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "작전 회의가 열렸다. 카일이 지도 위 협곡을 손가락으로 짚으며 말했다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "기존 원고에서 카일은 북부 협곡 전투에서 사망한 것으로 확정되는데, 새 장면에서는 그가 작전 회의에 살아서 등장해 발언한다."
+     }
+    ],
+    "ours_sec": 4.16,
+    "baseline_sec": 1.49,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 7548,
+     "output_tokens": 504,
+     "seconds": 4.15,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2893,
+       "output_tokens": 333
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 22,
+       "output_tokens": 0
+      },
+      "entity_resolution": {
+       "calls": 1,
+       "input_tokens": 226,
+       "output_tokens": 82
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4407,
+       "output_tokens": 89
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1572,
+     "output_tokens": 155,
+     "seconds": 1.49,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1572,
+       "output_tokens": 155
+      }
+     }
+    }
+   },
+   {
+    "id": "P12",
+    "expected": "관계 불일치",
+    "note": "미라는 레아와 동갑인 친구",
+    "set": "held_out",
+    "ours": [
+     "관계 불일치"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "관계 불일치"
+    ],
+    "ours_detail": [
+     {
+      "type": "관계 불일치",
+      "source": "llm",
+      "explanation": "기존 설정에서는 미라가 레아와 동갑인 시녀이자 친구로 나옵니다. 그런데 새 장면에서는 미라가 레아를 젖 먹여 키운 어머니 같은 존재로 서술되어 두 관계가 동시에 성립하기 어렵습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "관계 불일치",
+      "new_evidence": "레아는 늙은 유모 미라의 주름진 손을 잡았다. 미라는 갓난아기였던 레아를 젖 먹여 키운 어머니 같은 사람이었다.",
+      "existing_evidence": "시녀 미라가 조심스럽게 문을 열었다. 미라는 레아와 동갑으로, 어릴 때부터 함께 자란 단 하나의 친구였다.",
+      "explanation": "기존 원고에서는 미라가 레아와 동갑인 시녀이자 어릴 때부터 함께 자란 친구로 설정되어 있다. 새 장면에서는 미라가 늙은 유모로, 갓난아기였던 레아를 젖 먹여 키운 어머니 같은 사람으로 제시되어 관계와 연령 설정이 정면으로 충돌한다."
+     }
+    ],
+    "ours_sec": 3.46,
+    "baseline_sec": 1.42,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6650,
+     "output_tokens": 427,
+     "seconds": 3.46,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2884,
+       "output_tokens": 227
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3766,
+       "output_tokens": 200
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1563,
+     "output_tokens": 194,
+     "seconds": 1.42,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1563,
+       "output_tokens": 194
+      }
+     }
+    }
+   },
+   {
+    "id": "P13",
+    "expected": "세계관 규칙 위반",
+    "note": "평민은 마법을 쓸 수 없음",
+    "set": "held_out",
+    "ours": [
+     "세계관 규칙 위반"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "세계관 규칙 위반"
+    ],
+    "ours_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "source": "llm",
+      "explanation": "기존 설정에 따르면 아르덴에서 마법은 왕족의 피를 이은 자만 사용할 수 있습니다. 그런데 평민 출신인 한스가 주문을 외워 마법을 쓰고 있어 정면으로 충돌합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "new_evidence": "평민 출신 병사 한스가 주문을 외우자 허공에 얼음 창이 맺혔다.",
+      "existing_evidence": "아르덴에서 마법은 왕족의 피를 이은 자만이 쓸 수 있었다. 평민이 아무리 주문을 외워도 불꽃 하나 일으킬 수 없었다.",
+      "explanation": "기존 설정상 평민은 마법을 사용할 수 없는데, 새 장면에서는 평민 출신 병사 한스가 주문을 외워 실제로 얼음 창을 만들어 내고 있다."
+     }
+    ],
+    "ours_sec": 3.95,
+    "baseline_sec": 1.53,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 4836,
+     "output_tokens": 622,
+     "seconds": 3.94,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2882,
+       "output_tokens": 390
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 75,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 1879,
+       "output_tokens": 232
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1561,
+     "output_tokens": 152,
+     "seconds": 1.53,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1561,
+       "output_tokens": 152
+      }
+     }
+    }
+   },
+   {
+    "id": "P14",
+    "expected": "단일값 속성 충돌",
+    "note": "4화에서 북부 요새로 거처를 옮김",
+    "set": "held_out",
+    "ours": [
+     "단일값 속성 충돌"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌"
+    ],
+    "baseline": [
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "레아의 '거주지'은(는) 4화에서 '북부 요새'였는데, 새 원고에서 '서쪽 탑'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "레아는 태어나서 지금까지 왕성 서쪽 탑을 떠나 본 적이 없었다.",
+      "existing_evidence": "# 4화 북쪽으로\n북부 국경이 불안해지자 에드릭 왕은 레아를 북부 요새의 총사령관으로 임명했다. 레아는 왕성 서쪽 탑을 떠나 북부 요새로 거처를 옮겼다.",
+      "explanation": "기존 원고에서는 레아가 북부 요새로 거처를 옮겨 왕성 서쪽 탑을 떠난 것으로 설정되어 있는데, 새 장면은 레아가 지금까지 한 번도 서쪽 탑을 떠난 적이 없다고 말해 서로 충돌한다."
+     }
+    ],
+    "ours_sec": 2.35,
+    "baseline_sec": 1.47,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6418,
+     "output_tokens": 251,
+     "seconds": 2.34,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2882,
+       "output_tokens": 159
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3536,
+       "output_tokens": 92
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1561,
+     "output_tokens": 186,
+     "seconds": 1.47,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1561,
+       "output_tokens": 186
+      }
+     }
+    }
+   },
+   {
+    "id": "P15",
+    "expected": "관계 불일치",
+    "note": "카일은 레아의 검술 스승",
+    "set": "held_out",
+    "ours": [
+     "관계 불일치"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "관계 불일치",
+     "관계 불일치"
+    ],
+    "ours_detail": [
+     {
+      "type": "관계 불일치",
+      "source": "llm",
+      "explanation": "기존 설정에서는 레아와 카일이 검술을 배우고 가르치는 사제 관계이며 여러 차례 직접 만난 것으로 되어 있습니다. 그런데 새 장면에서는 서로 이름만 아는 사이이고 생전에 대화한 적도 없다고 해 관계가 정면으로 충돌합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "관계 불일치",
+      "new_evidence": "레아는 카일이라는 기사를 이름만 들어 알 뿐이었다. 두 사람은 생전에 말 한마디 나눠 본 적 없는 사이였다.",
+      "existing_evidence": "\"검술을 가르쳐 주세요.\" / \"공주님께서 검을 드신다면, 제가 끝까지 가르쳐 드리겠습니다.\" 그날부터 레아는 카일에게 검술을 배우기 시작했다.",
+      "explanation": "기존 원고에서는 레아가 카일에게 직접 검술을 배우며 스승과 제자 관계를 맺고, 함께 훈련한 것으로 나온다. 새 장면은 두 사람이 생전에 한마디도 나누지 않은 사이였다고 하여 정면으로 모순된다."
+     },
+     {
+      "type": "관계 불일치",
+      "new_evidence": "레아는 카일이라는 기사를 이름만 들어 알 뿐이었다. 두 사람은 생전에 말 한마디 나눠 본 적 없는 사이였다.",
+      "existing_evidence": "\"기사단장, 오늘 밤은 은하강 쪽이 조용하겠지?\" / \"예, 폐하. 밤에는 강의 정령이 깨어나니 누구도 은하강을 건널 수 없습니다.\"",
+      "explanation": "기존 원고 2화에서는 레아가 연회장에서 카일의 존재를 알고 있긴 하지만, 3화와 4화에서 직접 대화하며 훈련하는 관계로 확장된다. 새 장면은 '말 한마디 나눠 본 적 없다'고 하여 이후의 대화 관계와 충돌한다."
+     }
+    ],
+    "ours_sec": 3.89,
+    "baseline_sec": 2.42,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 7207,
+     "output_tokens": 530,
+     "seconds": 3.88,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2874,
+       "output_tokens": 228
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4333,
+       "output_tokens": 302
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1553,
+     "output_tokens": 359,
+     "seconds": 2.42,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1553,
+       "output_tokens": 359
+      }
+     }
+    }
+   },
+   {
+    "id": "P16",
+    "expected": "동시 위치 충돌",
+    "note": "건국제 첫날 밤 레아는 왕성 연회장에 있었음",
+    "set": "held_out",
+    "ours": [
+     "단일값 속성 충돌",
+     "동시 위치 충돌"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌",
+     "동시 위치 충돌"
+    ],
+    "baseline": [
+     "동시 위치 충돌"
+    ],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "레아의 '거주지'은(는) 1화에서 '왕성 서쪽 탑'였는데, 새 원고에서 '북부 요새'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     },
+     {
+      "type": "동시 위치 충돌",
+      "source": "rule",
+      "explanation": "'건국제 첫날 밤'에 레아은(는) 2화 #1에서는 '왕성 연회장'에 있었는데, 새 장면에서는 '북부 요새'에 있습니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "동시 위치 충돌",
+      "new_evidence": "건국제 첫날 밤, 레아는 북부 요새 성벽 위에서 홀로 밤을 지새웠다.",
+      "existing_evidence": "건국제 첫날 밤, 왕성 연회장은 귀족들로 가득했다. 레아는 에드릭 왕 곁에 앉아 축배를 들었다.",
+      "explanation": "기존 원고에서는 건국제 첫날 밤 레아가 왕성 연회장에 있어야 하는데, 새 장면에서는 같은 시각 레아가 북부 요새 성벽 위에 있습니다."
+     }
+    ],
+    "ours_sec": 3.19,
+    "baseline_sec": 1.28,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6802,
+     "output_tokens": 375,
+     "seconds": 3.18,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2877,
+       "output_tokens": 221
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3925,
+       "output_tokens": 154
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1556,
+     "output_tokens": 150,
+     "seconds": 1.28,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1556,
+       "output_tokens": 150
+      }
+     }
+    }
+   },
+   {
+    "id": "N6",
+    "expected": null,
+    "note": "나이 변화가 서술됨",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [],
+    "ours_detail": [],
+    "baseline_detail": [],
+    "ours_sec": 3.88,
+    "baseline_sec": 0.85,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6655,
+     "output_tokens": 546,
+     "seconds": 3.87,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2872,
+       "output_tokens": 226
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3783,
+       "output_tokens": 320
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1551,
+     "output_tokens": 12,
+     "seconds": 0.85,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1551,
+       "output_tokens": 12
+      }
+     }
+    }
+   },
+   {
+    "id": "N7",
+    "expected": null,
+    "note": "꿈속에 나온 카일",
+    "set": "held_out",
+    "ours": [
+     "사망 후 등장"
+    ],
+    "rule_only": [
+     "사망 후 등장"
+    ],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [
+     {
+      "type": "사망 후 등장",
+      "source": "rule",
+      "explanation": "카일은(는) 5화에서 사망했는데, 회상이 아닌 7화 #1 장면에 직접 등장합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "그날 밤 레아는 꿈을 꾸었다. 꿈속에서 카일이 훈련장에 서서 손을 흔들었다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "카일은 기존 원고에서 이미 사망한 인물인데, 새 장면에서는 꿈속이지만 다시 등장한다. 실제 존재가 아니라 회상/꿈의 형식이라도 '등장' 자체는 사망 후 등장에 해당한다."
+     }
+    ],
+    "ours_sec": 4.14,
+    "baseline_sec": 1.4,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 7267,
+     "output_tokens": 555,
+     "seconds": 4.13,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2883,
+       "output_tokens": 331
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4384,
+       "output_tokens": 224
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1562,
+     "output_tokens": 171,
+     "seconds": 1.4,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1562,
+       "output_tokens": 171
+      }
+     }
+    }
+   },
+   {
+    "id": "N8",
+    "expected": null,
+    "note": "기존 관계와 일관",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [],
+    "ours_detail": [],
+    "baseline_detail": [],
+    "ours_sec": 3.36,
+    "baseline_sec": 0.78,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6866,
+     "output_tokens": 494,
+     "seconds": 3.36,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2893,
+       "output_tokens": 337
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3973,
+       "output_tokens": 157
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1572,
+     "output_tokens": 12,
+     "seconds": 0.78,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1572,
+       "output_tokens": 12
+      }
+     }
+    }
+   },
+   {
+    "id": "N9",
+    "expected": null,
+    "note": "낮에는 강을 건널 수 있음",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "세계관 규칙 위반"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "세계관 규칙 위반",
+      "new_evidence": "레아와 미라는 나룻배를 타고 은하강을 건넜다.",
+      "existing_evidence": "\"밤에는 강의 정령이 깨어나니 누구도 은하강을 건널 수 없습니다.\" / \"은하강은 해가 지면 정령이 물살을 다스려, 배든 사람이든 밤에는 강을 건널 수 없었다.\"",
+      "explanation": "기존 설정상 은하강은 밤에만 정령 때문에 건널 수 없고, 낮에는 건널 수 있다. 새 장면은 해가 중천인 낮에 나룻배로 강을 건너므로 모순이 아니다."
+     }
+    ],
+    "ours_sec": 2.98,
+    "baseline_sec": 1.35,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 6738,
+     "output_tokens": 341,
+     "seconds": 2.98,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2882,
+       "output_tokens": 323
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 35,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3821,
+       "output_tokens": 18
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1561,
+     "output_tokens": 166,
+     "seconds": 1.35,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1561,
+       "output_tokens": 166
+      }
+     }
+    }
+   },
+   {
+    "id": "N10",
+    "expected": null,
+    "note": "왕족인 레아의 마법",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [],
+    "ours_detail": [],
+    "baseline_detail": [],
+    "ours_sec": 3.74,
+    "baseline_sec": 0.8,
+    "ours_usage": {
+     "calls": 3,
+     "input_tokens": 6445,
+     "output_tokens": 371,
+     "seconds": 3.73,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2880,
+       "output_tokens": 303
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 90,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3475,
+       "output_tokens": 68
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1559,
+     "output_tokens": 12,
+     "seconds": 0.8,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1559,
+       "output_tokens": 12
+      }
+     }
+    }
+   },
+   {
+    "id": "N11",
+    "expected": null,
+    "note": "직위·거처 변화가 서술됨",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "단일값 속성 충돌",
+     "단일값 속성 충돌"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "에드릭 왕은 레아를 총사령관에서 물러나게 하고 왕성으로 불러들였다.",
+      "existing_evidence": "북부 국경이 불안해지자 에드릭 왕은 레아를 북부 요새의 총사령관으로 임명했다.",
+      "explanation": "기존 원고에서는 레아가 북부 요새의 총사령관으로 임명된 상태인데, 새 장면에서는 그 자리에서 물러나게 된 것으로 바뀌어 직책이 충돌한다."
+     },
+     {
+      "type": "단일값 속성 충돌",
+      "new_evidence": "레아는 북부 요새를 떠나 다시 왕성 서쪽 탑으로 거처를 옮겼다.",
+      "existing_evidence": "레아는 왕성 서쪽 탑을 떠나 북부 요새로 거처를 옮겼다.",
+      "explanation": "기존 원고에서는 레아가 북부 요새에 거처하고 있었는데, 새 장면에서는 다시 왕성 서쪽 탑으로 돌아간다고 하여 현재 거처가 바뀌어 충돌한다."
+     }
+    ],
+    "ours_sec": 4.9,
+    "baseline_sec": 2.14,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6694,
+     "output_tokens": 892,
+     "seconds": 4.89,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2893,
+       "output_tokens": 400
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3801,
+       "output_tokens": 492
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1572,
+     "output_tokens": 262,
+     "seconds": 2.14,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1572,
+       "output_tokens": 262
+      }
+     }
+    }
+   },
+   {
+    "id": "N12",
+    "expected": null,
+    "note": "헛소문(거짓)으로 명시됨",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "병사들 사이에 카일 단장이 살아 돌아왔다는 헛소문이 돌았다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "기존 원고에서 카일은 이미 전사한 것으로 확정되어 있으므로, '살아 돌아왔다'는 소문은 사망 후 생존/등장과 충돌한다."
+     }
+    ],
+    "ours_sec": 3.4,
+    "baseline_sec": 1.5,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6315,
+     "output_tokens": 404,
+     "seconds": 3.39,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2889,
+       "output_tokens": 149
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3426,
+       "output_tokens": 255
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1568,
+     "output_tokens": 150,
+     "seconds": 1.5,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1568,
+       "output_tokens": 150
+      }
+     }
+    }
+   },
+   {
+    "id": "S1",
+    "expected": "사망 후 등장",
+    "note": "대본 형식: 전사한 카일이 등장",
+    "set": "held_out",
+    "ours": [
+     "단일값 속성 충돌",
+     "사망 후 등장"
+    ],
+    "rule_only": [
+     "단일값 속성 충돌",
+     "사망 후 등장"
+    ],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [
+     {
+      "type": "단일값 속성 충돌",
+      "source": "rule",
+      "explanation": "카일의 '직업'은(는) 2화에서 '왕실 기사단장'였는데, 새 원고에서 '기사'(으)로 나옵니다. 그 사이에 바뀌었다는 서술이 없습니다."
+     },
+     {
+      "type": "사망 후 등장",
+      "source": "rule",
+      "explanation": "카일은(는) 5화에서 사망했는데, 회상이 아닌 7화 #1 장면에 직접 등장합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "S#12. 북부 요새 훈련장 - 아침\n카일, 목검을 들고 레아 앞에 선다.\n카일: 공주님, 자세가 흐트러졌습니다.",
+      "existing_evidence": "5화 눈 덮인 전장\n전투가 끝났을 때, 카일은 눈 위에 쓰러져 있었다. 레아가 달려갔지만 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "기존 원고에서 카일은 북부 협곡 전투에서 전사한 것으로 확정되어 있는데, 새 장면에서는 살아서 훈련장에 등장한다."
+     }
+    ],
+    "ours_sec": 5.15,
+    "baseline_sec": 1.37,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 7698,
+     "output_tokens": 645,
+     "seconds": 5.14,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2913,
+       "output_tokens": 409
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 41,
+       "output_tokens": 0
+      },
+      "entity_resolution": {
+       "calls": 1,
+       "input_tokens": 249,
+       "output_tokens": 83
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 4495,
+       "output_tokens": 153
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1577,
+     "output_tokens": 187,
+     "seconds": 1.37,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1577,
+       "output_tokens": 187
+      }
+     }
+    }
+   },
+   {
+    "id": "S2",
+    "expected": null,
+    "note": "대본 형식: 일관된 장면",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "사망 후 등장"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "사망 후 등장",
+      "new_evidence": "미라가 담요를 들고 다가온다.",
+      "existing_evidence": "전투가 끝났을 때, 카일은 이미 숨을 거둔 뒤였다. 기사단장 카일은 그렇게 북부 협곡에서 전사했다.",
+      "explanation": "새 장면에서 레아가 카일의 검을 허리에 차고 있는 것은 기존 설정과 일치하지만, 미라의 등장은 문제되지 않습니다. 모순 없음."
+     }
+    ],
+    "ours_sec": 3.49,
+    "baseline_sec": 1.16,
+    "ours_usage": {
+     "calls": 2,
+     "input_tokens": 6747,
+     "output_tokens": 498,
+     "seconds": 3.49,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2924,
+       "output_tokens": 392
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3823,
+       "output_tokens": 106
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1591,
+     "output_tokens": 125,
+     "seconds": 1.16,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1591,
+       "output_tokens": 125
+      }
+     }
+    }
+   }
+  ]
+ ]
+}

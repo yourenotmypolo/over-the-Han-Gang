@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Over the Han-Gang · 설정 모순 검사기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+KR:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<meta name="theme-color" content="#F4F1E8">
+<script src="/static/vendor/cytoscape.min.js"></script>
+<style>
+  /* docs/brand-guidelines.md 의 '편집자의 교정지' 토큰. primitive → semantic → component 순서. */
+  :root{
+    /* primitive */
+    --paper:#F4F1E8; --sheet:#FBFAF5; --paper-deep:#EAE5D7; --rule:#D8D1BF; --rule-strong:#BDB49F;
+    --ink:#1B1A17; --ink-soft:#4B4840; --graphite:#6F6B60;
+    --red-pen:#C2321F; --red-wash:#F5E2DB; --blue-pencil:#2D4F80; --blue-wash:#E3E9F2; --ochre:#94600F; --ochre-wash:#F3E8D2;
+    --f-serif:"Noto Serif KR","Batang","AppleMyungjo",serif;
+    --f-sans:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    --f-mono:"IBM Plex Mono","Consolas","D2Coding",monospace;
+    /* semantic */
+    --bg:var(--paper); --surface:var(--sheet); --text:var(--ink); --text-2:var(--ink-soft); --muted:var(--graphite); --line:var(--rule);
+    --action:var(--ink); --action-hover:#000; --on-action:var(--sheet);
+    --danger:var(--red-pen); --danger-soft:var(--red-wash); --note:var(--blue-pencil); --note-soft:var(--blue-wash);
+    --warn:var(--ochre); --warn-soft:var(--ochre-wash);
+    /* component */
+    --radius:2px; --header-h:64px; --ease:cubic-bezier(.2,.7,.2,1); --t:160ms;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;font-family:var(--f-sans);color:var(--text);background:var(--bg);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  :focus-visible{outline:2px solid var(--note);outline-offset:2px}
+  .mono{font-family:var(--f-mono);font-feature-settings:"zero" 0;letter-spacing:0}
+  .eyebrow{font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+  /* 헤더: 교정지 머리 */
+  header{height:var(--header-h);display:flex;align-items:center;gap:18px;padding:0 24px;background:var(--bg);border-bottom:1px solid var(--ink)}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand .mark{width:30px;height:30px;background:var(--ink);display:grid;place-items:center;flex:none}
+  .brand .mark svg{width:20px;height:20px;fill:none;stroke-linecap:round}
+  header h1{font-family:var(--f-serif);font-size:20px;font-weight:700;margin:0;letter-spacing:-.01em;white-space:nowrap}
+  header .sub{padding-left:18px;border-left:1px solid var(--line);color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #status{margin-left:auto;display:flex;align-items:center;gap:16px;font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap}
+  #status b{color:var(--text);font-weight:500}
+  #status .live::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;background:var(--text);vertical-align:1px}
+  #status .live.off::before{background:var(--warn)}
+  #status .bad{color:var(--danger)}
+
+  /* 3단 */
+  main{display:grid;grid-template-columns:minmax(330px,380px) minmax(0,1fr) minmax(320px,400px);height:calc(100vh - var(--header-h))}
+  .col{overflow:auto;background:var(--surface);border-right:1px solid var(--line)}
+  .col.right{border-right:none;border-left:1px solid var(--line)}
+
+  /* 탭: 번호 붙은 목차 */
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:sticky;top:0;z-index:2;background:var(--surface);border-bottom:1px solid var(--line)}
+  .tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 12px 12px;border:none;border-right:1px solid var(--line);background:none;
+    font:inherit;font-size:13px;color:var(--muted);cursor:pointer;text-align:left;position:relative;transition:color var(--t) var(--ease),background var(--t) var(--ease)}
+  .tabs button:last-child{border-right:none}
+  .tabs button .n{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em}
+  .tabs button:hover{color:var(--text);background:var(--paper)}
+  .tabs button.on{color:var(--text);font-weight:600}
+  .tabs button.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--text)}
+  .tabs button.on .n{color:var(--danger)}
+
+  .pane{display:none;padding:20px 20px 28px}
+  .pane.on{display:block}
+  .pane .lead{margin:0 0 18px;font-family:var(--f-serif);font-size:15px;line-height:1.65;color:var(--text-2)}
+  label{display:block;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--muted);margin:16px 0 6px}
+  .hint{letter-spacing:0;color:var(--muted);opacity:.85}
+  textarea,input,select{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--rule-strong);border-radius:var(--radius);background:#fff;color:var(--text);
+    transition:border-color var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+  input,select{min-height:40px}
+  textarea:focus,input:focus,select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+  textarea{min-height:250px;resize:vertical;font-family:var(--f-serif);font-size:14px;line-height:1.8;padding:12px 14px;
+    background:#fff repeating-linear-gradient(transparent 0 calc(1.8em - 1px), #EFEADF calc(1.8em - 1px) 1.8em);background-position:0 12px;background-attachment:local}
+  input[type=file]{padding:8px;font-size:12px;color:var(--muted);background:var(--paper);border-style:dashed}
+  input[type=range]{min-height:auto;padding:0;border:none;accent-color:var(--ink);cursor:pointer;background:none}
+  input[type=checkbox]{width:15px;height:15px;min-height:auto;accent-color:var(--ink);cursor:pointer}
+  .row{display:flex;gap:10px;align-items:flex-end}
+  .row > *{flex:1;min-width:0}
+  .row > div > label{margin-top:0}
+  .actions{display:flex;gap:8px;margin-top:16px}
+  .labelrow{display:flex;justify-content:space-between;align-items:flex-end}
+
+  button.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;width:100%;padding:0 16px;border-radius:var(--radius);
+    border:1px solid var(--action);background:var(--action);color:var(--on-action);font:inherit;font-weight:600;letter-spacing:.01em;cursor:pointer;
+    transition:background var(--t) var(--ease),transform 80ms var(--ease)}
+  button.btn::after{content:"→";font-family:var(--f-mono);font-weight:400;transition:transform var(--t) var(--ease)}
+  button.btn:hover{background:var(--action-hover)}
+  button.btn:hover::after{transform:translateX(3px)}
+  button.btn:active{transform:translateY(1px)}
+  button.btn.ghost{background:transparent;color:var(--text);border-color:var(--rule-strong);font-weight:500;justify-content:center}
+  button.btn.ghost::after{content:none}
+  button.btn.ghost:hover{border-color:var(--ink);background:var(--paper)}
+  button.btn:disabled{opacity:.5;cursor:progress;transform:none}
+  button.btn.sm{min-height:30px;width:auto;padding:0 10px;font-size:12px}
+  button.link{border:none;background:none;padding:0;font:inherit;font-size:12px;color:var(--note);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  button.link:hover{color:var(--text)}
+
+  .bar{height:2px;background:var(--line);overflow:hidden;margin-top:14px;display:none}
+  .bar i{display:block;height:100%;background:var(--danger);width:0;transition:width .3s var(--ease)}
+  .msg{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-top:8px;min-height:18px}
+  .msg.err,.err{color:var(--danger)}
+
+  /* 가운데: 그래프 = 대지 */
+  .center{position:relative;min-width:0;overflow:hidden;background:var(--bg);
+    background-image:radial-gradient(circle, #D9D2C1 1px, transparent 1.2px);background-size:22px 22px}
+  #cy{position:absolute;inset:0 0 76px 0}
+  .toolbar{position:absolute;top:14px;left:16px;right:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;pointer-events:none}
+  .legend,.toggle,.zoom{pointer-events:auto;background:var(--surface);border:1px solid var(--line)}
+  .legend{display:flex;align-items:center;gap:14px;height:34px;padding:0 12px;font-size:12px;color:var(--text-2);white-space:nowrap}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend svg{width:11px;height:11px}
+  .toggle{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;margin:0;font-family:var(--f-sans);font-size:12px;letter-spacing:0;color:var(--text-2);cursor:pointer}
+  .toggle:hover{border-color:var(--ink)}
+  .zoom{margin-left:auto;display:flex}
+  .zoom button{width:34px;height:34px;border:none;background:none;color:var(--text);cursor:pointer;font-family:var(--f-mono);font-size:15px;display:grid;place-items:center;transition:background var(--t) var(--ease)}
+  .zoom button + button{border-left:1px solid var(--line)}
+  .zoom button:hover{background:var(--paper)}
+  .slider{position:absolute;left:0;right:0;bottom:0;height:76px;background:var(--surface);border-top:1px solid var(--line);display:flex;align-items:center;gap:20px;padding:0 24px}
+  .slider .ep{font-family:var(--f-serif);font-weight:700;font-size:26px;min-width:84px;line-height:1;font-variant-numeric:tabular-nums}
+  .slider .ep small{font-family:var(--f-mono);font-weight:400;font-size:11px;color:var(--muted);display:block;margin-top:4px;letter-spacing:.06em}
+  .slider .track{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+  .slider .ticks{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+  .slider .cap{font-size:12px;color:var(--muted);max-width:190px;line-height:1.45}
+
+  /* 오른쪽: 교정 메모 */
+  #side .pane{padding:20px}
+  h3{font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.08em;margin:22px 0 10px;color:var(--muted);text-transform:uppercase}
+  h3.title{display:flex;align-items:baseline;justify-content:space-between;font-family:var(--f-serif);font-size:20px;font-weight:700;color:var(--text);letter-spacing:-.01em;text-transform:none;margin:0 0 4px}
+  h3.title .count{font-family:var(--f-mono);font-size:12px;font-weight:400;color:var(--danger);letter-spacing:.04em}
+  .summary{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0 18px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+  .summary div{padding:10px 0 9px}
+  .summary div + div{padding-left:12px;border-left:1px solid var(--line)}
+  .summary b{display:block;font-family:var(--f-mono);font-size:17px;font-weight:500}
+  .summary small{color:var(--muted);font-size:11px}
+  .card{position:relative;padding:16px 0 18px 18px;margin:0;border-top:1px solid var(--line);cursor:pointer;transition:background var(--t) var(--ease)}
+  .card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:2px;background:var(--rule-strong);transition:background var(--t) var(--ease)}
+  .card.sev-high::before{background:var(--danger)}
+  .card.sev-mid::before{background:var(--warn)}
+  .card:hover{background:linear-gradient(90deg, var(--paper), transparent 85%)}
+  .card.sel{background:linear-gradient(90deg, var(--danger-soft), transparent 90%)}
+  .card.sel::before{width:3px}
+  .card.intended{opacity:.5}
+  .card .head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card .no{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+  .tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.02em;color:var(--text-2)}
+  .tag + .tag::before{content:"/";margin-right:8px;color:var(--rule-strong)}
+  .tag.high{color:var(--danger);font-weight:500}
+  .tag.mid{color:var(--warn);font-weight:500}
+  .tag.src{color:var(--muted)}
+  .card h4{margin:6px 0 4px;font-family:var(--f-serif);font-size:17px;font-weight:700}
+  .card p{margin:4px 0;line-height:1.65;color:var(--text-2)}
+  .quote{margin:10px 0;padding:2px 0 2px 12px;border-left:1px solid var(--rule-strong);font-family:var(--f-serif);font-size:14px;line-height:1.7;color:var(--text)}
+  .quote small{display:block;font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-bottom:2px;letter-spacing:.02em}
+  .quote.new{border-left-color:var(--danger)}
+  .quote.new .mark{background:linear-gradient(transparent 62%, var(--danger-soft) 62%);text-decoration:underline wavy var(--danger);text-decoration-thickness:1px;text-underline-offset:4px}
+  .sugg{margin:12px 0 0;padding:10px 12px;background:var(--note-soft);color:var(--note);font-size:13px;line-height:1.6}
+  .sugg::before{content:"제안";display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;margin-bottom:2px;opacity:.8}
+  .card .acts{margin-top:12px;display:flex;gap:6px}
+  .path{font-family:var(--f-mono);font-size:12px;color:var(--text-2);margin:6px 0}
+  .path b{font-family:var(--f-sans);font-size:14px;color:var(--text)}
+  .attr{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .attr .v{text-align:right;font-family:var(--f-serif)}
+  .attr .ep{font-family:var(--f-mono);color:var(--muted);font-size:11px;white-space:nowrap}
+  .attr.old{color:var(--muted)}
+  .attr.old .v{text-decoration:line-through;text-decoration-color:var(--danger)}
+  .answer{margin-top:14px;padding:14px 16px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-family:var(--f-serif);font-size:15px;line-height:1.8;white-space:pre-wrap}
+  .empty{color:var(--muted);font-size:13px;padding:6px 0}
+  .placeholder{padding:28px 4px}
+  .placeholder .eyebrow{display:block;margin-bottom:10px}
+  .placeholder p{margin:0;font-family:var(--f-serif);font-size:18px;line-height:1.6;color:var(--text)}
+  .placeholder p + p{margin-top:12px;font-family:var(--f-sans);font-size:13px;color:var(--muted)}
+  .entity-head .eyebrow{display:block}
+  .entity-head h2{margin:6px 0 4px;font-family:var(--f-serif);font-size:26px;font-weight:700;letter-spacing:-.01em}
+  .entity-head p{margin:0 0 4px;color:var(--text-2)}
+
+  @media (max-width:1180px){
+    main{grid-template-columns:minmax(300px,340px) minmax(0,1fr) minmax(290px,330px)}
+    header .sub,.slider .cap,#status .opt{display:none}
+    .tabs button{padding:12px 8px 10px;font-size:12px}
+  }
+  @media (max-width:900px){
+    main{display:block;height:auto}
+    .col,.col.right{border:none;border-bottom:1px solid var(--line);overflow:visible}
+    .center{height:70vh;min-height:420px}
+    .legend{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9c3-2.4 6 2.4 9 0s6 2.4 9 0M3 15c3-2.4 6 2.4 9 0s6 2.4 9 0" stroke="#FBFAF5" stroke-width="1.6"/><path d="M5 20 19 4" stroke="#E0472F" stroke-width="2.2"/></svg></span>
+    <h1>Over the Han-Gang</h1>
+  </div>
+  <span class="sub">연재 원고의 설정을 회차별로 기억하고, 어긋난 곳에 빨간 펜을 긋습니다</span>
+  <div id="status" aria-live="polite">불러오는 중…</div>
+</header>
+<main>
+  <section class="col">
+    <div class="tabs" role="tablist">
+      <button data-t="build" role="tab" aria-selected="true" class="on"><span class="n">01</span>설정 구축</button>
+      <button data-t="check" role="tab" aria-selected="false"><span class="n">02</span>모순 검사</button>
+      <button data-t="qa" role="tab" aria-selected="false"><span class="n">03</span>질의응답</button>
+      <button data-t="branch" role="tab" aria-selected="false"><span class="n">04</span>분기 검증</button>
+    </div>
+
+    <div class="pane on" id="p-build">
+      <p class="lead">원고를 회차·장면으로 나눠 인물·장소·사건과 그 유효 기간을 그래프로 만듭니다.</p>
+      <div class="row">
+        <div><label>형식</label>
+          <select id="b-fmt"><option value="novel">소설</option><option value="script">대본</option></select></div>
+        <div><label>&nbsp;</label><button class="btn ghost" onclick="loadSample($('#b-fmt').value === 'script' ? 'sample_script.txt' : 'sample_manuscript.md','b-text')">샘플 원고 불러오기</button></div>
+      </div>
+      <label for="b-text">원고 <span class="hint">· 회차 "# 1화", 장면 "***"</span></label>
+      <textarea id="b-text" placeholder="원고를 붙여 넣거나 파일을 선택하세요"></textarea>
+      <input type="file" id="b-file" accept=".txt,.md" style="margin-top:8px" aria-label="원고 파일 선택">
+      <div class="actions"><button class="btn" id="b-go">그래프 구축</button></div>
+      <div class="bar" id="b-bar"><i></i></div>
+      <div class="msg" id="b-msg"></div>
+      <div id="b-result"></div>
+    </div>
+
+    <div class="pane" id="p-check">
+      <p class="lead">새 원고를 기존 그래프와 대조합니다. 결과는 그래프에 반영하기 전까지 저장되지 않습니다.</p>
+      <div class="row">
+        <div><label>형식</label>
+          <select id="c-fmt"><option value="novel">소설</option><option value="script">대본</option></select></div>
+        <div><label for="c-ep">회차 번호 <span class="hint">· 본문에 없을 때</span></label><input id="c-ep" type="number" value="7" min="1"></div>
+      </div>
+      <div class="labelrow"><label for="c-text">새로 쓴 원고</label><button class="link" onclick="loadSample('sample_check.md','c-text')">샘플 새 원고</button></div>
+      <textarea id="c-text" placeholder="검사할 새 회차·장면"></textarea>
+      <div class="actions"><button class="btn" id="c-go">모순 검사</button></div>
+      <div class="bar" id="c-bar"><i></i></div>
+      <div class="msg" id="c-msg"></div>
+    </div>
+
+    <div class="pane" id="p-qa">
+      <p class="lead">그래프를 탐색해 답하고, 근거가 된 회차와 원문을 함께 보여 줍니다.</p>
+      <label for="q-text">질문</label>
+      <textarea id="q-text" style="min-height:80px" placeholder="예: 레아가 검술을 배운 게 몇 화야?"></textarea>
+      <div class="actions"><button class="btn" id="q-go">질문하기</button></div>
+      <div class="msg" id="q-msg"></div>
+      <div id="q-out"></div>
+    </div>
+
+    <div class="pane" id="p-branch">
+      <p class="lead">분기 시나리오에서 충돌하는 두 설정이 한 번의 플레이에서 실제로 만나는지 검사합니다.</p>
+      <div class="labelrow"><label for="r-text">Ink 스크립트</label><button class="link" onclick="loadSample('sample_branch.ink','r-text')">샘플 불러오기</button></div>
+      <textarea id="r-text" placeholder="Ink 스크립트를 붙여 넣으세요"></textarea>
+      <div class="actions"><button class="btn" id="r-go">경로 검증</button></div>
+      <div class="bar" id="r-bar"><i></i></div>
+      <div class="msg" id="r-msg"></div>
+    </div>
+  </section>
+
+  <section class="center" aria-label="설정 그래프">
+    <div id="cy"></div>
+    <div class="toolbar">
+      <div class="legend" aria-label="범례"><span><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#1B1A17"/></svg>인물</span><span><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1.5" width="9" height="9" fill="#FBFAF5" stroke="#1B1A17" stroke-width="1.5"/></svg>장소</span><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8 11.2 6 6 11.2.8 6Z" fill="#4B4840"/></svg>사물</span><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 1.2h5.6L11.6 6l-2.8 4.8H3.2L.4 6Z" fill="#FBFAF5" stroke="#1B1A17" stroke-width="1.3"/></svg>집단</span><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11.2 10.6H.8Z" fill="#8F8A7D"/></svg>개념</span><span><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.6" fill="#FBFAF5" stroke="#1B1A17" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg>사망</span></div>
+      <label class="toggle"><input type="checkbox" id="rel-only">인물 관계도만</label>
+      <div class="zoom">
+        <button id="z-in" aria-label="확대">+</button>
+        <button id="z-out" aria-label="축소">−</button>
+        <button id="z-fit" aria-label="전체 보기" style="width:auto;padding:0 10px;font-size:11px">전체</button>
+      </div>
+    </div>
+    <div class="slider">
+      <span class="ep"><span id="ep-label">전체</span><small>까지 읽었을 때</small></span>
+      <div class="track">
+        <input type="range" id="ep" min="1" max="1" value="1" aria-label="회차">
+        <div class="ticks"><span id="ep-min">1화</span><span id="ep-max">1화</span></div>
+      </div>
+      <span class="cap">슬라이더를 움직이면 그 시점에 참이던 설정만 남습니다</span>
+    </div>
+  </section>
+
+  <section class="col right" id="side">
+    <div class="pane on" style="display:block">
+      <div id="report"></div>
+      <div id="detail"><div class="placeholder"><span class="eyebrow">교정 메모</span><p>그래프에서 인물이나 장소를 고르면, 그 설정이 몇 화에 생기고 바뀌었는지 여기에 적힙니다.</p><p>모순 검사를 돌리면 이 자리에 빨간 펜 메모가 남습니다.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+// 종류는 색이 아니라 모양으로 구분한다 (docs/brand-guidelines.md, 그래프 표기)
+const C = {ink:css("--ink"), soft:css("--ink-soft"), sheet:css("--sheet"), concept:"#8F8A7D", rule:"#B9B09B", muted:css("--graphite"), red:css("--red-pen"), blue:css("--blue-pencil"), bg:css("--paper")};
+const NODE = {"인물":{shape:"ellipse", fill:C.ink, size:30}, "장소":{shape:"rectangle", fill:C.sheet, border:C.ink, size:20},
+  "사물":{shape:"diamond", fill:C.soft, size:20}, "집단":{shape:"hexagon", fill:C.sheet, border:C.ink, size:22}, "개념":{shape:"triangle", fill:C.concept, size:18}};
+let G = {entities:[], facts:[], scenes:[]}, cy, CHECK = null, selected = null;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
+  document.querySelectorAll("#p-build,#p-check,#p-qa,#p-branch").forEach(p => p.classList.toggle("on", p.id === "p-" + b.dataset.t));
+});
+
+async function api(path, body){
+  const r = await fetch(path, body === undefined ? {} : {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if(!r.ok) throw new Error(j.detail || r.statusText);
+  return j;
+}
+async function loadSample(name, id){ $("#" + id).value = (await api("/api/sample/" + name)).text; }
+$("#b-file").onchange = async e => { const f = e.target.files[0]; if(f) $("#b-text").value = await f.text(); };
+
+async function status(){
+  try{
+    const s = await api("/api/status");
+    $("#status").innerHTML =
+      `<span class="live${s.backend === "neo4j" ? "" : " off"}" title="${esc(s.warning)}">${s.backend === "neo4j" ? "Neo4j" : "파일 저장소"}</span>`
+      + `<span class="opt">엔티티 <b>${s.entities}</b></span><span class="opt">사실 <b>${s.facts}</b></span>`
+      + `<span class="opt">${esc(s.model)}</span>`
+      + (s.has_key ? "" : `<span class="bad">OPENAI_API_KEY 없음</span>`);
+  }catch(e){ $("#status").innerHTML = `<span class="bad">서버 연결 실패</span>`; }
+}
+
+async function runJob(start, bar, msg){
+  const {job_id} = await start();
+  $(bar).style.display = "block";
+  while(true){
+    await new Promise(r => setTimeout(r, 700));
+    const j = await api("/api/jobs/" + job_id);
+    $(bar + " i").style.width = (j.progress * 100) + "%";
+    $(msg).textContent = j.message || "";
+    if(j.status === "done"){ $(bar).style.display = "none"; return j.result; }
+    if(j.status === "error"){ $(bar).style.display = "none"; throw new Error(j.error); }
+  }
+}
+
+function usageHtml(u, sec){
+  return `<div class="summary"><div><b>${sec}s</b><small>처리 시간</small></div><div><b>${u.calls}</b><small>LLM 호출</small></div>
+  <div><b>${(u.input_tokens + u.output_tokens).toLocaleString()}</b><small>토큰</small></div></div>`;
+}
+
+$("#b-go").onclick = async () => {
+  const btn = $("#b-go"); btn.disabled = true; $("#b-msg").classList.remove("err");
+  try{
+    const r = await runJob(() => api("/api/build", {text:$("#b-text").value, format:$("#b-fmt").value, reset:true}), "#b-bar", "#b-msg");
+    const merged = r.merges.filter(m => m.merged);
+    $("#b-msg").textContent = `장면 ${r.scenes}개 → 엔티티 ${r.entities}개, 사실 ${r.facts}개`;
+    $("#b-result").innerHTML = usageHtml(r.usage, r.seconds)
+      + (r.merges.length ? `<h3>엔티티 병합 (임베딩 후보 → LLM 판정)</h3>` + r.merges.map(m =>
+        `<div class="attr"><span>${esc(m.new)} → ${esc(m.candidate)} <span class="ep">유사도 ${m.similarity}</span></span><span class="v">${m.merged ? "병합" : "별개"}</span></div>`).join("") : "");
+    await loadGraph(true);
+  }catch(e){ $("#b-msg").textContent = e.message; $("#b-msg").classList.add("err"); }
+  btn.disabled = false; status();
+};
+
+$("#c-go").onclick = async () => {
+  const btn = $("#c-go"); btn.disabled = true; $("#c-msg").classList.remove("err");
+  try{
+    CHECK = await runJob(() => api("/api/check", {text:$("#c-text").value, format:$("#c-fmt").value, episode:+$("#c-ep").value}), "#c-bar", "#c-msg");
+    $("#c-msg").textContent = `${CHECK.scenes.length}개 장면 검사 완료`;
+    renderReport();
+  }catch(e){ $("#c-msg").textContent = e.message; $("#c-msg").classList.add("err"); }
+  btn.disabled = false;
+};
+
+$("#q-go").onclick = async () => {
+  $("#q-msg").textContent = "그래프 탐색 중…"; $("#q-out").innerHTML = "";
+  try{
+    const r = await api("/api/qa", {question:$("#q-text").value});
+    $("#q-msg").textContent = r.entities.length ? "탐색 시작 노드: " + r.entities.join(", ") : "";
+    $("#q-out").innerHTML = `<div class="answer">${esc(r.answer)}</div><h3>근거</h3>` +
+      (r.citations.map(c => `<div class="quote"><small>[${c.id}] ${esc(c.scene || c.episode + "화")} · ${esc(c.triple)}</small>${esc(c.evidence)}</div>`).join("") || `<p class="empty">인용된 근거 없음</p>`);
+    highlight(r.citations.map(c => c.fact_id), []);
+  }catch(e){ $("#q-msg").textContent = e.message; }
+};
+
+$("#r-go").onclick = async () => {
+  const btn = $("#r-go"); btn.disabled = true; $("#r-msg").classList.remove("err");
+  try{
+    const r = await runJob(() => api("/api/branch", {text:$("#r-text").value}), "#r-bar", "#r-msg");
+    $("#r-msg").textContent = `분기 노드 ${r.nodes.length}개, 간선 ${r.edges.length}개 검사 완료`;
+    const side = (x, cls, cap) => `<div class="quote ${cls}"><small>${cap} · ${esc(x.node)}${x.triple ? " · " + esc(x.triple) : ""}</small>${esc(x.evidence)}</div>`;
+    $("#report").innerHTML = `<h3 class="title">분기 경로 검증<span class="count">${r.conflicts.length}건</span></h3>` + usageHtml(r.usage, r.seconds)
+      + (r.conflicts.length ? "" : `<p class="empty">실제 플레이 경로에서 만나는 충돌이 없습니다.</p>`)
+      + r.conflicts.map((c, i) => `<div class="card sev-high">
+        <div class="head"><span class="no">№ ${String(i + 1).padStart(2, "0")}</span><span class="tag high">도달 가능</span><span class="tag">${esc(c.type)}</span></div>
+        <h4>${esc(c.entity)}</h4>
+        <p>${esc(c.explanation)}</p>
+        <h3 style="margin:12px 0 4px">재현 선택지</h3>
+        <p class="path"><b>${c.choices.map(esc).join(" → ") || "선택 없이 도달"}</b></p>
+        <p class="path">${esc([r.start, ...c.path.map(p => p.to)].filter(n => !n.includes("#")).join(" → "))}</p>
+        ${side(c.a, "", "먼저")}${side(c.b, "new", "나중")}
+        ${c.suggestion ? `<p class="sugg">${esc(c.suggestion)}</p>` : ""}
+      </div>`).join("")
+      + (r.excluded.length ? `<h3>서로 다른 루트라 제외한 항목 (${r.excluded.length})</h3>` + r.excluded.map(c => `<div class="card intended">
+        <div class="head"><span class="tag">${esc(c.type)}</span></div><h4>${esc(c.entity)}</h4><p>${esc(c.reason)}</p>
+        ${side(c.a, "", "루트 A")}${side(c.b, "", "루트 B")}</div>`).join("") : "")
+      + (r.unreachable.length ? `<h3>도달할 수 없는 장면</h3><p class="empty">${r.unreachable.map(esc).join(", ")}</p>` : "");
+  }catch(e){ $("#r-msg").textContent = e.message; $("#r-msg").classList.add("err"); }
+  btn.disabled = false;
+};
+
+function renderReport(){
+  const cs = CHECK.conflicts;
+  const sev = s => s === "높음" ? "high" : s === "중간" ? "mid" : "";
+  $("#report").innerHTML = `<h3 class="title">교정 메모<span class="count">${cs.length}건</span></h3>` + usageHtml(CHECK.usage, CHECK.seconds)
+    + (cs.length ? "" : `<p class="empty">발견된 모순이 없습니다.</p>`)
+    + cs.map((c, i) => `<div class="card sev-${sev(c.severity) || "low"}${c._intended ? " intended" : ""}" data-id="${c.id}">
+      <div class="head"><span class="no">№ ${String(i + 1).padStart(2, "0")}</span><span class="tag ${sev(c.severity)}">${esc(c.severity)}</span><span class="tag">${esc(c.type)}</span><span class="tag src">${c.source === "rule" ? "규칙" : "LLM"}</span></div>
+      <h4>${esc(c.entity_name || "")}</h4>
+      <p>${esc(c.explanation)}</p>
+      ${c.existing.map(f => `<div class="quote"><small>기존 · ${esc(f.scene)} · ${esc(f.triple)}</small>${esc(f.evidence)}</div>`).join("")}
+      <div class="quote new"><small>새 원고</small><span class="mark">${esc(c.new_evidence)}</span></div>
+      ${c.suggestion ? `<p class="sugg">${esc(c.suggestion)}</p>` : ""}
+      <div class="acts"><button class="btn ghost sm" data-int="${c.id}" ${c._intended ? "disabled" : ""}>${c._intended ? "의도됨으로 표시됨" : "의도된 것 (복선·회상·거짓말)"}</button></div>
+    </div>`).join("")
+    + `<button class="btn" id="commit" style="margin:6px 0 16px">이 원고를 그래프에 반영</button>`;
+  document.querySelectorAll("#report .card").forEach(el => el.onclick = ev => {
+    if(ev.target.dataset.int) return;
+    document.querySelectorAll("#report .card").forEach(x => x.classList.toggle("sel", x === el));
+    const c = cs.find(x => x.id === el.dataset.id);
+    highlight(c.existing_fact_ids, c.entity ? [c.entity] : []);
+  });
+  document.querySelectorAll("[data-int]").forEach(b => b.onclick = async () => {
+    await api(`/api/check/${CHECK.check_id}/intended`, {conflict_id:b.dataset.int});
+    cs.find(x => x.id === b.dataset.int)._intended = true; renderReport();
+  });
+  $("#commit").onclick = async () => {
+    await api(`/api/check/${CHECK.check_id}/commit`, {});
+    $("#report").innerHTML = `<p class="empty">새 원고가 그래프에 반영되었습니다.</p>`; CHECK = null;
+    await loadGraph(false); status();
+  };
+}
+
+// ---------------- 그래프 ----------------
+const nameOf = id => (G.entities.find(e => e.id === id) || {}).name || id;
+
+async function loadGraph(relayout){
+  G = await api("/api/graph");
+  const maxEp = Math.max(1, ...G.scenes.map(s => s.episode));
+  const ep = $("#ep"); const wasMax = +ep.value === +ep.max;
+  ep.max = maxEp; if(wasMax || relayout) ep.value = maxEp;
+  const minEp = Math.min(maxEp, ...G.scenes.map(s => s.episode)); ep.min = minEp;
+  $("#ep-min").textContent = minEp + "화"; $("#ep-max").textContent = maxEp + "화";
+  const els = [];
+  G.entities.forEach(e => els.push({data:{id:e.id, label:e.name, type:e.type, first:e.first_episode}}));
+  G.facts.filter(f => f.object_is_entity && G.entities.some(e => e.id === f.object)).forEach(f =>
+    els.push({data:{id:f.id, source:f.subject, target:f.object, label:f.predicate}, classes:f.category === "location" || f.category === "event" ? "moment" : ""}));
+  if(!cy){
+    cy = cytoscape({container:$("#cy"), elements:els, wheelSensitivity:.2, style:[
+      {selector:"node", style:{"label":"data(label)","shape":e => (NODE[e.data("type")] || NODE["개념"]).shape,
+        "background-color":e => (NODE[e.data("type")] || NODE["개념"]).fill,"width":e => (NODE[e.data("type")] || NODE["개념"]).size,"height":e => (NODE[e.data("type")] || NODE["개념"]).size,
+        "border-width":e => (NODE[e.data("type")] || {}).border ? 1.6 : 0,"border-color":C.ink,
+        "color":C.ink,"font-family":getComputedStyle(document.body).fontFamily,"font-size":12,"text-valign":"bottom","text-margin-y":6,
+        "text-background-color":C.bg,"text-background-opacity":.9,"text-background-padding":2}},
+      {selector:"node[type='인물']", style:{"font-weight":700,"font-size":13}},
+      {selector:"node.dead", style:{"background-color":C.sheet,"border-width":1.6,"border-color":C.ink,"border-style":"dashed","color":C.muted}},
+      {selector:"edge", style:{"label":"data(label)","font-size":10,"color":C.muted,"curve-style":"bezier","target-arrow-shape":"triangle","arrow-scale":.7,
+        "width":1,"line-color":C.rule,"target-arrow-color":C.rule,"text-rotation":"autorotate","text-background-color":C.bg,"text-background-opacity":.9}},
+      {selector:"edge.moment", style:{"line-style":"dashed","line-dash-pattern":[4,4]}},
+      {selector:".hidden", style:{"display":"none"}},
+      {selector:"edge.hl", style:{"line-color":C.red,"target-arrow-color":C.red,"width":2.6,"color":C.red,"z-index":9}},
+      {selector:"node.hl", style:{"border-width":3,"border-color":C.red,"color":C.red,"z-index":9}},
+      {selector:".faded", style:{"opacity":.14}},
+      {selector:"node:selected", style:{"border-width":3,"border-color":C.blue}},
+    ]});
+    cy.on("tap", "node", e => showEntity(e.target.id()));
+    cy.on("tap", e => { if(e.target === cy) highlight([], []); });
+  }else{
+    cy.elements().remove(); cy.add(els);
+  }
+  applyEpisode();
+  cy.layout({name:"cose", animate:false, nodeRepulsion:400000, idealEdgeLength:120, nodeOverlap:40, gravity:.3, numIter:2500, padding:50, randomize:true}).run();
+  cy.fit(undefined, 50); if(cy.zoom() > 1.15){ cy.zoom(1.15); cy.center(); }
+}
+
+function factVisible(f, n){
+  if(f.episode > n) return false;
+  if(f.closed_at_episode && f.closed_at_episode <= n) return false;
+  if((f.category === "location" || f.category === "event") && f.episode !== n) return false;
+  return true;
+}
+function isDead(id, n){
+  return G.facts.some(f => f.subject === id && f.predicate.replace(/\s/g,"") === "생사" && ["사망","죽음"].includes(f.object) && factVisible(f, n));
+}
+function applyEpisode(){
+  if(!cy) return;
+  const n = +$("#ep").value;
+  $("#ep-label").textContent = n + "화";
+  const byId = Object.fromEntries(G.facts.map(f => [f.id, f]));
+  const rel = $("#rel-only").checked;   // 인물 관계도: 인물 노드와 인물 사이의 관계 간선만
+  const person = id => (G.entities.find(e => e.id === id) || {}).type === "인물";
+  cy.edges().forEach(e => { const f = byId[e.id()];
+    e.toggleClass("hidden", !factVisible(f, n) || (rel && !(f.category === "relation" && person(f.subject) && person(f.object)))); });
+  cy.nodes().forEach(nd => { nd.toggleClass("hidden", nd.data("first") > n || (rel && nd.data("type") !== "인물")); nd.toggleClass("dead", isDead(nd.id(), n)); });
+  if(selected) showEntity(selected);
+}
+$("#ep").oninput = applyEpisode;
+$("#rel-only").onchange = applyEpisode;
+const zoomBy = k => cy && cy.zoom({level: cy.zoom() * k, renderedPosition: {x: cy.width() / 2, y: cy.height() / 2}});
+$("#z-in").onclick = () => zoomBy(1.25); $("#z-out").onclick = () => zoomBy(0.8);
+$("#z-fit").onclick = () => cy && cy.fit(cy.elements(":visible"), 50);
+
+function highlight(factIds, nodeIds){
+  if(!cy) return;
+  cy.elements().removeClass("hl faded");
+  const ids = new Set(factIds), nodes = new Set(nodeIds);
+  G.facts.filter(f => ids.has(f.id)).forEach(f => { nodes.add(f.subject); if(f.object_is_entity) nodes.add(f.object); });
+  if(!ids.size && !nodes.size) return;
+  // 충돌 사실이 보이도록 슬라이더를 마지막 회차로
+  $("#ep").value = $("#ep").max; applyEpisode();
+  cy.elements().addClass("faded");
+  cy.edges().filter(e => ids.has(e.id())).removeClass("faded").addClass("hl").removeClass("hidden");
+  cy.nodes().filter(n => nodes.has(n.id())).removeClass("faded").addClass("hl");
+}
+
+function showEntity(id){
+  selected = id;
+  const e = G.entities.find(x => x.id === id); if(!e) return;
+  const n = +$("#ep").value;
+  const sc = Object.fromEntries(G.scenes.map(s => [s.id, s]));
+  const fs = G.facts.filter(f => (f.subject === id || f.object === id) && f.episode <= n)
+    .sort((a, b) => a.valid_from - b.valid_from);
+  const row = f => {
+    const other = f.subject === id ? (f.object_is_entity ? nameOf(f.object) : f.object) : nameOf(f.subject) + " →";
+    const old = f.closed_at_episode && f.closed_at_episode <= n;
+    const s = sc[f.scene_id];
+    return `<div class="attr${old ? " old" : ""}" title="${esc(f.evidence)}"><span>${esc(f.predicate)}</span>
+      <span class="v">${esc(other)}<br><span class="ep">${esc(s ? s.label : f.episode + "화")}${s && s.is_flashback ? " · 회상" : ""}${old ? " · " + f.closed_at_episode + "화에 변경" : ""}</span></span></div>`;
+  };
+  const attrs = fs.filter(f => !["location","event"].includes(f.category));
+  const moments = fs.filter(f => ["location","event"].includes(f.category));
+  $("#detail").innerHTML = `<div class="entity-head"><span class="eyebrow">${esc(e.type)} · ${n}화 기준</span><h2>${esc(e.name)}</h2>
+    <p style="color:var(--muted);margin:0 0 4px">${esc(e.description || "")}</p>
+    ${e.aliases.length ? `<p style="font-size:12px;color:var(--muted)">별칭: ${e.aliases.map(esc).join(", ")}</p>` : ""}
+    <h3>설정 (${n}화 기준)</h3>${attrs.map(row).join("") || `<p class="empty">없음</p>`}
+    <h3>등장·사건</h3>${moments.map(row).join("") || `<p class="empty">없음</p>`}`;
+}
+
+status(); loadGraph(true).catch(() => {});
+</script>
+</body>
+</html>
