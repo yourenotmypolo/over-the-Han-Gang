@@ -230,6 +230,7 @@ class Neo4jStore(GraphStore):
         d = dict(p)
         d.setdefault("valid_to", None)
         d.setdefault("closed_at_episode", None)
+        d.setdefault("last_episode", None)  # Neo4j 는 null 속성을 저장하지 않는다
         return _from_dict(Fact, d)
 
     def facts(self):

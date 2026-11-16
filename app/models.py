@@ -19,6 +19,8 @@ def new_id(prefix: str) -> str:
 
 # 순간적인 사실(그 장면에서만 참)과 지속되는 사실(바뀔 때까지 참)을 구분한다.
 MOMENTARY_CATEGORIES = {"location", "event"}
+# 설정이 아니라 원고에 대한 주석인 사실: 복선(thread), 비밀(secret), 인물의 앎(knowledge). 모순 판정 입력에서 뺀다.
+ANNOTATION_CATEGORIES = {"thread", "secret", "knowledge"}
 
 
 @dataclass
@@ -87,6 +89,8 @@ class Fact:
     closed_at_episode: Optional[int] = None  # 몇 화에서 다른 사실로 대체되었는지(서술 순서)
     evidence: str = ""
     intended: bool = False    # 작가가 "의도됨"으로 표시한 사실(복선, 거짓말 등)
+    last_episode: Optional[int] = None  # 복선: 마지막으로 언급된 회차
+    closing_evidence: str = ""          # 복선: 회수된 원문
 
     @property
     def momentary(self) -> bool:

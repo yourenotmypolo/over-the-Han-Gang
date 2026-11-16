@@ -23,6 +23,11 @@ NEO4J_USER = os.getenv("NEO4J_USERNAME", os.getenv("NEO4J_USER", "neo4j"))
 NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "")
 NEO4J_DATABASE = os.getenv("NEO4J_DATABASE", "neo4j")
 
+# 복선 장부: 장면마다 복선 추출 호출을 한 번 더 한다. 0 이면 끈다.
+THREADS_ENABLED = os.getenv("THREADS_ENABLED", "1") != "0"
+# 이만큼 회차가 지나도록 언급되지 않은 열린 복선은 '잠듦'으로 표시
+THREAD_DORMANT_EPISODES = int(os.getenv("THREAD_DORMANT_EPISODES", "20") or 20)
+
 # 엔티티 병합 1단계(임베딩) 후보 임계값
 ER_SIM_THRESHOLD = float(os.getenv("ER_SIM_THRESHOLD", "0.55"))
 

@@ -6,10 +6,22 @@ from app.store import MemoryStore
 
 
 class FakeLLM:
-    def __init__(self, extractions):
+    """extractions: Extraction 응답 큐. scripted: {스키마 클래스: [응답, ...]} 로 다른 호출의 응답을 정한다."""
+
+    def __init__(self, extractions, scripted=None):
         self.q = list(extractions)
+        self.scripted = {k: list(v) for k, v in (scripted or {}).items()}
+        self.calls = []  # [(스키마, user 프롬프트)]
 
     def structured(self, system, user, schema, purpose="", model=None, retries=0):
+        self.calls.append((schema, user))
+        if self.scripted.get(schema):
+            return self.scripted[schema].pop(0)
+        # 순환 import 를 피하려고 이름으로 비교: 응답을 정하지 않은 주석 호출은 빈 결과
+        if schema.__name__ == "XThreadScan":
+            return schema(new_threads=[], resolved=[], mentioned=[])
+        if schema.__name__ == "XKnowledgeScan":
+            return schema(new_secrets=[], learns=[], uses=[])
         if schema is Extraction:
             return self.q.pop(0)
         if schema is XJudgement:
