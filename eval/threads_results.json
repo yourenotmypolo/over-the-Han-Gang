@@ -1,0 +1,305 @@
+{
+ "truth": [
+  {
+   "key": "letter",
+   "kind": "수수께끼",
+   "keywords": [
+    "편지",
+    "봉투"
+   ],
+   "opened_episode": 1,
+   "resolved_episode": null
+  },
+  {
+   "key": "seal",
+   "kind": "수수께끼",
+   "keywords": [
+    "도장"
+   ],
+   "opened_episode": 2,
+   "resolved_episode": 6
+  },
+  {
+   "key": "sea",
+   "kind": "약속",
+   "keywords": [
+    "바다"
+   ],
+   "opened_episode": 2,
+   "resolved_episode": 8
+  },
+  {
+   "key": "ring",
+   "kind": "물건",
+   "keywords": [
+    "반지"
+   ],
+   "opened_episode": 3,
+   "resolved_episode": null
+  },
+  {
+   "key": "mask",
+   "kind": "수수께끼",
+   "keywords": [
+    "가면"
+   ],
+   "opened_episode": 4,
+   "resolved_episode": 9
+  },
+  {
+   "key": "bell",
+   "kind": "예고",
+   "keywords": [
+    "종"
+   ],
+   "opened_episode": 5,
+   "resolved_episode": null
+  }
+ ],
+ "runs": [
+  {
+   "found": 5,
+   "state_ok": 3,
+   "extra": 4,
+   "extra_titles": [
+    "강을 믿지 마라",
+    "낯익은 칼 쥐는 버릇",
+    "봉투를 탑 꼭대기에 놓은 사람",
+    "반지의 낯선 문양"
+   ],
+   "per": [
+    {
+     "key": "letter",
+     "found": true,
+     "state_ok": false,
+     "got": {
+      "title": "검은 봉투의 발신자",
+      "status": "resolved",
+      "opened": 1,
+      "resolved": 6
+     }
+    },
+    {
+     "key": "seal",
+     "found": false,
+     "state_ok": false,
+     "got": null
+    },
+    {
+     "key": "sea",
+     "found": true,
+     "state_ok": true,
+     "got": {
+      "title": "바다를 보여주겠다는 약속",
+      "status": "resolved",
+      "opened": 2,
+      "resolved": 8
+     }
+    },
+    {
+     "key": "ring",
+     "found": true,
+     "state_ok": false,
+     "got": {
+      "title": "반지의 이상한 차가움",
+      "status": "resolved",
+      "opened": 3,
+      "resolved": 8
+     }
+    },
+    {
+     "key": "mask",
+     "found": true,
+     "state_ok": true,
+     "got": {
+      "title": "은빛 가면의 기사 정체",
+      "status": "resolved",
+      "opened": 4,
+      "resolved": 9
+     }
+    },
+    {
+     "key": "bell",
+     "found": true,
+     "state_ok": true,
+     "got": {
+      "title": "세 번째 종이 울리면 성문이 열린다",
+      "status": "open",
+      "opened": 5,
+      "resolved": null
+     }
+    }
+   ],
+   "usage": {
+    "calls": 11,
+    "input_tokens": 13191,
+    "output_tokens": 896
+   }
+  },
+  {
+   "found": 5,
+   "state_ok": 5,
+   "extra": 3,
+   "extra_titles": [
+    "봉투를 탑에 올린 자",
+    "강을 믿지 마라",
+    "은반지의 낯선 문양"
+   ],
+   "per": [
+    {
+     "key": "letter",
+     "found": true,
+     "state_ok": true,
+     "got": {
+      "title": "검은 봉투의 발신자",
+      "status": "open",
+      "opened": 1,
+      "resolved": null
+     }
+    },
+    {
+     "key": "seal",
+     "found": true,
+     "state_ok": true,
+     "got": {
+      "title": "왕실 도장 실종",
+      "status": "resolved",
+      "opened": 2,
+      "resolved": 6
+     }
+    },
+    {
+     "key": "sea",
+     "found": false,
+     "state_ok": false,
+     "got": null
+    },
+    {
+     "key": "ring",
+     "found": true,
+     "state_ok": true,
+     "got": {
+      "title": "은반지의 차가운 감촉",
+      "status": "open",
+      "opened": 3,
+      "resolved": null
+     }
+    },
+    {
+     "key": "mask",
+     "found": true,
+     "state_ok": true,
+     "got": {
+      "title": "은빛 가면의 기사",
+      "status": "resolved",
+      "opened": 4,
+      "resolved": 9
+     }
+    },
+    {
+     "key": "bell",
+     "found": true,
+     "state_ok": true,
+     "got": {
+      "title": "성문 개방의 예고",
+      "status": "open",
+      "opened": 5,
+      "resolved": null
+     }
+    }
+   ],
+   "usage": {
+    "calls": 11,
+    "input_tokens": 13197,
+    "output_tokens": 638
+   }
+  },
+  {
+   "found": 6,
+   "state_ok": 6,
+   "extra": 7,
+   "extra_titles": [
+    "검은 봉투의 발신자",
+    "반지의 차가운 촉감",
+    "낯익은 칼 쥐는 버릇",
+    "눈먼 노파의 경고",
+    "강을 믿지 마라",
+    "도둑의 정체",
+    "도장의 행방"
+   ],
+   "per": [
+    {
+     "key": "letter",
+     "found": true,
+     "state_ok": true,
+     "got": {
+      "title": "봉투를 탑에 올린 자",
+      "status": "open",
+      "opened": 1,
+      "resolved": null
+     }
+    },
+    {
+     "key": "seal",
+     "found": true,
+     "state_ok": true,
+     "got": {
+      "title": "왕실 도장 도난",
+      "status": "resolved",
+      "opened": 2,
+      "resolved": 6
+     }
+    },
+    {
+     "key": "sea",
+     "found": true,
+     "state_ok": true,
+     "got": {
+      "title": "바다를 보여주겠다는 약속",
+      "status": "resolved",
+      "opened": 2,
+      "resolved": 8
+     }
+    },
+    {
+     "key": "ring",
+     "found": true,
+     "state_ok": true,
+     "got": {
+      "title": "은반지의 문양",
+      "status": "open",
+      "opened": 3,
+      "resolved": null
+     }
+    },
+    {
+     "key": "mask",
+     "found": true,
+     "state_ok": true,
+     "got": {
+      "title": "가면의 기사",
+      "status": "resolved",
+      "opened": 4,
+      "resolved": 9
+     }
+    },
+    {
+     "key": "bell",
+     "found": true,
+     "state_ok": true,
+     "got": {
+      "title": "성문 개방의 예고",
+      "status": "open",
+      "opened": 5,
+      "resolved": null
+     }
+    }
+   ],
+   "usage": {
+    "calls": 11,
+    "input_tokens": 13810,
+    "output_tokens": 921
+   }
+  }
+ ]
+}

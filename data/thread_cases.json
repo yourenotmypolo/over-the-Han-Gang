@@ -1,0 +1,12 @@
+{
+ "description": "data/sample_threads.md 에 심은 복선 정답지. keywords 중 하나가 장부 항목의 제목이나 근거 원문에 들어 있으면 그 복선을 찾은 것으로 본다.",
+ "dormant_after": 3,
+ "threads": [
+  {"key": "letter", "kind": "수수께끼", "keywords": ["편지", "봉투"], "opened_episode": 1, "resolved_episode": null},
+  {"key": "seal", "kind": "수수께끼", "keywords": ["도장"], "opened_episode": 2, "resolved_episode": 6},
+  {"key": "sea", "kind": "약속", "keywords": ["바다"], "opened_episode": 2, "resolved_episode": 8},
+  {"key": "ring", "kind": "물건", "keywords": ["반지"], "opened_episode": 3, "resolved_episode": null},
+  {"key": "mask", "kind": "수수께끼", "keywords": ["가면"], "opened_episode": 4, "resolved_episode": 9},
+  {"key": "bell", "kind": "예고", "keywords": ["종"], "opened_episode": 5, "resolved_episode": null}
+ ]
+}

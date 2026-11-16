@@ -94,3 +94,20 @@ def test_thread_scan_failure_does_not_break_check():
     st = base_store()
     rep, _ = check("카일이 웃었다.", "novel", st, Boom([X(["카일"], loc="왕궁", ents=[E("카일")])]), 4)
     assert [c.type for c in rep["conflicts"]] == ["사망 후 등장"] and rep["threads"] == {"opened": [], "resolved": []}
+
+
+# ---------------------------------------------------------------------------
+# Task 3: API
+# ---------------------------------------------------------------------------
+def test_threads_api(monkeypatch):
+    from fastapi.testclient import TestClient
+    from app import main, store as store_mod
+    st, raws = base_store(), parse(BASE)
+    t = scan_scene(raws[0], _scene(st, 1, 1), st, FakeLLM([], scripted={XThreadScan: [_scan(new=[LETTER])]})).opened[0]
+    monkeypatch.setattr(store_mod, "_store", st)
+    c = TestClient(main.app)
+    r = c.get("/api/threads", params={"dormant": 2}).json()
+    assert r["dormant_after"] == 2 and [x["is_dormant"] for x in r["threads"]] == [True]
+    assert c.post(f"/api/threads/{t.id}/dismiss").json() == {"ok": True}
+    assert c.get("/api/threads").json()["threads"] == []
+    assert c.post("/api/threads/nope/dismiss").status_code == 404

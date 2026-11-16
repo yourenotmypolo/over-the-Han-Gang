@@ -13,7 +13,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import branching, config, pipeline, qa, store as store_mod
+from . import branching, config, pipeline, qa, store as store_mod, threads
 from .llm import get_llm
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -129,7 +129,7 @@ def check(req: CheckReq):
             d["new"] = [x for x in map(fact_info, c.new_fact_ids) if x]
             out.append(d)
         return {"check_id": cid, "conflicts": out, "scenes": [s.to_dict() for s in rep["scenes"]],
-                "seconds": rep["seconds"], "usage": llm.usage.to_dict()}
+                "seconds": rep["seconds"], "usage": llm.usage.to_dict(), "threads": rep["threads"]}
     return {"job_id": run_job(fn)}
 
 
@@ -173,6 +173,26 @@ def ask(req: QAReq):
         return qa.answer(req.question, store_mod.get_store(), get_llm())
     except Exception as e:
         raise HTTPException(500, str(e))
+
+
+@app.get("/api/threads")
+def thread_ledger(dormant: int | None = None):
+    after = dormant if dormant is not None and dormant >= 1 else config.THREAD_DORMANT_EPISODES
+    return {**threads.ledger(store_mod.get_store(), after), "dormant_after": after}
+
+
+@app.post("/api/threads/{fact_id}/dismiss")
+def thread_dismiss(fact_id: str):
+    """작가가 '복선 아님'으로 표시: 장부에서 뺀다(의도됨 표시와 같은 방식)."""
+    s = store_mod.get_store()
+    f = next((x for x in s.facts() if x.id == fact_id and x.category == "thread"), None)
+    if f is None:
+        raise HTTPException(404, "복선을 찾을 수 없습니다.")
+    with LOCK:
+        f.intended = True
+        s.update_fact(f)
+        s.save()
+    return {"ok": True}
 
 
 class BranchReq(BaseModel):
