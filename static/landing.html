@@ -38,7 +38,8 @@
   /* 내비게이션 */
   nav{position:sticky;top:0;z-index:50;height:var(--nav-h);background:rgba(244,241,232,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--ink)}
   nav .wrap{height:100%;display:flex;align-items:center;gap:28px}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+  .brand b{overflow:hidden;text-overflow:ellipsis}
   .brand .mark{width:30px;height:30px;background:var(--ink);display:grid;place-items:center}
   .brand .mark svg{width:20px;height:20px;fill:none;stroke-linecap:round}
   .brand b{font-family:var(--f-serif);font-size:19px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
@@ -183,7 +184,10 @@
   }
   @media (max-width:640px){
     nav ul{display:none}
-    nav .btn{margin-left:auto}
+    nav .btn{margin-left:auto;padding:0 12px}
+    nav .btn::after{content:none}
+    nav .wrap{gap:12px}
+    .brand b{font-size:16px}
     .hero .acts .btn{width:100%}
     .fact{gap:18px}
     .fact b{font-size:24px}
