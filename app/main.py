@@ -13,7 +13,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import branching, config, pipeline, qa, store as store_mod, threads
+from . import branching, config, pipeline, qa, store as store_mod, threads, whatif
 from .llm import get_llm
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -193,6 +193,27 @@ def thread_dismiss(fact_id: str):
         s.update_fact(f)
         s.save()
     return {"ok": True}
+
+
+class WhatIfReq(BaseModel):
+    question: str
+
+
+@app.post("/api/whatif")
+def what_if(req: WhatIfReq):
+    if not req.question.strip():
+        raise HTTPException(400, "질문을 입력해 주세요.")
+    llm = get_llm()
+    usage = getattr(llm, "usage", None)
+    if usage is not None:
+        llm.reset_usage()
+    try:
+        r = whatif.analyze(req.question.strip(), store_mod.get_store(), llm)
+    except Exception as e:
+        raise HTTPException(500, str(e))
+    if getattr(llm, "usage", None) is not None:
+        r["usage"] = llm.usage.to_dict()
+    return r
 
 
 class BranchReq(BaseModel):

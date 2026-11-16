@@ -160,6 +160,11 @@
   .sugg{margin:12px 0 0;padding:10px 12px;background:var(--note-soft);color:var(--note);font-size:13px;line-height:1.6}
   .sugg::before{content:"제안";display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;margin-bottom:2px;opacity:.8}
   .card .acts{margin-top:12px;display:flex;gap:6px}
+  .hist{margin:6px 0 4px}
+  .hist div{display:grid;grid-template-columns:44px 1fr 24px;align-items:center;gap:10px;font-family:var(--f-mono);font-size:12px;color:var(--text-2);padding:3px 0}
+  .hist i{display:block;height:2px;background:var(--danger)}
+  .hist b{font-weight:500;text-align:right}
+  .restated{font-family:var(--f-serif);font-size:16px;line-height:1.7;margin:4px 0 6px}
   .path{font-family:var(--f-mono);font-size:12px;color:var(--text-2);margin:6px 0}
   .path b{font-family:var(--f-sans);font-size:14px;color:var(--text)}
   .attr{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
@@ -210,6 +215,7 @@
       <button data-t="qa" role="tab" aria-selected="false"><span class="n">03</span>질의응답</button>
       <button data-t="branch" role="tab" aria-selected="false"><span class="n">04</span>분기 검증</button>
       <button data-t="threads" role="tab" aria-selected="false"><span class="n">05</span>복선 장부</button>
+      <button data-t="whatif" role="tab" aria-selected="false"><span class="n">06</span>만약에</button>
     </div>
 
     <div class="pane on" id="p-build">
@@ -268,6 +274,14 @@
       </div>
       <div class="msg" id="t-msg"></div>
     </div>
+
+    <div class="pane" id="p-whatif">
+      <p class="lead">설정을 바꾸기 전에, 이미 쓴 원고에서 어디가 깨지는지 먼저 봅니다.</p>
+      <label for="w-text">가정</label>
+      <textarea id="w-text" style="min-height:90px" placeholder="예: 카일이 3화에서 죽었다면?"></textarea>
+      <div class="actions"><button class="btn" id="w-go">영향 분석</button></div>
+      <div class="msg" id="w-msg"></div>
+    </div>
   </section>
 
   <section class="center" aria-label="설정 그래프">
@@ -311,7 +325,7 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
   document.querySelectorAll(".tabs button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
-  document.querySelectorAll("#p-build,#p-check,#p-qa,#p-branch,#p-threads").forEach(p => p.classList.toggle("on", p.id === "p-" + b.dataset.t));
+  document.querySelectorAll("#p-build,#p-check,#p-qa,#p-branch,#p-threads,#p-whatif").forEach(p => p.classList.toggle("on", p.id === "p-" + b.dataset.t));
   if(b.dataset.t === "threads") loadThreads();
 });
 
@@ -452,6 +466,40 @@ function renderThreads(){
   });
   document.querySelectorAll("[data-dismiss]").forEach(b => b.onclick = async () => {
     await api(`/api/threads/${b.dataset.dismiss}/dismiss`, {}); loadThreads();
+  });
+}
+
+// ---------------- 만약에 ----------------
+$("#w-go").onclick = async () => {
+  const btn = $("#w-go"), q = $("#w-text").value.trim(); if(!q) return;
+  btn.disabled = true; $("#w-msg").classList.remove("err"); $("#w-msg").textContent = "가정을 그래프에 대 보는 중…";
+  try{
+    const r = await api("/api/whatif", {question:q});
+    if(!r.ok){ $("#w-msg").textContent = r.message; $("#w-msg").classList.add("err"); return; }
+    $("#w-msg").textContent = `${r.change.subject_name} · ${r.change.predicate} → ${r.change.object} · ${r.change.at}부터`;
+    renderWhatIf(r);
+  }catch(e){ $("#w-msg").textContent = e.message; $("#w-msg").classList.add("err"); }
+  finally{ btn.disabled = false; }
+};
+function renderWhatIf(r){
+  const breaks = r.impacts.filter(x => x.breaks), maybe = r.impacts.filter(x => !x.breaks);
+  const eps = Object.keys(r.by_episode).map(Number).sort((a, b) => a - b);
+  const most = Math.max(1, ...Object.values(r.by_episode));
+  const card = (x, i) => `<div class="card${x.breaks ? " sev-high" : ""}" data-wi="${i}">
+      <div class="head"><span class="no">№ ${String(i + 1).padStart(2, "0")}</span><span class="tag${x.breaks ? " high" : ""}">${esc(x.kind)}</span><span class="tag">${esc(x.scene_label)}</span></div>
+      <p>${esc(x.explanation)}</p>
+      ${x.evidence ? `<div class="quote${x.breaks ? " new" : ""}"><small>원문 · ${esc(x.scene_label)}</small>${esc(x.evidence)}</div>` : ""}
+    </div>`;
+  const all = [...breaks, ...maybe];
+  $("#report").innerHTML = `<h3 class="title">만약에<span class="count">깨짐 ${breaks.length}건</span></h3>`
+    + `<p class="restated">${esc(r.change.restated)}</p>` + (r.summary ? `<p style="color:var(--text-2);margin:0 0 8px">${esc(r.summary)}</p>` : "")
+    + (eps.length ? `<h3>회차별로 깨지는 곳</h3><div class="hist">` + eps.map(e => `<div><span>${e}화</span><i style="width:${Math.round(r.by_episode[e] / most * 100)}%"></i><b>${r.by_episode[e]}</b></div>`).join("") + `</div>` : "")
+    + (breaks.length ? breaks.map((x, i) => card(x, i)).join("") : `<p class="empty">이미 쓴 원고에서 그대로는 성립하지 않게 되는 장면이 없습니다.</p>`)
+    + (maybe.length ? `<h3>깨지지 않을 수 있음</h3>` + maybe.map((x, i) => card(x, breaks.length + i)).join("") : "");
+  highlight(r.fact_ids, r.entity ? [r.entity] : []);
+  document.querySelectorAll("#report [data-wi]").forEach(el => el.onclick = () => {
+    document.querySelectorAll("#report .card").forEach(c => c.classList.toggle("sel", c === el));
+    const x = all[+el.dataset.wi]; highlight(x.fact_id ? [x.fact_id] : [], r.entity ? [r.entity] : []);
   });
 }
 

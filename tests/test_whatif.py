@@ -46,3 +46,14 @@ def test_explain_can_mark_related_fact_as_breaking():
     notes = XImpactNotes(notes=[], summary="레아가 1화에서 죽으면 3화의 이사도 성립하지 않습니다.")
     r = analyze("?", st, FakeLLM([], scripted={XWhatIf: [W("레아", "생사", "사망", 1, 1)], XImpactNotes: [notes]}))
     assert r["summary"].startswith("레아가 1화에서") and r["by_episode"] == {"1": 1, "3": 1}
+
+
+def test_whatif_api(monkeypatch):
+    from fastapi.testclient import TestClient
+    from app import main, store as store_mod
+    monkeypatch.setattr(store_mod, "_store", base_store())
+    monkeypatch.setattr(main, "get_llm", lambda: FakeLLM([], scripted={XWhatIf: [W("레아", "생사", "사망", 1, 1)]}))
+    c = TestClient(main.app)
+    assert c.post("/api/whatif", json={"question": "  "}).status_code == 400
+    r = c.post("/api/whatif", json={"question": "레아가 1화에 죽었다면?"}).json()
+    assert r["ok"] and r["by_episode"] == {"1": 1, "3": 1}
