@@ -9,3 +9,5 @@ eval/scale_results.json
 eval/*_graph.json
 .pytest_cache/
 .superpowers/
+.taste-skill/
+shots/

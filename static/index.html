@@ -202,7 +202,7 @@
 <header>
   <div class="brand">
     <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9c3-2.4 6 2.4 9 0s6 2.4 9 0M3 15c3-2.4 6 2.4 9 0s6 2.4 9 0" stroke="#FBFAF5" stroke-width="1.6"/><path d="M5 20 19 4" stroke="#E0472F" stroke-width="2.2"/></svg></span>
-    <h1>Over the Han-Gang</h1>
+    <h1><a href="/" style="color:inherit;text-decoration:none">Over the Han-Gang</a></h1>
   </div>
   <span class="sub">연재 원고의 설정을 회차별로 기억하고, 어긋난 곳에 빨간 펜을 긋습니다</span>
   <div id="status" aria-live="polite">불러오는 중…</div>
@@ -650,6 +650,8 @@ function showEntity(id){
 }
 
 status(); loadGraph(true).catch(() => {});
+// 소개 화면의 링크(/app#threads 등)로 들어오면 그 탭을 연다
+{ const t = document.querySelector(`.tabs button[data-t="${location.hash.slice(1)}"]`); if(t) t.click(); }
 </script>
 </body>
 </html>

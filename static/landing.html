@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ko" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Over the Han-Gang · 연재 원고 설정 교정</title>
+<meta name="description" content="웹소설·대본의 설정을 회차별로 기억하고, 새 원고가 어긋난 곳에 근거와 함께 빨간 펜을 긋는 AI 교정 도구.">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<meta property="og:title" content="Over the Han-Gang"><meta property="og:description" content="연재 원고의 설정을 회차별로 기억하는 AI 교정 도구">
+<meta name="theme-color" content="#F4F1E8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%231B1A17'/%3E%3Cpath d='M3 9c3-2.4 6 2.4 9 0s6 2.4 9 0M3 15c3-2.4 6 2.4 9 0s6 2.4 9 0' stroke='%23FBFAF5' stroke-width='1.6' fill='none'/%3E%3Cpath d='M5 20 19 4' stroke='%23E0472F' stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+KR:wght@500;600;700;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+  /* docs/brand-guidelines.md '편집자의 교정지' 토큰. 앱 화면(static/index.html)과 같은 값. */
+  :root{
+    --paper:#F4F1E8; --sheet:#FBFAF5; --paper-deep:#EAE5D7; --rule:#D8D1BF; --rule-strong:#BDB49F;
+    --ink:#1B1A17; --ink-soft:#4B4840; --graphite:#6F6B60;
+    --red-pen:#C2321F; --red-wash:#F5E2DB; --blue-pencil:#2D4F80; --blue-wash:#E3E9F2;
+    --f-serif:"Noto Serif KR","Batang","AppleMyungjo",serif;
+    --f-sans:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    --f-mono:"IBM Plex Mono","Consolas","D2Coding",monospace;
+    --wrap:1200px; --gutter:clamp(16px,4vw,48px); --nav-h:64px;
+    --ease:cubic-bezier(.2,.7,.2,1); --turn:cubic-bezier(.45,.05,.25,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--blue-pencil);outline-offset:3px}
+  .skip{position:absolute;left:12px;top:-60px;padding:10px 14px;background:var(--ink);color:var(--sheet);z-index:100;text-decoration:none}
+  .skip:focus{top:12px}
+  .wrap{width:100%;max-width:calc(var(--wrap) + var(--gutter) * 2);margin:0 auto;padding:0 var(--gutter)}
+  .eyebrow{font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--graphite)}
+  .eyebrow b{color:var(--red-pen);font-weight:500}
+
+  /* 내비게이션 */
+  nav{position:sticky;top:0;z-index:50;height:var(--nav-h);background:rgba(244,241,232,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--ink)}
+  nav .wrap{height:100%;display:flex;align-items:center;gap:28px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand .mark{width:30px;height:30px;background:var(--ink);display:grid;place-items:center}
+  .brand .mark svg{width:20px;height:20px;fill:none;stroke-linecap:round}
+  .brand b{font-family:var(--f-serif);font-size:19px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+  nav ul{display:flex;gap:24px;margin:0 0 0 auto;padding:0;list-style:none}
+  nav ul a{font-size:14px;color:var(--ink-soft);text-decoration:none;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1px no-repeat;padding:6px 0;transition:background-size .25s var(--ease),color .2s}
+  nav ul a:hover{color:var(--ink);background-size:100% 1px}
+
+  /* 버튼: 먹색 사각형 하나 + 테두리 하나 */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 22px;border:1px solid var(--ink);background:var(--ink);color:var(--sheet);
+    font:inherit;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .18s var(--ease),transform .08s var(--ease)}
+  .btn::after{content:"→";font-family:var(--f-mono);font-weight:400;transition:transform .2s var(--ease)}
+  .btn:hover{background:#000}
+  .btn:hover::after{transform:translateX(4px)}
+  .btn:active{transform:translateY(1px)}
+  .btn.line{background:transparent;color:var(--ink)}
+  .btn.line::after{content:none}
+  .btn.line:hover{background:var(--sheet)}
+  .btn.sm{min-height:44px;padding:0 16px;font-size:14px}
+  nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+
+  /* 섹션: 한 화면에 하나 */
+  main > section{min-height:calc(100vh - var(--nav-h));display:flex;align-items:center;padding:72px 0;border-bottom:1px solid var(--rule)}
+  main > section > .wrap{width:100%}
+  h1,h2{font-family:var(--f-serif);font-weight:700;letter-spacing:-.02em;margin:0}
+  h1{font-size:clamp(34px,4.6vw,64px);line-height:1.18}
+  h1 em{font-style:normal;background:linear-gradient(transparent 64%, var(--red-wash) 64%);text-decoration:underline wavy var(--red-pen);text-decoration-thickness:2px;text-underline-offset:10px}
+  h2{font-size:clamp(28px,3.4vw,46px);line-height:1.25}
+  .lead{font-size:clamp(17px,1.4vw,19px);color:var(--ink-soft);max-width:34em;margin:22px 0 0}
+
+  /* 첫 화면 */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
+  .hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+  .fact{display:flex;gap:28px;margin-top:40px;padding-top:20px;border-top:1px solid var(--ink)}
+  .fact div{font-family:var(--f-mono);font-size:12px;color:var(--graphite);line-height:1.5}
+  .fact b{display:block;font-family:var(--f-serif);font-size:30px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  .fact b span{color:var(--red-pen)}
+  [data-enter]{animation:rise .9s var(--ease) both}
+  [data-enter="2"]{animation-delay:.12s} [data-enter="3"]{animation-delay:.24s} [data-enter="4"]{animation-delay:.36s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* 책: 오른쪽 페이지 위에 낱장(leaf)을 쌓고, 왼쪽 가장자리를 축으로 넘긴다 */
+  .book{position:relative;width:100%;max-width:640px;margin-left:auto;aspect-ratio:3/2;perspective:2200px}
+  .book .spine{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(var(--rule-strong),var(--ink),var(--rule-strong));z-index:30;opacity:.35}
+  .book .shadow{position:absolute;left:2%;right:2%;bottom:-18px;height:24px;background:radial-gradient(closest-side, rgba(27,26,23,.22), transparent);filter:blur(4px)}
+  .page{position:absolute;top:0;width:50%;height:100%;background:var(--sheet);border:1px solid var(--rule);overflow:hidden;padding:clamp(16px,3.2%,28px) clamp(16px,3.6%,30px)}
+  .page.left{left:0;box-shadow:inset -18px 0 24px -20px rgba(27,26,23,.35)}
+  .page.right{left:50%;box-shadow:inset 18px 0 24px -20px rgba(27,26,23,.35)}
+  .leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.15s var(--turn)}
+  .leaf .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--sheet);border:1px solid var(--rule);overflow:hidden;
+    padding:clamp(16px,6.4%,28px) clamp(16px,7.2%,30px)}
+  .leaf .front{box-shadow:inset 18px 0 24px -20px rgba(27,26,23,.35)}
+  .leaf .back{transform:rotateY(180deg);box-shadow:inset -18px 0 24px -20px rgba(27,26,23,.35)}
+  .leaf .front::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, rgba(27,26,23,.0), rgba(27,26,23,.10));opacity:0;transition:opacity 1.15s var(--turn);pointer-events:none}
+  .leaf.turned{transform:rotateY(-180deg)}
+  .leaf.turning .front::after{opacity:1}
+
+  /* 페이지 안의 원고 */
+  .ms{font-family:var(--f-serif);font-size:clamp(10.5px,1.05vw,14px);line-height:1.85;color:var(--ink)}
+  .ms .ep{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;color:var(--graphite);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+  .ms p{margin:0 0 .6em;text-indent:1em}
+  .ms .dim{color:var(--graphite)}
+  .ms .fact-mark{background:linear-gradient(transparent 60%, var(--blue-wash) 60%)}
+  .ms .tag{display:inline-block;font-family:var(--f-mono);font-size:9.5px;color:var(--blue-pencil);border:1px solid var(--blue-pencil);padding:0 5px;margin-left:4px;text-indent:0;line-height:1.6;vertical-align:1px}
+  .ms .wrong{text-decoration:underline wavy transparent;text-decoration-thickness:1.5px;text-underline-offset:4px;transition:text-decoration-color .5s .2s}
+  .book.done .ms .wrong{text-decoration-color:var(--red-pen)}
+  .title-page{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+  .title-page b{font-family:var(--f-serif);font-size:clamp(16px,2vw,26px)}
+  .title-page span{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;color:var(--graphite)}
+  .memo{font-size:clamp(10.5px,1vw,13px);line-height:1.6}
+  .memo .head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:6px;margin-bottom:10px}
+  .memo .head b{font-family:var(--f-serif);font-size:clamp(14px,1.5vw,18px)}
+  .memo .head span{font-family:var(--f-mono);font-size:10px;color:var(--red-pen)}
+  .memo .note{border-left:2px solid var(--red-pen);padding:2px 0 2px 10px;margin-bottom:10px;opacity:0;transform:translateX(6px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+  .book.done .memo .note{opacity:1;transform:none}
+  .book.done .memo .note:nth-child(3){transition-delay:.25s}
+  .memo .note small{display:block;font-family:var(--f-mono);font-size:9.5px;color:var(--graphite)}
+  .memo .note small em{font-style:normal;color:var(--red-pen)}
+  .memo .note p{margin:2px 0 0;color:var(--ink-soft)}
+  .memo .note q{display:block;font-family:var(--f-serif);color:var(--ink);quotes:none;margin-top:2px}
+  .memo .sugg{background:var(--blue-wash);color:var(--blue-pencil);padding:6px 8px;font-size:.92em;opacity:0;transition:opacity .45s .5s}
+  .book.done .memo .sugg{opacity:1}
+
+  /* 목차: 기능 */
+  .toc-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+  .toc-head p{max-width:26em;color:var(--ink-soft);margin:0}
+  .toc{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+  .toc li{border-bottom:1px solid var(--rule)}
+  .toc a{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.2fr) 80px;gap:24px;align-items:baseline;padding:22px 0;text-decoration:none;transition:background .2s var(--ease),padding .2s var(--ease)}
+  .toc a:hover{background:linear-gradient(90deg,var(--sheet),transparent);padding-left:10px}
+  .toc .n{font-family:var(--f-mono);font-size:13px;color:var(--graphite)}
+  .toc a:hover .n{color:var(--red-pen)}
+  .toc h3{margin:0;font-family:var(--f-serif);font-size:clamp(20px,2vw,26px);font-weight:700}
+  .toc h3 small{display:block;font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--graphite);letter-spacing:.06em;margin-top:2px}
+  .toc p{margin:0;color:var(--ink-soft);font-size:15px}
+  .toc .pg{font-family:var(--f-mono);font-size:13px;text-align:right;color:var(--ink-soft)}
+  .toc .pg::before{content:"";display:inline-block;width:28px;border-bottom:1px dotted var(--rule-strong);margin-right:8px;vertical-align:4px}
+
+  /* 작동 방식: 버튼으로 넘기는 책 */
+  .how .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+  .steps{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid var(--ink)}
+  .steps li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--rule);color:var(--graphite);transition:color .3s}
+  .steps li b{display:block;font-family:var(--f-serif);font-size:18px;color:inherit}
+  .steps li span{font-family:var(--f-mono);font-size:12px;padding-top:4px}
+  .steps li.on{color:var(--ink)}
+  .steps li.on span{color:var(--red-pen)}
+  .steps li p{margin:4px 0 0;font-size:14.5px}
+  .pager{display:flex;align-items:center;gap:10px;margin-top:22px}
+  .pager .count{font-family:var(--f-mono);font-size:13px;color:var(--graphite);margin-left:6px}
+  .how .book{margin:0 auto}
+  .g-node{font-family:var(--f-mono);font-size:10px}
+
+  /* 숫자 */
+  .nums .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:40px}
+  .nums .cell{padding:28px 28px 8px 0}
+  .nums .cell + .cell{padding-left:28px;border-left:1px solid var(--rule)}
+  .nums .big{font-family:var(--f-serif);font-weight:900;font-size:clamp(52px,6.5vw,96px);line-height:1;letter-spacing:-.03em}
+  .nums .big span{font-size:.45em;font-weight:700;color:var(--graphite);margin-left:.15em}
+  .nums .big.red{color:var(--red-pen)}
+  .nums h3{font-family:var(--f-sans);font-size:16px;margin:16px 0 6px}
+  .nums p{margin:0;color:var(--ink-soft);font-size:14.5px}
+  .nums .src{font-family:var(--f-mono);font-size:11px;color:var(--graphite);margin-top:28px}
+
+  /* 마무리 */
+  .close{background:var(--ink);color:var(--sheet);border-bottom:none}
+  .close .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+  .close h2{font-size:clamp(40px,6vw,88px);font-weight:900;line-height:1.1}
+  .close h2 span{color:#E0472F}
+  .close .btn{background:var(--sheet);color:var(--ink);border-color:var(--sheet)}
+  .close .btn:hover{background:#fff}
+  .close p{color:#C9C3B4;max-width:34em;margin:0}
+  footer{background:var(--ink);color:#9A9486;border-top:1px solid #34322D}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px;font-family:var(--f-mono);font-size:12px}
+
+  @media (max-width:960px){
+    .hero .wrap,.how .wrap{grid-template-columns:1fr}
+    .book{margin:8px auto 0}
+    .toc a{grid-template-columns:44px minmax(0,1fr) 64px}
+    .toc p{grid-column:2 / 4}
+    .nums .grid{grid-template-columns:1fr}
+    .nums .cell + .cell{padding-left:0;border-left:none;border-top:1px solid var(--rule)}
+    .toc-head{flex-direction:column;align-items:flex-start}
+  }
+  @media (max-width:640px){
+    nav ul{display:none}
+    nav .btn{margin-left:auto}
+    .hero .acts .btn{width:100%}
+    .fact{gap:18px}
+    .fact b{font-size:24px}
+    .toc a{grid-template-columns:36px minmax(0,1fr)}
+    .toc .pg{display:none}
+    .toc p{grid-column:2}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<nav aria-label="주 메뉴">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Over the Han-Gang 처음으로">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9c3-2.4 6 2.4 9 0s6 2.4 9 0M3 15c3-2.4 6 2.4 9 0s6 2.4 9 0" stroke="#FBFAF5" stroke-width="1.6"/><path d="M5 20 19 4" stroke="#E0472F" stroke-width="2.2"/></svg></span>
+      <b>Over the Han-Gang</b>
+    </a>
+    <ul>
+      <li><a href="#features">기능</a></li>
+      <li><a href="#how">작동 방식</a></li>
+      <li><a href="#numbers">성능</a></li>
+    </ul>
+    <a class="btn" href="/app">원고 열기</a>
+  </div>
+</nav>
+
+<main id="main">
+  <!-- 첫 화면: 책이 한 번 넘어가고, 마지막 장에 빨간 펜 메모가 남는다 -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" data-enter>웹소설 · 드라마 대본 · 게임 시나리오</p>
+        <h1 id="hero-title" data-enter="2">연재 원고의 설정을<br>회차별로 기억하고,<br>어긋난 곳에 <em>빨간 펜</em>을 긋습니다</h1>
+        <p class="lead" data-enter="3">인물·장소·사건마다 언제부터 언제까지 참인지 그래프로 기록합니다. 새 원고를 넣으면 충돌한 설정을 몇 화 어느 문장인지와 함께 짚어 줍니다.</p>
+        <div class="acts" data-enter="4">
+          <a class="btn" href="/app">원고 검사 시작</a>
+          <a class="btn line" href="#how">작동 방식 보기</a>
+        </div>
+        <div class="fact" data-enter="4">
+          <div><b>0.86</b>모순 탐지 F1<br>원고 전체 입력 0.69</div>
+          <div><b>1.8<span>×</span></b>원고 7.9배일 때<br>검사 1회 입력 토큰</div>
+        </div>
+      </div>
+
+      <div class="book" id="hero-book" role="img" aria-label="교정지가 7화까지 넘어가고, 5화에서 사망한 카일이 7화에 다시 등장한 문장에 빨간 물결 밑줄과 교정 메모가 남는 장면">
+        <div class="shadow"></div>
+        <div class="page left">
+          <div class="ms"><div class="ep"><span>머리말</span><span>i</span></div>
+            <p class="dim">이 교정지는 1화부터 차례로 읽으며 설정을 기록합니다.</p>
+            <p class="dim">한 번 기록된 설정은 바뀌었다는 서술이 나올 때까지 참입니다.</p></div>
+        </div>
+        <div class="page right">
+          <div class="memo">
+            <div class="head"><b>교정 메모</b><span>2건</span></div>
+            <div class="note"><small>№ 01 · <em>사망 후 등장</em> · 7화 #1</small>
+              <p>카일은 5화에서 사망했는데, 회상이 아닌 장면에 직접 등장합니다.</p>
+              <q>카일은 이미 숨을 거둔 뒤였다 — 5화</q></div>
+            <div class="note"><small>№ 02 · <em>눈색</em> · 7화 #2</small>
+              <p>레아의 눈은 1화에서 회색이었습니다.</p></div>
+            <div class="sugg">회상 장면이라면 첫 문장에 시점을 밝혀 주세요.</div>
+          </div>
+        </div>
+        <div class="leaf" style="z-index:3">
+          <div class="face front"><div class="title-page"><span>연재 원고 교정지</span><b>Over the Han-Gang</b><span>1화 — 7화</span></div></div>
+          <div class="face back"><div class="ms"><div class="ep"><span>1화 회색 눈의 공주</span><span>1</span></div>
+            <p>열일곱 살의 공주 레아는 창가에 기대어 강물을 바라보았다. <span class="fact-mark">회색 눈동자</span><span class="tag">눈색 · 1화</span>에 검은 머리를 길게 늘어뜨린 레아는 서쪽 탑에서 지냈다.</p>
+            <p>레아는 수영을 할 줄 몰랐다.</p></div></div>
+        </div>
+        <div class="leaf" style="z-index:2">
+          <div class="face front"><div class="ms"><div class="ep"><span>3화 첫 수업</span><span>2</span></div>
+            <p>"검술을 가르쳐 주세요."</p>
+            <p>그날부터 레아는 <span class="fact-mark">카일에게 검술을 배우기</span><span class="tag">스승 · 3화</span> 시작했다.</p></div></div>
+          <div class="face back"><div class="ms"><div class="ep"><span>5화 눈 덮인 전장</span><span>3</span></div>
+            <p>카일은 레아를 지키기 위해 홀로 협곡 입구를 막아섰다.</p>
+            <p>레아가 달려갔지만 <span class="fact-mark">카일은 이미 숨을 거둔 뒤였다</span><span class="tag">생사 · 5화~</span>.</p></div></div>
+        </div>
+        <div class="leaf" style="z-index:1">
+          <div class="face front"><div class="ms"><div class="ep"><span>6화 일 년 후</span><span>4</span></div>
+            <p>레아는 카일의 검을 허리에 차고 성벽 위를 걸었다.</p>
+            <p class="dim">잠이 오지 않는 밤, 레아는 카일과의 첫 수업을 떠올렸다.</p></div></div>
+          <div class="face back"><div class="ms"><div class="ep"><span>7화 돌아온 목소리</span><span>5</span></div>
+            <p>아침 훈련 시간, 요새 훈련장에 나가자 <span class="wrong">카일이 목검을 들고 기다리고 있었다.</span></p>
+            <p>레아는 거울 앞에 섰다. <span class="wrong">푸른 눈동자</span>가 촛불에 흔들렸다.</p></div></div>
+        </div>
+        <div class="spine"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 목차: 기능 다섯 -->
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="toc-head">
+        <div><p class="eyebrow">차례</p><h2 id="features-title">원고 한 편에 펜이 닿는 다섯 곳</h2></div>
+        <p>설정 그래프 하나로 모순 검사부터 복선 관리, 퇴고 전 영향 분석까지 합니다. 판정마다 근거 문장이 붙습니다.</p>
+      </div>
+      <ol class="toc">
+        <li><a href="/app#check"><span class="n">01</span><h3>모순 검사<small>규칙 3종 + LLM 판정</small></h3><p>사망 후 등장, 바뀐 적 없는 눈색, 같은 밤 두 장소. 관계·세계관 위반은 관련 서브그래프만 보고 판단합니다.</p><span class="pg">p. 01</span></a></li>
+        <li><a href="/app#threads"><span class="n">02</span><h3>복선 장부<small>심김 · 회수 · 잠듦</small></h3><p>정체 모를 편지, 지키지 않은 약속. 회수되지 않은 채 스무 화가 지나면 잠든 복선으로 표시합니다.</p><span class="pg">p. 02</span></a></li>
+        <li><a href="/app#whatif"><span class="n">03</span><h3>만약에<small>퇴고 전 영향 분석</small></h3><p>"카일이 3화에서 죽었다면?" 이미 쓴 원고에서 깨지는 장면을 회차별로 셉니다.</p><span class="pg">p. 03</span></a></li>
+        <li><a href="/app#check"><span class="n">04</span><h3>앎의 모순<small>인물별 비밀 추적</small></h3><p>아직 듣지 못한 비밀을 아는 듯 말하는 인물을 찾습니다. 누가 몇 화에 알게 됐는지도 남습니다.</p><span class="pg">p. 04</span></a></li>
+        <li><a href="/app#branch"><span class="n">05</span><h3>분기 검증<small>Ink 스크립트</small></h3><p>게임의 두 루트가 한 번의 플레이에서 실제로 만나는지 따지고, 재현 선택지 순서를 적어 줍니다.</p><span class="pg">p. 05</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 작동 방식: 다음 장 버튼으로 넘기는 책 -->
+  <section id="how" class="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">작동 방식</p>
+        <h2 id="how-title">원고 전체를 다시 읽지 않고, 필요한 장만 펼칩니다</h2>
+        <ol class="steps" id="steps">
+          <li class="on"><span>01</span><div><b>원고를 장면으로 나눕니다</b><p>회차·장면마다 인물, 장소, 사건을 구조화 출력으로 뽑고 같은 인물의 다른 호칭을 하나로 묶습니다.</p></div></li>
+          <li><span>02</span><div><b>사실마다 유효 기간을 붙입니다</b><p>"카일 생사 = 사망"은 5화부터 참. 이사·성장이 서술되면 이전 값을 닫고, 회상은 과거 시점에 둡니다.</p></div></li>
+          <li><span>03</span><div><b>새 원고에 필요한 장만 대 봅니다</b><p>새 장면과 이어진 서브그래프만 꺼내 규칙과 LLM이 판정합니다. 원고가 길어져도 검사 비용이 거의 그대로입니다.</p></div></li>
+        </ol>
+        <div class="pager">
+          <button class="btn line sm" id="prev" type="button" disabled>앞 장으로</button>
+          <button class="btn sm" id="next" type="button">다음 장으로</button>
+          <span class="count" id="count" aria-live="polite">1 / 3</span>
+        </div>
+      </div>
+
+      <div class="book" id="how-book" role="img" aria-label="원고, 시간축 그래프, 교정 메모를 차례로 넘겨 보는 책">
+        <div class="shadow"></div>
+        <div class="page left">
+          <div class="ms"><div class="ep"><span>원고</span><span>01</span></div>
+            <p>건국제 첫날 밤, 왕성 연회장은 귀족들로 가득했다.</p>
+            <p>연회장 입구에는 <span class="fact-mark">기사단장 카일</span>이 서 있었다.</p>
+            <p class="dim">***</p>
+            <p>그날부터 <span class="fact-mark">레아</span>는 카일에게 검술을 배우기 시작했다.</p></div>
+        </div>
+        <div class="page right">
+          <div class="memo">
+            <div class="head"><b>필요한 장만</b><span>서브그래프</span></div>
+            <svg viewBox="0 0 220 150" width="100%" aria-hidden="true">
+              <g stroke="#BDB49F" fill="none"><path d="M110 75 50 30M110 75 180 35M110 75 60 125M110 75 175 120"/></g>
+              <path d="M110 75 50 30" stroke="#C2321F" stroke-width="2.2"/>
+              <circle cx="110" cy="75" r="11" fill="#1B1A17"/><circle cx="50" cy="30" r="8" fill="#FBFAF5" stroke="#C2321F" stroke-width="2" stroke-dasharray="3 2"/>
+              <rect x="172" y="27" width="16" height="16" fill="#FBFAF5" stroke="#1B1A17" stroke-width="1.5"/>
+              <path d="M60 116 69 125 60 134 51 125Z" fill="#4B4840"/><path d="M175 110 184 126H166Z" fill="#8F8A7D"/>
+              <g class="g-node" fill="#1B1A17"><text x="110" y="100" text-anchor="middle">레아</text><text x="50" y="54" text-anchor="middle" fill="#C2321F">카일 · 5화~</text><text x="180" y="58" text-anchor="middle">북부 요새</text></g>
+            </svg>
+            <div class="sugg" style="opacity:1">새 장면과 이어진 사실 몇 개만 판정에 넣습니다.</div>
+          </div>
+        </div>
+        <div class="leaf" style="z-index:2">
+          <div class="face front">
+            <div class="ms"><div class="ep"><span>사실</span><span>02</span></div>
+              <p style="text-indent:0">카일 — 직위 → 기사단장<span class="tag">2화~</span></p>
+              <p style="text-indent:0">레아 — 스승 → 카일<span class="tag">3화~</span></p>
+              <p style="text-indent:0">레아 — 거주지 → 서쪽 탑<span class="tag">1화~4화</span></p>
+              <p style="text-indent:0">레아 — 거주지 → 북부 요새<span class="tag">4화~</span></p>
+              <p style="text-indent:0">카일 — 생사 → 사망<span class="tag">5화~</span></p></div>
+          </div>
+          <div class="face back">
+            <div class="ms"><div class="ep"><span>회차 슬라이더</span><span>02</span></div>
+              <p style="text-indent:0" class="dim">4화까지 읽었을 때</p>
+              <p style="text-indent:0">레아의 거처: <b>북부 요새</b></p>
+              <p style="text-indent:0">카일: <b>생존</b></p>
+              <p style="text-indent:0" class="dim" style="margin-top:1em">6화까지 읽었을 때</p>
+              <p style="text-indent:0">카일: <b style="color:var(--red-pen)">사망</b> (5화)</p></div>
+          </div>
+        </div>
+        <div class="leaf" style="z-index:1">
+          <div class="face front">
+            <div class="ms"><div class="ep"><span>새 원고</span><span>03</span></div>
+              <p>아침 훈련 시간, 요새 훈련장에 나가자 <span class="wrong" style="text-decoration-color:var(--red-pen)">카일이 목검을 들고 기다리고 있었다.</span></p>
+              <p class="dim">레아는 카일과 한 시간 넘게 검을 맞댔다.</p></div>
+          </div>
+          <div class="face back">
+            <div class="ms"><div class="ep"><span>판정</span><span>03</span></div>
+              <p style="text-indent:0"><span class="tag" style="color:var(--red-pen);border-color:var(--red-pen);margin:0 6px 0 0">규칙</span>사망 후 등장 · 높음</p>
+              <p style="text-indent:0">카일은 5화에서 사망했는데, 회상이 아닌 장면에 직접 등장합니다.</p></div>
+          </div>
+        </div>
+        <div class="spine"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 숫자 -->
+  <section id="numbers" class="nums" aria-labelledby="numbers-title">
+    <div class="wrap">
+      <p class="eyebrow">성능 · 3회 실행 평균</p>
+      <h2 id="numbers-title">원고를 통째로 넣을 때보다 덜 틀리고, 길어져도 덜 듭니다</h2>
+      <div class="grid">
+        <div class="cell"><div class="big">0.86</div><h3>모순 탐지 F1</h3><p>튜닝에 쓰지 않은 장면 17개 기준. 원고 전체를 LLM에 넣는 방식은 0.69로, 정상 장면까지 모순으로 잡았습니다.</p></div>
+        <div class="cell"><div class="big red">7.5<span>× → 1.8×</span></div><h3>검사 1회 입력 토큰 증가</h3><p>실제 웹소설 40화(약 27만 자)로 원고를 7.9배 늘렸을 때. 관련 서브그래프만 넣기 때문입니다.</p></div>
+        <div class="cell"><div class="big">1.0</div><h3>앎의 모순 정밀도</h3><p>평가 장면 7개에서 정상 장면을 한 번도 잘못 잡지 않았습니다. 모순은 9번 중 5번 잡았고, 장면 수가 적어 아직 실험 단계입니다.</p></div>
+      </div>
+      <p class="src">출처 · eval/results.md · eval/scale_results.md · eval/knowledge_results.md · 모델 gpt-5.4-mini</p>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-title">
+    <div class="wrap">
+      <h2 id="close-title">원고를 펼치고,<br><span>첫 장</span>부터 넘겨 보세요</h2>
+      <p>샘플 원고가 들어 있어 바로 시험할 수 있습니다. 내 원고는 txt나 md로 올리면 됩니다.</p>
+      <a class="btn" href="/app">원고 검사 시작</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap"><span>Over the Han-Gang · 인공지능 프로젝트 2026</span><span>Cytoscape.js (MIT) · Neo4j · OpenAI</span></div>
+</footer>
+
+<script>
+  // 책장을 넘긴다. 모션 줄이기 설정이면 넘긴 상태로 바로 보여 준다.
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function turn(leaf, on){
+    leaf.classList.add("turning");
+    leaf.classList.toggle("turned", on);
+    setTimeout(() => leaf.classList.remove("turning"), 1150);
+  }
+
+  // 첫 화면: 처음 한 번만 세 장을 차례로 넘기고 빨간 펜을 긋는다
+  (function hero(){
+    const book = document.getElementById("hero-book");
+    const leaves = [...book.querySelectorAll(".leaf")];
+    // 넘어간 장이 위에 오도록 쌓는 순서를 바꾼다
+    const restack = () => leaves.forEach((l, i) => l.style.zIndex = l.classList.contains("turned") ? 10 + i : leaves.length - i);
+    if(still){ leaves.forEach(l => l.classList.add("turned")); restack(); book.classList.add("done"); return; }
+    leaves.forEach((l, i) => setTimeout(() => { turn(l, true); setTimeout(restack, 560); }, 900 + i * 900));
+    setTimeout(() => book.classList.add("done"), 900 + leaves.length * 900 + 700);
+  })();
+
+  // 작동 방식: 버튼으로 앞뒤로 넘긴다 (스크롤에 묶지 않는다)
+  (function how(){
+    const book = document.getElementById("how-book");
+    const leaves = [...book.querySelectorAll(".leaf")];
+    const steps = [...document.querySelectorAll("#steps li")];
+    const prev = document.getElementById("prev"), next = document.getElementById("next"), count = document.getElementById("count");
+    let at = 0;
+    const restack = () => leaves.forEach((l, i) => l.style.zIndex = l.classList.contains("turned") ? 10 + i : leaves.length - i);
+    function show(n){
+      at = Math.max(0, Math.min(steps.length - 1, n));
+      leaves.forEach((l, i) => { if(l.classList.contains("turned") !== (i < at)){ still ? l.classList.toggle("turned", i < at) : turn(l, i < at); } });
+      setTimeout(restack, still ? 0 : 560);
+      steps.forEach((s, i) => s.classList.toggle("on", i === at));
+      prev.disabled = at === 0; next.disabled = at === steps.length - 1;
+      count.textContent = `${at + 1} / ${steps.length}`;
+    }
+    prev.onclick = () => show(at - 1);
+    next.onclick = () => show(at + 1);
+    book.addEventListener("click", () => show(at === steps.length - 1 ? 0 : at + 1));
+    show(0);
+  })();
+</script>
+</body>
+</html>
