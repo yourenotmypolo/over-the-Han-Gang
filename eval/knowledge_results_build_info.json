@@ -1,0 +1,36 @@
+{
+ "scenes": 7,
+ "entities": 9,
+ "facts": 61,
+ "merges": [],
+ "seconds": 28.3,
+ "usage": {
+  "calls": 24,
+  "input_tokens": 35491,
+  "output_tokens": 3976,
+  "seconds": 28.32,
+  "cost_usd": 0.0,
+  "by_purpose": {
+   "extraction": {
+    "calls": 7,
+    "input_tokens": 17972,
+    "output_tokens": 2889
+   },
+   "embedding": {
+    "calls": 3,
+    "input_tokens": 207,
+    "output_tokens": 0
+   },
+   "threads": {
+    "calls": 7,
+    "input_tokens": 7591,
+    "output_tokens": 449
+   },
+   "knowledge": {
+    "calls": 7,
+    "input_tokens": 9721,
+    "output_tokens": 638
+   }
+  }
+ }
+}

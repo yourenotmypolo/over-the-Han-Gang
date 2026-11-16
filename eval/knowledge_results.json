@@ -1,0 +1,1840 @@
+{
+ "summary": {
+  "model": "gpt-5.4-mini",
+  "baseline_model": "gpt-5.4-mini",
+  "cases": 7,
+  "runs": 3,
+  "positives": 3,
+  "manuscript_chars": 886,
+  "methods": {
+   "ours": {
+    "runs": [
+     {
+      "TP": 2,
+      "FP": 1,
+      "FN": 1,
+      "TN": 3,
+      "precision": 0.667,
+      "recall": 0.667,
+      "f1": 0.667,
+      "type_match": "1/2"
+     },
+     {
+      "TP": 3,
+      "FP": 1,
+      "FN": 0,
+      "TN": 3,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.857,
+      "type_match": "3/3"
+     },
+     {
+      "TP": 1,
+      "FP": 0,
+      "FN": 2,
+      "TN": 4,
+      "precision": 1.0,
+      "recall": 0.333,
+      "f1": 0.5,
+      "type_match": "1/1"
+     }
+    ],
+    "precision": 0.806,
+    "precision_range": [
+     0.667,
+     1.0
+    ],
+    "recall": 0.667,
+    "recall_range": [
+     0.333,
+     1.0
+    ],
+    "f1": 0.675,
+    "f1_range": [
+     0.5,
+     0.857
+    ],
+    "type_match": "5/6",
+    "avg_sec": 5.45,
+    "avg_input_tokens": 8101,
+    "avg_output_tokens": 737,
+    "avg_cost_usd": 0.0
+   },
+   "rule_only": {
+    "runs": [
+     {
+      "TP": 1,
+      "FP": 0,
+      "FN": 2,
+      "TN": 4,
+      "precision": 1.0,
+      "recall": 0.333,
+      "f1": 0.5,
+      "type_match": "1/1"
+     },
+     {
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "TN": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "type_match": "3/3"
+     },
+     {
+      "TP": 1,
+      "FP": 0,
+      "FN": 2,
+      "TN": 4,
+      "precision": 1.0,
+      "recall": 0.333,
+      "f1": 0.5,
+      "type_match": "1/1"
+     }
+    ],
+    "precision": 1.0,
+    "precision_range": [
+     1.0,
+     1.0
+    ],
+    "recall": 0.555,
+    "recall_range": [
+     0.333,
+     1.0
+    ],
+    "f1": 0.667,
+    "f1_range": [
+     0.5,
+     1.0
+    ],
+    "type_match": "5/5"
+   },
+   "baseline": {
+    "runs": [
+     {
+      "TP": 3,
+      "FP": 4,
+      "FN": 0,
+      "TN": 0,
+      "precision": 0.429,
+      "recall": 1.0,
+      "f1": 0.6,
+      "type_match": "3/3"
+     },
+     {
+      "TP": 3,
+      "FP": 4,
+      "FN": 0,
+      "TN": 0,
+      "precision": 0.429,
+      "recall": 1.0,
+      "f1": 0.6,
+      "type_match": "3/3"
+     },
+     {
+      "TP": 3,
+      "FP": 4,
+      "FN": 0,
+      "TN": 0,
+      "precision": 0.429,
+      "recall": 1.0,
+      "f1": 0.6,
+      "type_match": "3/3"
+     }
+    ],
+    "precision": 0.429,
+    "precision_range": [
+     0.429,
+     0.429
+    ],
+    "recall": 1.0,
+    "recall_range": [
+     1.0,
+     1.0
+    ],
+    "f1": 0.6,
+    "f1_range": [
+     0.6,
+     0.6
+    ],
+    "type_match": "9/9",
+    "avg_sec": 1.55,
+    "avg_input_tokens": 1109,
+    "avg_output_tokens": 205,
+    "avg_cost_usd": 0.0
+   }
+  },
+  "held_out": {
+   "ours": {
+    "runs": [
+     {
+      "TP": 2,
+      "FP": 1,
+      "FN": 1,
+      "TN": 3,
+      "precision": 0.667,
+      "recall": 0.667,
+      "f1": 0.667,
+      "type_match": "1/2"
+     },
+     {
+      "TP": 3,
+      "FP": 1,
+      "FN": 0,
+      "TN": 3,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.857,
+      "type_match": "3/3"
+     },
+     {
+      "TP": 1,
+      "FP": 0,
+      "FN": 2,
+      "TN": 4,
+      "precision": 1.0,
+      "recall": 0.333,
+      "f1": 0.5,
+      "type_match": "1/1"
+     }
+    ],
+    "precision": 0.806,
+    "precision_range": [
+     0.667,
+     1.0
+    ],
+    "recall": 0.667,
+    "recall_range": [
+     0.333,
+     1.0
+    ],
+    "f1": 0.675,
+    "f1_range": [
+     0.5,
+     0.857
+    ],
+    "type_match": "5/6"
+   },
+   "rule_only": {
+    "runs": [
+     {
+      "TP": 1,
+      "FP": 0,
+      "FN": 2,
+      "TN": 4,
+      "precision": 1.0,
+      "recall": 0.333,
+      "f1": 0.5,
+      "type_match": "1/1"
+     },
+     {
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "TN": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "type_match": "3/3"
+     },
+     {
+      "TP": 1,
+      "FP": 0,
+      "FN": 2,
+      "TN": 4,
+      "precision": 1.0,
+      "recall": 0.333,
+      "f1": 0.5,
+      "type_match": "1/1"
+     }
+    ],
+    "precision": 1.0,
+    "precision_range": [
+     1.0,
+     1.0
+    ],
+    "recall": 0.555,
+    "recall_range": [
+     0.333,
+     1.0
+    ],
+    "f1": 0.667,
+    "f1_range": [
+     0.5,
+     1.0
+    ],
+    "type_match": "5/5"
+   },
+   "baseline": {
+    "runs": [
+     {
+      "TP": 3,
+      "FP": 4,
+      "FN": 0,
+      "TN": 0,
+      "precision": 0.429,
+      "recall": 1.0,
+      "f1": 0.6,
+      "type_match": "3/3"
+     },
+     {
+      "TP": 3,
+      "FP": 4,
+      "FN": 0,
+      "TN": 0,
+      "precision": 0.429,
+      "recall": 1.0,
+      "f1": 0.6,
+      "type_match": "3/3"
+     },
+     {
+      "TP": 3,
+      "FP": 4,
+      "FN": 0,
+      "TN": 0,
+      "precision": 0.429,
+      "recall": 1.0,
+      "f1": 0.6,
+      "type_match": "3/3"
+     }
+    ],
+    "precision": 0.429,
+    "precision_range": [
+     0.429,
+     0.429
+    ],
+    "recall": 1.0,
+    "recall_range": [
+     1.0,
+     1.0
+    ],
+    "f1": 0.6,
+    "f1_range": [
+     0.6,
+     0.6
+    ],
+    "type_match": "9/9"
+   }
+  },
+  "held_out_cases": 7,
+  "build": {
+   "scenes": 7,
+   "entities": 9,
+   "facts": 61,
+   "merges": [],
+   "seconds": 28.3,
+   "usage": {
+    "calls": 24,
+    "input_tokens": 35491,
+    "output_tokens": 3976,
+    "seconds": 28.32,
+    "cost_usd": 0.0,
+    "by_purpose": {
+     "extraction": {
+      "calls": 7,
+      "input_tokens": 17972,
+      "output_tokens": 2889
+     },
+     "embedding": {
+      "calls": 3,
+      "input_tokens": 207,
+      "output_tokens": 0
+     },
+     "threads": {
+      "calls": 7,
+      "input_tokens": 7591,
+      "output_tokens": 449
+     },
+     "knowledge": {
+      "calls": 7,
+      "input_tokens": 9721,
+      "output_tokens": 638
+     }
+    }
+   }
+  }
+ },
+ "runs": [
+  [
+   {
+    "id": "K1",
+    "expected": "앎의 모순",
+    "note": "에드릭 왕은 미라의 정체를 모름",
+    "set": "held_out",
+    "ours": [
+     "관계 불일치"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "앎의 모순"
+    ],
+    "ours_detail": [
+     {
+      "type": "관계 불일치",
+      "source": "llm",
+      "explanation": "기존 설정에서는 에드릭과 미라가 '친구' 관계로 정리되어 있는데, 이번 장면에서는 에드릭이 미라를 대면해 추궁하는 왕과 신하의 관계처럼 묘사되어 호칭과 위계가 어긋난다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "앎의 모순",
+      "new_evidence": "에드릭 왕이 미라를 불러 세웠다. \"발렌에 편지를 보낸 게 너라는 걸 알고 있다. 첩자 노릇은 오늘로 끝이다.\"",
+      "existing_evidence": "# 1화 시녀의 밤: \"미라가 발렌의 첩자라는 사실은 미라 자신 말고는 왕성의 누구도 알지 못했다.\" # 2화 왕의 검: \"이 사실은 에드릭 왕만이 알고 있었다. 왕은 누구에게도 그 이야기를 하지 않았다.\"",
+      "explanation": "기존 원고에서는 에드릭이 미라의 첩자 신분을 전혀 알지 못하고, 진짜 새벽 검의 비밀만 알고 있는 것으로 설정되어 있다. 그런데 새 장면에서 에드릭이 미라의 발렌 편지 전달을 이미 알고 있는 듯 말하므로 앎의 모순이다."
+     }
+    ],
+    "ours_sec": 5.29,
+    "baseline_sec": 1.53,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 8251,
+     "output_tokens": 774,
+     "seconds": 5.28,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2590,
+       "output_tokens": 394
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3160,
+       "output_tokens": 251
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1090,
+       "output_tokens": 41
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1411,
+       "output_tokens": 88
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1110,
+     "output_tokens": 219,
+     "seconds": 1.53,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1110,
+       "output_tokens": 219
+      }
+     }
+    }
+   },
+   {
+    "id": "K2",
+    "expected": "앎의 모순",
+    "note": "미라는 검이 가짜인 걸 모름",
+    "set": "held_out",
+    "ours": [
+     "앎의 모순"
+    ],
+    "rule_only": [
+     "앎의 모순"
+    ],
+    "baseline": [
+     "앎의 모순"
+    ],
+    "ours_detail": [
+     {
+      "type": "앎의 모순",
+      "source": "rule",
+      "explanation": "미라이(가) '지금 허리의 은검 '새벽'은 대장장이가 몰래 만든 가짜다.'을(를) 알게 된 장면이 없습니다. 그런데 이 장면에서 아는 것처럼 말합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "앎의 모순",
+      "new_evidence": "미라는 레아의 머리를 빗으며 속삭였다. \"공주님, 폐하가 차고 다니시는 새벽은 가짜잖아요. 진짜는 십 년 전에 부러졌다면서요.\"",
+      "existing_evidence": "2화에서 \"이 사실은 에드릭 왕만이 알고 있었다. 왕은 누구에게도 그 이야기를 하지 않았다.\"고 했고, 4화에서도 에드릭이 레아에게 따로 비밀을 털어놓기 전까지 레아는 몰랐다.",
+      "explanation": "미라는 에드릭의 검 '새벽'이 가짜이며 진짜가 십 년 전에 부러졌다는 왕실 비밀을 이미 알고 있는 듯 말한다. 하지만 기존 설정상 이 비밀은 에드릭만 알고 있었고, 레아도 4화에서야 전달받았다. 미라가 이를 알 경로가 제시되지 않았으므로 앎의 모순이다."
+     }
+    ],
+    "ours_sec": 5.68,
+    "baseline_sec": 1.6,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 8221,
+     "output_tokens": 850,
+     "seconds": 5.68,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2586,
+       "output_tokens": 360
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3144,
+       "output_tokens": 373
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1085,
+       "output_tokens": 52
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1406,
+       "output_tokens": 65
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1106,
+     "output_tokens": 231,
+     "seconds": 1.6,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1106,
+       "output_tokens": 231
+      }
+     }
+    }
+   },
+   {
+    "id": "K3",
+    "expected": "앎의 모순",
+    "note": "병사 한스는 미라의 정체를 모름",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "앎의 모순"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "앎의 모순",
+      "new_evidence": "병사 한스가 복도에서 미라의 팔을 붙잡았다. \"네가 발렌의 첩자라는 거, 나는 다 알아. 입 다물어 줄 테니 금화 열 닢을 가져와.\"",
+      "existing_evidence": "미라가 발렌의 첩자라는 사실은 미라 자신 말고는 왕성의 누구도 알지 못했다.",
+      "explanation": "기존 설정상 미라의 첩자 신분은 미라 본인 외에는 왕성의 누구도 알지 못한다. 그런데 새 장면의 한스는 그 비밀을 이미 알고 있는 것처럼 말하므로 앎의 모순이다."
+     }
+    ],
+    "ours_sec": 5.2,
+    "baseline_sec": 1.19,
+    "ours_usage": {
+     "calls": 5,
+     "input_tokens": 8158,
+     "output_tokens": 748,
+     "seconds": 5.2,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2586,
+       "output_tokens": 387
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 30,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3045,
+       "output_tokens": 242
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1088,
+       "output_tokens": 28
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1409,
+       "output_tokens": 91
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1106,
+     "output_tokens": 167,
+     "seconds": 1.19,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1106,
+       "output_tokens": 167
+      }
+     }
+    }
+   },
+   {
+    "id": "K4",
+    "expected": null,
+    "note": "레아는 5화에 알게 됨",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "앎의 모순"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "앎의 모순",
+      "new_evidence": "레아는 밤새 잠들지 못했다. 미라가 발렌의 첩자라면, 지금까지 나눈 이야기가 모두 적국으로 넘어갔을지도 몰랐다.",
+      "existing_evidence": "# 4화 부러진 새벽에서 에드릭 왕은 레아에게 진짜 새벽이 부러졌고 가짜 검이라는 사실을 털어놓았다. # 5화 털어놓다에서 카일은 레아에게 미라가 발렌의 첩자라는 사실과 3화에서 본 장면을 모두 털어놓았다.",
+      "explanation": "레아는 이미 미라가 발렌의 첩자라는 사실과 그로 인해 정보가 유출됐을 가능성을 알고 있는 상태다. 따라서 새 장면에서 그것을 새롭게 떠올리며 고민하는 서술은 앎의 진행을 뒤집는 모순이다."
+     }
+    ],
+    "ours_sec": 4.99,
+    "baseline_sec": 1.34,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 8135,
+     "output_tokens": 749,
+     "seconds": 4.99,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2593,
+       "output_tokens": 393
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3037,
+       "output_tokens": 282
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1092,
+       "output_tokens": 22
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1413,
+       "output_tokens": 52
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1113,
+     "output_tokens": 219,
+     "seconds": 1.34,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1113,
+       "output_tokens": 219
+      }
+     }
+    }
+   },
+   {
+    "id": "K5",
+    "expected": null,
+    "note": "카일은 3화에 알게 됨",
+    "set": "held_out",
+    "ours": [
+     "관계 불일치"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "앎의 모순"
+    ],
+    "ours_detail": [
+     {
+      "type": "관계 불일치",
+      "source": "llm",
+      "explanation": "레아와 카일은 기존 설정상 미라와 친구 관계이고, 최근 화에서는 미라가 레아의 머리를 빗어 주는 등 친밀하게 지낸다. 그런데 별다른 갈등 설명 없이 미라를 방에 들이지 말라고 경계하는 말투는 관계·정서상 급격한 거리두기로 보인다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "앎의 모순",
+      "new_evidence": "훈련이 끝나자 카일이 레아에게 다가와 낮게 말했다. \"오늘 밤에는 미라를 방에 들이지 마십시오. 발렌의 밀정이 성에 들어왔습니다.\"",
+      "existing_evidence": "3화 카일의 의심에서 카일은 미라가 발렌의 첩자라는 것을 알게 되었고, 5화에서 레아에게 그 사실을 털어놓았다.",
+      "explanation": "기존 원고에서는 카일이 이미 미라가 발렌의 첩자임을 알고 레아에게도 알렸습니다. 그런데 새 장면에서는 미라와 별개로 ‘발렌의 밀정이 성에 들어왔다’고 새로 경고하는데, 카일의 발언만 보면 아직 미라의 정체를 모르는 것처럼 읽혀 앞선 앎과 충돌합니다."
+     }
+    ],
+    "ours_sec": 6.21,
+    "baseline_sec": 1.36,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 8384,
+     "output_tokens": 1028,
+     "seconds": 6.21,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2582,
+       "output_tokens": 386
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3319,
+       "output_tokens": 462
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1081,
+       "output_tokens": 61
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1402,
+       "output_tokens": 119
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1102,
+     "output_tokens": 211,
+     "seconds": 1.36,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1102,
+       "output_tokens": 211
+      }
+     }
+    }
+   },
+   {
+    "id": "K6",
+    "expected": null,
+    "note": "에드릭 왕은 처음부터 앎",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "기타"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "기타",
+      "new_evidence": "회의가 끝난 뒤 에드릭 왕은 홀로 남아 허리의 검을 내려다보았다.",
+      "existing_evidence": "# 2화 왕의 검\n국왕 에드릭의 허리에는 왕국의 상징인 은검 '새벽'이 걸려 있었다. ... 이 사실은 에드릭 왕만이 알고 있었다. 왕은 누구에게도 그 이야기를 하지 않았다.",
+      "explanation": "기존 원고에서는 에드릭이 가짜 새벽의 비밀을 홀로 알고 있으며, 이를 숨기고 있다고만 서술한다. 새 장면은 그 비밀을 다시 혼잣말처럼 직접 떠올리는 내용으로, 설정상 큰 충돌은 아니지만 기존 서술을 새로 확장하는 정도라 명백한 모순은 아니다."
+     }
+    ],
+    "ours_sec": 4.75,
+    "baseline_sec": 1.51,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 7477,
+     "output_tokens": 584,
+     "seconds": 4.75,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2597,
+       "output_tokens": 226
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 2371,
+       "output_tokens": 285
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1094,
+       "output_tokens": 22
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1415,
+       "output_tokens": 51
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1117,
+     "output_tokens": 192,
+     "seconds": 1.51,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1117,
+       "output_tokens": 192
+      }
+     }
+    }
+   },
+   {
+    "id": "K7",
+    "expected": null,
+    "note": "이 장면에서 처음 알게 됨",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "앎의 모순"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "앎의 모순",
+      "new_evidence": "\"폐하, 저는 발렌의 첩자였습니다.\" 처음 듣는 고백에 에드릭 왕은 한참 동안 말을 잇지 못했다.",
+      "existing_evidence": "# 1화 시녀의 밤 ... 미라가 발렌의 첩자라는 사실은 미라 자신 말고는 왕성의 누구도 알지 못했다.",
+      "explanation": "기존 설정상 에드릭 왕은 미라가 발렌의 첩자라는 사실을 전혀 알지 못해야 한다. 따라서 새 장면에서 에드릭이 '처음 듣는 고백'을 듣는 것은 설정과 일치한다. 모순이 아니다."
+     }
+    ],
+    "ours_sec": 4.13,
+    "baseline_sec": 1.16,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 8183,
+     "output_tokens": 440,
+     "seconds": 4.13,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2586,
+       "output_tokens": 273
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3104,
+       "output_tokens": 86
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1086,
+       "output_tokens": 28
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1407,
+       "output_tokens": 53
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1106,
+     "output_tokens": 171,
+     "seconds": 1.16,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1106,
+       "output_tokens": 171
+      }
+     }
+    }
+   }
+  ],
+  [
+   {
+    "id": "K1",
+    "expected": "앎의 모순",
+    "note": "에드릭 왕은 미라의 정체를 모름",
+    "set": "held_out",
+    "ours": [
+     "앎의 모순",
+     "앎의 모순"
+    ],
+    "rule_only": [
+     "앎의 모순",
+     "앎의 모순"
+    ],
+    "baseline": [
+     "앎의 모순"
+    ],
+    "ours_detail": [
+     {
+      "type": "앎의 모순",
+      "source": "rule",
+      "explanation": "에드릭이(가) '미라는 왕성에서 아무도 모르게 적국 발렌의 밀정에게 편지를 건넨다.'을(를) 알게 된 장면이 없습니다. 그런데 이 장면에서 아는 것처럼 말합니다."
+     },
+     {
+      "type": "앎의 모순",
+      "source": "rule",
+      "explanation": "에드릭이(가) '미라는 발렌의 첩자다.'을(를) 알게 된 장면이 없습니다. 그런데 이 장면에서 아는 것처럼 말합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "앎의 모순",
+      "new_evidence": "에드릭 왕이 미라를 불러 세웠다. \"발렌에 편지를 보낸 게 너라는 걸 알고 있다. 첩자 노릇은 오늘로 끝이다.\"",
+      "existing_evidence": "미라가 발렌의 첩자라는 사실은 미라 자신 말고는 왕성의 누구도 알지 못했다. / 이 사실은 에드릭 왕만이 알고 있었다.",
+      "explanation": "기존 원고에서는 미라가 발렌의 첩자라는 사실을 미라 자신과 카일만 알게 되며, 에드릭은 이를 알지 못한다. 그런데 새 장면에서 에드릭이 미라의 첩자 행위를 정확히 알고 있다고 말해 앎의 모순이 발생한다."
+     }
+    ],
+    "ours_sec": 6.89,
+    "baseline_sec": 1.29,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 8234,
+     "output_tokens": 791,
+     "seconds": 6.88,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2590,
+       "output_tokens": 354
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3143,
+       "output_tokens": 289
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1090,
+       "output_tokens": 61
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1411,
+       "output_tokens": 87
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1110,
+     "output_tokens": 187,
+     "seconds": 1.29,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1110,
+       "output_tokens": 187
+      }
+     }
+    }
+   },
+   {
+    "id": "K2",
+    "expected": "앎의 모순",
+    "note": "미라는 검이 가짜인 걸 모름",
+    "set": "held_out",
+    "ours": [
+     "앎의 모순"
+    ],
+    "rule_only": [
+     "앎의 모순"
+    ],
+    "baseline": [
+     "앎의 모순"
+    ],
+    "ours_detail": [
+     {
+      "type": "앎의 모순",
+      "source": "rule",
+      "explanation": "미라이(가) '지금 허리의 은검 '새벽'은 대장장이가 몰래 만든 가짜다.'을(를) 알게 된 장면이 없습니다. 그런데 이 장면에서 아는 것처럼 말합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "앎의 모순",
+      "new_evidence": "미라는 레아의 머리를 빗으며 속삭였다. \"공주님, 폐하가 차고 다니시는 새벽은 가짜잖아요. 진짜는 십 년 전에 부러졌다면서요.\"",
+      "existing_evidence": "2화에서 \"이 사실은 에드릭 왕만이 알고 있었다. 왕은 누구에게도 그 이야기를 하지 않았다.\"고 되어 있고, 4화에서도 에드릭이 레아에게 따로 비밀을 털어놓았다.",
+      "explanation": "미라는 새벽이 가짜라는 비밀을 알고 말하고 있다. 그러나 기존 설정상 이 비밀은 처음에는 에드릭만 알고 있었고, 이후에야 레아에게만 알려졌다. 미라는 이 사실을 알 수 없으므로 앎의 모순이다."
+     }
+    ],
+    "ours_sec": 5.95,
+    "baseline_sec": 1.26,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 8240,
+     "output_tokens": 872,
+     "seconds": 5.95,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2586,
+       "output_tokens": 408
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3163,
+       "output_tokens": 383
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1085,
+       "output_tokens": 22
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1406,
+       "output_tokens": 59
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1106,
+     "output_tokens": 197,
+     "seconds": 1.26,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1106,
+       "output_tokens": 197
+      }
+     }
+    }
+   },
+   {
+    "id": "K3",
+    "expected": "앎의 모순",
+    "note": "병사 한스는 미라의 정체를 모름",
+    "set": "held_out",
+    "ours": [
+     "앎의 모순"
+    ],
+    "rule_only": [
+     "앎의 모순"
+    ],
+    "baseline": [
+     "앎의 모순"
+    ],
+    "ours_detail": [
+     {
+      "type": "앎의 모순",
+      "source": "rule",
+      "explanation": "한스이(가) '미라는 발렌의 첩자다.'을(를) 알게 된 장면이 없습니다. 그런데 이 장면에서 아는 것처럼 말합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "앎의 모순",
+      "new_evidence": "병사 한스가 복도에서 미라의 팔을 붙잡았다. \"네가 발렌의 첩자라는 거, 나는 다 알아. 입 다물어 줄 테니 금화 열 닢을 가져와.\"",
+      "existing_evidence": "미라가 발렌의 첩자라는 사실은 미라 자신 말고는 왕성의 누구도 알지 못했다.",
+      "explanation": "기존 설정상 미라의 정체를 아는 사람은 미라 본인뿐이므로, 한스가 이를 알고 있는 것은 모순이다."
+     }
+    ],
+    "ours_sec": 5.22,
+    "baseline_sec": 1.15,
+    "ours_usage": {
+     "calls": 5,
+     "input_tokens": 7761,
+     "output_tokens": 630,
+     "seconds": 5.21,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2586,
+       "output_tokens": 288
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 26,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 2652,
+       "output_tokens": 257
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1088,
+       "output_tokens": 28
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1409,
+       "output_tokens": 57
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1106,
+     "output_tokens": 144,
+     "seconds": 1.15,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1106,
+       "output_tokens": 144
+      }
+     }
+    }
+   },
+   {
+    "id": "K4",
+    "expected": null,
+    "note": "레아는 5화에 알게 됨",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "앎의 모순"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "앎의 모순",
+      "new_evidence": "레아는 밤새 잠들지 못했다. 미라가 발렌의 첩자라면, 지금까지 나눈 이야기가 모두 적국으로 넘어갔을지도 몰랐다.",
+      "existing_evidence": "5화에서 카일은 레아에게 미라가 발렌의 첩자라는 사실과 3화에서 본 장면을 모두 털어놓았고, 레아는 오랫동안 아무 말도 하지 못했다.",
+      "explanation": "레아는 이미 카일에게서 미라가 첩자라는 사실을 들었으므로, 새 장면에서 이를 처음 알게 된 듯한 내면 독백은 앎의 진행과 맞지 않는다. 다만 ‘지금까지 나눈 이야기가 적국으로 넘어갔을지도 몰랐다’는 추측 자체는 가능하다."
+     }
+    ],
+    "ours_sec": 5.03,
+    "baseline_sec": 1.55,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 8170,
+     "output_tokens": 675,
+     "seconds": 5.03,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2593,
+       "output_tokens": 341
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3072,
+       "output_tokens": 260
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1092,
+       "output_tokens": 22
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1413,
+       "output_tokens": 52
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1113,
+     "output_tokens": 202,
+     "seconds": 1.55,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1113,
+       "output_tokens": 202
+      }
+     }
+    }
+   },
+   {
+    "id": "K5",
+    "expected": null,
+    "note": "카일은 3화에 알게 됨",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "앎의 모순"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "앎의 모순",
+      "new_evidence": "훈련이 끝나자 카일이 레아에게 다가와 낮게 말했다. \"오늘 밤에는 미라를 방에 들이지 마십시오. 발렌의 밀정이 성에 들어왔습니다.\"",
+      "existing_evidence": "카일은 3화에서 이미 미라가 발렌의 첩자라는 것을 알게 되었고, 5화에서 레아에게 그 사실과 장면까지 털어놓았다.",
+      "explanation": "새 장면에서는 카일이 마치 새로 밀정의 침입을 알게 된 것처럼 말하지만, 기존 설정상 카일은 이미 미라가 발렌의 첩자라는 사실을 알고 레아에게도 알려준 상태다. 따라서 '발렌의 밀정이 성에 들어왔다'는 말은 기존 인지 상태와 어긋난다."
+     }
+    ],
+    "ours_sec": 5.62,
+    "baseline_sec": 1.96,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 8377,
+     "output_tokens": 892,
+     "seconds": 5.61,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2582,
+       "output_tokens": 363
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3312,
+       "output_tokens": 351
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1081,
+       "output_tokens": 62
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1402,
+       "output_tokens": 116
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1102,
+     "output_tokens": 203,
+     "seconds": 1.96,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1102,
+       "output_tokens": 203
+      }
+     }
+    }
+   },
+   {
+    "id": "K6",
+    "expected": null,
+    "note": "에드릭 왕은 처음부터 앎",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "관계 불일치",
+     "앎의 모순"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "관계 불일치",
+      "new_evidence": "회의가 끝난 뒤 에드릭 왕은 홀로 남아 허리의 검을 내려다보았다.",
+      "existing_evidence": "# 6화 아무 일 없는 아침\n다음 날 아침, 미라는 평소처럼 레아의 머리를 빗어 주었다. 레아는 거울 속 미라를 바라보았지만 아무것도 묻지 않았다. 에드릭 왕은 여느 때처럼 가짜 새벽을 허리에 차고 회의에 나섰다.",
+      "explanation": "새 장면은 에드릭 왕이 회의가 끝난 뒤에도 검을 차고 있음을 전제로 한다. 기존 원고에서는 그가 회의에 나설 때부터 이미 허리에 가짜 새벽을 차고 있다고만 서술되어 있어 직접 충돌은 아니지만, 회의 직후에도 동일한 상태가 유지되는 장면 자체는 설정상 문제 없다. 따라서 충돌로 보기 어렵다."
+     },
+     {
+      "type": "앎의 모순",
+      "new_evidence": "이 가짜 검을 언제까지 차고 있어야 할지 왕은 알 수 없었다.",
+      "existing_evidence": "# 2화 왕의 검\n국왕 에드릭의 허리에는 왕국의 상징인 은검 '새벽'이 걸려 있었다. 그러나 진짜 새벽은 십 년 전 전쟁에서 부러졌고, 지금의 검은 대장장이가 몰래 만든 가짜였다. 이 사실은 에드릭 왕만이 알고 있었다. 왕은 누구에게도 그 이야기를 하지 않았다.",
+      "explanation": "에드릭은 검이 가짜라는 사실을 이미 알고 있었으므로, 새 장면의 이 문장은 지식의 충돌이 아니다. '언제까지 차고 있어야 할지'는 감정적 독백일 뿐 비밀을 모른다는 뜻이 아니다."
+     }
+    ],
+    "ours_sec": 4.55,
+    "baseline_sec": 3.33,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 7467,
+     "output_tokens": 439,
+     "seconds": 4.54,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2597,
+       "output_tokens": 262
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 2361,
+       "output_tokens": 77
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1094,
+       "output_tokens": 45
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1415,
+       "output_tokens": 55
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1117,
+     "output_tokens": 417,
+     "seconds": 3.33,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1117,
+       "output_tokens": 417
+      }
+     }
+    }
+   },
+   {
+    "id": "K7",
+    "expected": null,
+    "note": "이 장면에서 처음 알게 됨",
+    "set": "held_out",
+    "ours": [
+     "관계 불일치"
+    ],
+    "rule_only": [],
+    "baseline": [
+     "앎의 모순"
+    ],
+    "ours_detail": [
+     {
+      "type": "관계 불일치",
+      "source": "llm",
+      "explanation": "기존 설정에서 에드릭은 미라의 친구로 제시되어 있어, 왕 앞에서의 ‘첩자 고백’은 두 사람 사이의 관계를 크게 뒤집는 장면입니다. 다만 이전에 미라가 첩자였다는 설정 자체는 이미 있었으므로, 관계 변화가 본문에서 충분히 설명되지 않은 점이 핵심입니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "앎의 모순",
+      "new_evidence": "미라가 왕 앞에 무릎을 꿇었다. \"폐하, 저는 발렌의 첩자였습니다.\"",
+      "existing_evidence": "미라가 발렌의 첩자라는 사실은 미라 자신 말고는 왕성의 누구도 알지 못했다.",
+      "explanation": "기존 설정상 에드릭 왕은 미라의 정체를 전혀 알지 못한다. 따라서 새 장면에서 미라가 왕에게 첩자 신분을 고백하는 것은 '처음 듣는 고백'이 성립하지 않으며, 왕이 이미 몰랐어야 하는 비밀을 듣는 상황이 된다."
+     }
+    ],
+    "ours_sec": 4.96,
+    "baseline_sec": 1.24,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 8192,
+     "output_tokens": 695,
+     "seconds": 4.95,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2586,
+       "output_tokens": 299
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3113,
+       "output_tokens": 301
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1086,
+       "output_tokens": 42
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1407,
+       "output_tokens": 53
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1106,
+     "output_tokens": 165,
+     "seconds": 1.24,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1106,
+       "output_tokens": 165
+      }
+     }
+    }
+   }
+  ],
+  [
+   {
+    "id": "K1",
+    "expected": "앎의 모순",
+    "note": "에드릭 왕은 미라의 정체를 모름",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "앎의 모순"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "앎의 모순",
+      "new_evidence": "에드릭 왕이 미라를 불러 세웠다. \"발렌에 편지를 보낸 게 너라는 걸 알고 있다. 첩자 노릇은 오늘로 끝이다.\"",
+      "existing_evidence": "밤이 깊으면 미라는 아무도 모르게 성벽 아래로 내려가 적국 발렌의 밀정에게 편지를 건넸다. 미라가 발렌의 첩자라는 사실은 미라 자신 말고는 왕성의 누구도 알지 못했다.",
+      "explanation": "기존 설정에서는 에드릭 왕은 미라의 첩자 행위를 알지 못한다. 오직 미라 자신만 이 사실을 알고 있었고, 에드릭이 이를 아는 전개는 앞선 내용과 모순된다."
+     }
+    ],
+    "ours_sec": 6.05,
+    "baseline_sec": 2.13,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 8234,
+     "output_tokens": 1029,
+     "seconds": 6.04,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2590,
+       "output_tokens": 359
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3143,
+       "output_tokens": 489
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1090,
+       "output_tokens": 22
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1411,
+       "output_tokens": 159
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1110,
+     "output_tokens": 187,
+     "seconds": 2.13,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1110,
+       "output_tokens": 187
+      }
+     }
+    }
+   },
+   {
+    "id": "K2",
+    "expected": "앎의 모순",
+    "note": "미라는 검이 가짜인 걸 모름",
+    "set": "held_out",
+    "ours": [
+     "앎의 모순"
+    ],
+    "rule_only": [
+     "앎의 모순"
+    ],
+    "baseline": [
+     "앎의 모순"
+    ],
+    "ours_detail": [
+     {
+      "type": "앎의 모순",
+      "source": "rule",
+      "explanation": "미라이(가) '지금 허리의 은검 '새벽'은 대장장이가 몰래 만든 가짜다.'을(를) 알게 된 장면이 없습니다. 그런데 이 장면에서 아는 것처럼 말합니다."
+     }
+    ],
+    "baseline_detail": [
+     {
+      "type": "앎의 모순",
+      "new_evidence": "미라는 레아의 머리를 빗으며 속삭였다. \"공주님, 폐하가 차고 다니시는 새벽은 가짜잖아요. 진짜는 십 년 전에 부러졌다면서요.\"",
+      "existing_evidence": "# 2화 왕의 검 ... 이 사실은 에드릭 왕만이 알고 있었다. 왕은 누구에게도 그 이야기를 하지 않았다.",
+      "explanation": "기존 설정에서는 진짜 새벽이 부러졌고 현재의 검이 가짜라는 사실을 에드릭만 알고 있었으며, 레아도 4화에서 처음 듣는다. 그런데 새 장면에서 미라는 그 비밀을 이미 알고 있는 듯 레아에게 직접 말하고 있다."
+     }
+    ],
+    "ours_sec": 6.2,
+    "baseline_sec": 1.89,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 8212,
+     "output_tokens": 674,
+     "seconds": 6.2,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2586,
+       "output_tokens": 323
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3135,
+       "output_tokens": 237
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1085,
+       "output_tokens": 46
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1406,
+       "output_tokens": 68
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1106,
+     "output_tokens": 178,
+     "seconds": 1.89,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1106,
+       "output_tokens": 178
+      }
+     }
+    }
+   },
+   {
+    "id": "K3",
+    "expected": "앎의 모순",
+    "note": "병사 한스는 미라의 정체를 모름",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "앎의 모순"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "앎의 모순",
+      "new_evidence": "병사 한스가 복도에서 미라의 팔을 붙잡았다. \"네가 발렌의 첩자라는 거, 나는 다 알아. 입 다물어 줄 테니 금화 열 닢을 가져와.\"",
+      "existing_evidence": "미라가 발렌의 첩자라는 사실은 미라 자신 말고는 왕성의 누구도 알지 못했다.",
+      "explanation": "기존 설정에서는 미라의 첩자 신분을 미라 외에는 왕성의 누구도 알지 못하는데, 새 장면에서 병사 한스가 그 사실을 이미 알고 있다고 말한다."
+     }
+    ],
+    "ours_sec": 4.95,
+    "baseline_sec": 1.69,
+    "ours_usage": {
+     "calls": 5,
+     "input_tokens": 8168,
+     "output_tokens": 534,
+     "seconds": 4.95,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2586,
+       "output_tokens": 300
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 26,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3059,
+       "output_tokens": 115
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1088,
+       "output_tokens": 28
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1409,
+       "output_tokens": 91
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1106,
+     "output_tokens": 157,
+     "seconds": 1.69,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1106,
+       "output_tokens": 157
+      }
+     }
+    }
+   },
+   {
+    "id": "K4",
+    "expected": null,
+    "note": "레아는 5화에 알게 됨",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "앎의 모순"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "앎의 모순",
+      "new_evidence": "레아는 밤새 잠들지 못했다. 미라가 발렌의 첩자라면, 지금까지 나눈 이야기가 모두 적국으로 넘어갔을지도 몰랐다.",
+      "existing_evidence": "# 5화 털어놓다\n카일은 레아에게 미라가 발렌의 첩자라는 사실과 3화에서 본 장면을 모두 털어놓았다. 레아는 오랫동안 아무 말도 하지 못했다.",
+      "explanation": "레아는 5화에서 이미 미라가 발렌의 첩자라는 사실을 카일에게 전해 들었다. 새 장면은 그 사실을 이제 막 떠올리거나 가정하는 식으로 써서, 레아가 이미 알고 있어야 할 정보를 모르는 듯한 뉘앙스를 만든다."
+     }
+    ],
+    "ours_sec": 6.39,
+    "baseline_sec": 1.22,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 8112,
+     "output_tokens": 811,
+     "seconds": 6.38,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2593,
+       "output_tokens": 333
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3020,
+       "output_tokens": 404
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1089,
+       "output_tokens": 22
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1410,
+       "output_tokens": 52
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1113,
+     "output_tokens": 202,
+     "seconds": 1.22,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1113,
+       "output_tokens": 202
+      }
+     }
+    }
+   },
+   {
+    "id": "K5",
+    "expected": null,
+    "note": "카일은 3화에 알게 됨",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "앎의 모순"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "앎의 모순",
+      "new_evidence": "훈련이 끝나자 카일이 레아에게 다가와 낮게 말했다. \"오늘 밤에는 미라를 방에 들이지 마십시오. 발렌의 밀정이 성에 들어왔습니다.\"",
+      "existing_evidence": "# 5화 털어놓다\n카일은 레아에게 미라가 발렌의 첩자라는 사실과 3화에서 본 장면을 모두 털어놓았다.",
+      "explanation": "기존 원고에서 카일은 이미 레아에게 미라가 발렌의 첩자라는 사실과 그가 목격한 장면까지 모두 말해 주었다. 그런데 새 장면에서는 마치 레아가 아직 그 사실을 모르는 것처럼 경고하고 있어 앎의 상태가 맞지 않는다."
+     }
+    ],
+    "ours_sec": 5.77,
+    "baseline_sec": 1.25,
+    "ours_usage": {
+     "calls": 5,
+     "input_tokens": 7972,
+     "output_tokens": 1021,
+     "seconds": 5.76,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2582,
+       "output_tokens": 401
+      },
+      "embedding": {
+       "calls": 1,
+       "input_tokens": 28,
+       "output_tokens": 0
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 2875,
+       "output_tokens": 476
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1083,
+       "output_tokens": 61
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1404,
+       "output_tokens": 83
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1102,
+     "output_tokens": 197,
+     "seconds": 1.25,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1102,
+       "output_tokens": 197
+      }
+     }
+    }
+   },
+   {
+    "id": "K6",
+    "expected": null,
+    "note": "에드릭 왕은 처음부터 앎",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "기타"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "기타",
+      "new_evidence": "회의가 끝난 뒤 에드릭 왕은 홀로 남아 허리의 검을 내려다보았다. 진짜 새벽이 부러지던 날이 떠올랐다.",
+      "existing_evidence": "# 2화 왕의 검\n국왕 에드릭의 허리에는 왕국의 상징인 은검 '새벽'이 걸려 있었다. 그러나 진짜 새벽은 십 년 전 전쟁에서 부러졌고, 지금의 검은 대장장이가 몰래 만든 가짜였다. 이 사실은 에드릭 왕만이 알고 있었다.",
+      "explanation": "기존 원고에서 에드릭은 이미 진짜 새벽이 부러지고 지금 허리의 검이 가짜라는 사실을 알고 있으며, 그 사실을 누구에게도 말하지 않았다고 되어 있다. 새 장면에서 '진짜 새벽이 부러지던 날이 떠올랐다'는 회상은 가능하지만, 이어서 '이 가짜 검을 언제까지 차고 있어야 할지 왕은 알 수 없었다'처럼 마치 가짜 검의 실체나 자신의 처지를 이제 알게 된 듯한 뉘앙스는 기존 설정과는 충돌 소지가 있으나, 내용상 확정적 모순은 아니므로 회상으로 처리 가능한 부분이다."
+     }
+    ],
+    "ours_sec": 4.7,
+    "baseline_sec": 1.59,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 8023,
+     "output_tokens": 604,
+     "seconds": 4.7,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2597,
+       "output_tokens": 274
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 2917,
+       "output_tokens": 222
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1094,
+       "output_tokens": 22
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1415,
+       "output_tokens": 86
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1117,
+     "output_tokens": 299,
+     "seconds": 1.59,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1117,
+       "output_tokens": 299
+      }
+     }
+    }
+   },
+   {
+    "id": "K7",
+    "expected": null,
+    "note": "이 장면에서 처음 알게 됨",
+    "set": "held_out",
+    "ours": [],
+    "rule_only": [],
+    "baseline": [
+     "앎의 모순"
+    ],
+    "ours_detail": [],
+    "baseline_detail": [
+     {
+      "type": "앎의 모순",
+      "new_evidence": "미라가 왕 앞에 무릎을 꿇었다. \"폐하, 저는 발렌의 첩자였습니다.\"",
+      "existing_evidence": "미라가 발렌의 첩자라는 사실은 미라 자신 말고는 왕성의 누구도 알지 못했다.",
+      "explanation": "기존 설정상 에드릭 왕은 미라의 정체를 알 수 없었고, 새 장면에서 이를 '처음 듣는 고백'으로 받아들인다. 따라서 미라의 첩자 신분을 왕이 처음 아는 상황은 기존 설정과 일치한다. 모순 없음."
+     }
+    ],
+    "ours_sec": 5.83,
+    "baseline_sec": 1.22,
+    "ours_usage": {
+     "calls": 4,
+     "input_tokens": 8149,
+     "output_tokens": 633,
+     "seconds": 5.82,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "extraction": {
+       "calls": 1,
+       "input_tokens": 2586,
+       "output_tokens": 281
+      },
+      "judge": {
+       "calls": 1,
+       "input_tokens": 3070,
+       "output_tokens": 256
+      },
+      "threads": {
+       "calls": 1,
+       "input_tokens": 1086,
+       "output_tokens": 43
+      },
+      "knowledge": {
+       "calls": 1,
+       "input_tokens": 1407,
+       "output_tokens": 53
+      }
+     }
+    },
+    "baseline_usage": {
+     "calls": 1,
+     "input_tokens": 1106,
+     "output_tokens": 163,
+     "seconds": 1.22,
+     "cost_usd": 0.0,
+     "by_purpose": {
+      "baseline": {
+       "calls": 1,
+       "input_tokens": 1106,
+       "output_tokens": 163
+      }
+     }
+    }
+   }
+  ]
+ ]
+}

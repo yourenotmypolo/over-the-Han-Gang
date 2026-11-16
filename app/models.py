@@ -237,7 +237,7 @@ class XAnswer(BaseModel):
 
 
 class XBaselineConflict(BaseModel):
-    type: Literal["관계 불일치", "세계관 규칙 위반", "성격·행동 급변", "단일값 속성 충돌", "사망 후 등장", "동시 위치 충돌", "기타"]
+    type: Literal["관계 불일치", "세계관 규칙 위반", "성격·행동 급변", "단일값 속성 충돌", "사망 후 등장", "동시 위치 충돌", "앎의 모순", "기타"]
     new_evidence: str
     existing_evidence: str
     explanation: str

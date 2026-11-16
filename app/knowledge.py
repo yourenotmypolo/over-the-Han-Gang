@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 from pydantic import BaseModel, Field
@@ -37,12 +38,19 @@ class XKnowledgeScan(BaseModel):
     uses: list[XKnowledgeEvent] = Field(description="이 장면에서 비밀을 알아야만 할 수 있는 말·행동을 한 인물")
 
 
+# 본문이 숨김을 밝혀야 비밀로 인정한다(LLM 이 '레아는 공주다' 같은 공개 정보를 비밀로 올리는 것을 막는다)
+SECRECY_CUES = re.compile(r"몰래|비밀|숨기|숨긴|숨겨|감추|감춘|모르게|아무도 모르|알지 못|만 아|만이 알|만 알|아무에게도 말하지")
+
 KNOWLEDGE_SYSTEM = """너는 연재 소설에서 인물마다 무엇을 알고 있는지 추적하는 편집자다. 장면 하나를 읽고 기록한다.
 
 - 비밀은 본문이 "숨겨져 있다"거나 "특정 인물만 안다"고 밝힌 정보만이다. 모두가 아는 사실, 독자만 아는 서술은 넣지 않는다.
+  신분·직업·관계처럼 공개된 정보는 비밀이 아니다.
+- 이미 목록에 있는 비밀과 같은 내용이면 new_secrets 에 다시 넣지 말고, 그 번호로 learns·uses 에 쓴다.
 - known_by 에는 본문이 그 정보를 안다고 밝힌 인물만 넣는다. 그 장면에 함께 있었다는 이유만으로 넣지 않는다.
 - learns 는 인물이 그 비밀을 이 장면에서 목격하거나 전해 들어 알게 되었을 때.
-- uses 는 그 비밀을 알아야만 할 수 있는 말이나 행동을 했을 때만. 짐작, 의심, 우연한 일치는 certain=false.
+- uses 는 그 비밀을 알아야만 할 수 있는 말이나 행동을 했을 때만: 비밀을 직접 입에 올림, 그것을 근거로 추궁·협박·폭로함, 그것에 맞춰 대비함.
+  본문이 분명하면 certain=true. 짐작, 의심, 우연한 일치는 certain=false.
+- 이 장면에서 처음 고백을 듣거나 목격해 알게 된 인물은 uses 가 아니라 learns 에 넣는다.
 - 확신이 없으면 넣지 않는다. 없으면 빈 배열."""
 
 
@@ -85,7 +93,7 @@ def scan_scene(raw: RawScene, scene: Scene, store: GraphStore, llm) -> Knowledge
     for x in scan.new_secrets:
         about = resolve_entity(x.about, scene, store)
         key = norm_text(x.statement)
-        if not about or not key or key in statements:
+        if not about or not key or key in statements or not SECRECY_CUES.search(f"{x.evidence} {raw.text}"):
             continue
         statements.add(key)
         s = Fact(new_id("f"), about, "비밀", x.statement.strip(), False, "secret", False, False,

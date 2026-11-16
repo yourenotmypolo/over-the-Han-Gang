@@ -23,7 +23,8 @@ from app.store import MemoryStore
 
 HERE = Path(__file__).resolve().parent
 BASELINE_SYSTEM = """너는 연재물 설정 검수 편집자다. [기존 원고 전체]와 [새 장면]을 읽고, 새 장면이 기존 설정과 모순되는 부분을 모두 찾는다.
-- 유형: 단일값 속성 충돌, 사망 후 등장, 동시 위치 충돌, 관계 불일치, 세계관 규칙 위반, 성격·행동 급변, 기타
+- 유형: 단일값 속성 충돌, 사망 후 등장, 동시 위치 충돌, 관계 불일치, 세계관 규칙 위반, 성격·행동 급변, 앎의 모순, 기타
+- 앎의 모순: 인물이 아직 알 수 없는 비밀을 아는 것처럼 말하거나 행동함
 - 본문에 설명된 변화(이사, 성장, 새로 배움)나 회상 장면, 단순 언급은 모순이 아니다.
 - 확신이 없는 사소한 차이는 보고하지 않는다. 모순이 없으면 빈 배열."""
 
@@ -54,11 +55,16 @@ def main():
     ap.add_argument("--rebuild", action="store_true")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--runs", type=int, default=3, help="반복 실행 횟수 (평균과 범위를 보고)")
+    ap.add_argument("--manuscript", default=str(config.DATA_DIR / "sample_manuscript.md"), help="기존 원고")
+    ap.add_argument("--cases", default=str(config.DATA_DIR / "test_cases.json"), help="검사할 장면과 정답")
+    ap.add_argument("--graph", default=str(HERE / "eval_graph.json"), help="구축한 그래프를 저장할 파일")
+    ap.add_argument("--out", default="results", help="결과 파일 이름 (eval/<out>.md, eval/<out>.json)")
     args = ap.parse_args()
 
-    manuscript = (config.DATA_DIR / "sample_manuscript.md").read_text(encoding="utf-8")
-    spec = json.loads((config.DATA_DIR / "test_cases.json").read_text(encoding="utf-8"))
-    store = MemoryStore(path=HERE / "eval_graph.json")
+    manuscript = Path(args.manuscript).read_text(encoding="utf-8")
+    spec = json.loads(Path(args.cases).read_text(encoding="utf-8"))
+    store = MemoryStore(path=Path(args.graph))
+    info_path = HERE / ("build_info.json" if args.out == "results" else f"{args.out}_build_info.json")
     store.clear_meta = lambda: None          # 데모용 '의도됨' 목록을 건드리지 않음
     store.intended_signatures = lambda: set()
 
@@ -69,9 +75,9 @@ def main():
         build_info = build(manuscript, "novel", store, llm, reset=True,
                            progress=lambda m, p: print(f"  {m}"))
         build_info["usage"] = llm.usage.to_dict()
-        (HERE / "build_info.json").write_text(json.dumps(build_info, ensure_ascii=False, indent=1), encoding="utf-8")
-    elif (HERE / "build_info.json").exists():
-        build_info = json.loads((HERE / "build_info.json").read_text(encoding="utf-8"))
+        info_path.write_text(json.dumps(build_info, ensure_ascii=False, indent=1), encoding="utf-8")
+    elif info_path.exists():
+        build_info = json.loads(info_path.read_text(encoding="utf-8"))
 
     def run_case(c):
         # 제안 방식 (GraphRAG 하이브리드)
@@ -137,7 +143,7 @@ def main():
         "held_out_cases": sum(1 for c in spec["cases"] if c.get("set") == "held_out"),
         "build": build_info,
     }
-    (HERE / "results.json").write_text(json.dumps({"summary": summary, "runs": runs}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (HERE / f"{args.out}.json").write_text(json.dumps({"summary": summary, "runs": runs}, ensure_ascii=False, indent=1), encoding="utf-8")
 
     def cell(x: dict, k: str) -> str:
         lo, hi = x[k + "_range"]
@@ -155,7 +161,7 @@ def main():
                   f"{x.get('avg_sec', '-')} | {x.get('avg_input_tokens', '-')} | {x.get('avg_output_tokens', '-')} |")
     if summary["held_out_cases"]:
         md += [f"\n## 튜닝에 쓰지 않은 장면만 ({summary['held_out_cases']}개)\n",
-               "규칙과 프롬프트를 고칠 때 참고한 13개 장면을 빼고, 그 뒤에 새로 쓴 장면만으로 계산한 값이다.\n",
+               "규칙과 프롬프트를 고칠 때 참고한 장면을 빼고, 그 뒤에 새로 쓴 장면만으로 계산한 값이다.\n",
                "| 방식 | Precision | Recall | F1 |", "|---|---|---|---|"]
         for k, label in [("ours", "제안 (GraphRAG 하이브리드)"), ("rule_only", "규칙 검사만"), ("baseline", "기준선 (원고 전체 입력)")]:
             x = summary["held_out"][k]
@@ -169,7 +175,7 @@ def main():
             types = sorted({t for run in runs for t in run[i][key]})
             return f"{n}/{args.runs}" + (f" ({', '.join(types)})" if types else "")
         md.append(f"| {c['id']}{'' if c.get('set', 'dev') == 'dev' else ' ★'} | {c['expected'] or '없음'} | {hits('ours')} | {hits('baseline')} | {c['note']} |")
-    (HERE / "results.md").write_text("\n".join(md), encoding="utf-8")
+    (HERE / f"{args.out}.md").write_text("\n".join(md), encoding="utf-8")
     print("\n".join(md))
 
 

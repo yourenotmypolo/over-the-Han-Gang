@@ -84,3 +84,10 @@ def test_knowledge_scan_failure_does_not_break_check():
     st = base_store()
     rep, _ = check("카일이 웃었다.", "novel", st, Boom([X(["카일"], loc="왕궁", ents=[E("카일")])]), 4)
     assert [c.type for c in rep["conflicts"]] == ["사망 후 등장"]
+
+
+def test_secret_needs_a_secrecy_cue_in_the_scene():
+    st, raws = base_store(), parse(BASE)
+    plain = XNewSecret(statement="레아는 공주다", about="레아", known_by=["레아", "카일"], evidence="레아는 공주다")
+    d = scan_scene(raws[1], _scene(st, 1, 2), st, FakeLLM([], scripted={XKnowledgeScan: [K(new=[plain])]}))
+    assert d.new_secrets == [] and secrets(st) == []
