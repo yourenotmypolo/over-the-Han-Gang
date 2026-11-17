@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from .llm import LLM
-from .models import XAnswer, XQAEntities, norm_text
+from .models import ANNOTATION_CATEGORIES, XAnswer, XQAEntities, norm_text
 from .store import GraphStore
 
 QA_SYSTEM = """너는 작가의 설정 비서다. 아래 [설정 사실]만 근거로 질문에 답한다.
@@ -29,6 +29,8 @@ def answer(question: str, store: GraphStore, llm: LLM) -> dict:
     # 2) 다중 홉 탐색: 질문 엔티티와 연결된 사실 + 이웃의 사실
     facts = store.subgraph(hit, hops=2) if hit else [f for f in store.facts() if f.category == "world_rule"]
     facts = [f for f in facts if f.predicate not in ("위치", "등장") or f.subject in hit]
+    # 복선·비밀·앎 기록은 작가용 주석이라 설정 근거가 아니다(앎의 대상은 사실 id 라 그대로 보이면 혼란만 준다)
+    facts = [f for f in facts if f.category not in ANNOTATION_CATEGORIES]
     facts.sort(key=lambda f: (f.valid_from, f.episode))
     facts = facts[:200]
     scenes = {s.id: s for s in store.scenes()}

@@ -103,3 +103,24 @@ def test_intended_knowledge_conflict_stays_hidden_when_quote_changes():
     rep, ov = run("레아: 카일은 첩자야")
     mark_intended(ov, st, rep["conflicts"][0])
     assert run("레아: 그 사람, 첩자라며?")[0]["conflicts"] == []
+
+
+# ---------------------------------------------------------------------------
+# 질의응답: 복선·비밀·앎 기록은 설정 사실이 아니므로 근거 목록에 넣지 않는다
+
+def test_qa_context_excludes_annotation_facts():
+    from app import qa
+    from app.models import XAnswer
+    from app.threads import XNewThread, XThreadScan, scan_scene as thread_scan
+
+    st, raws, s = _with_secret()
+    scan_scene(raws[3], _scene(st, 3, 1), st, FakeLLM([], scripted={XKnowledgeScan: [K(learns=[ev("K1", "레아")])]}))
+    thread_scan(raws[0], _scene(st, 1, 1), st, FakeLLM([], scripted={XThreadScan: [XThreadScan(
+        new_threads=[XNewThread(title="부러진 반지의 주인", kind="물건", subject="카일", evidence="카일 반지")],
+        resolved=[], mentioned=[])]}))
+    assert {f.category for f in st.facts()} >= {"secret", "knowledge", "thread"}
+
+    llm = FakeLLM([], scripted={XAnswer: [XAnswer(answer="", cited_fact_ids=[])]})
+    qa.answer("카일과 레아는 어떤 사이야?", st, llm)
+    prompt = llm.calls[-1][1]
+    assert "카일은 적국의 첩자다" not in prompt and "부러진 반지의 주인" not in prompt and " -앎-> " not in prompt
